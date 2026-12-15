@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {ISLANDS,BRIDGES} from './model.js';
+import {ISLANDS,BRIDGES,EXTRA_DISTRICTS} from './model.js';
 
 export function createScene(canvas){
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
@@ -14,7 +14,7 @@ function cyl(rt,rb,h,c,x,y,z,p=scene){return mesh(new T.CylinderGeometry(rt,rb,h
 function group(x,y,z){const g=new T.Group();g.position.set(x,y,z);scene.add(g);return g}
 function label(text,x,y,z){const c=document.createElement('canvas');c.width=640;c.height=100;const ctx=c.getContext('2d');ctx.fillStyle='#fffdf0';ctx.beginPath();ctx.roundRect(7,7,626,86,38);ctx.fill();ctx.font='500 40px system-ui';ctx.textAlign='center';ctx.fillStyle='#38553a';ctx.fillText(text,320,61);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:tex,depthWrite:false,toneMapped:false,fog:false}));s.position.set(x,y,z);s.scale.set(3.5,.55,1);scene.add(s);return s}
 const walls=[],accents=[],plants=[],butterflies=[],clouds=[];
-for(const [i,island] of ISLANDS.entries()){cyl(island.r-.1,island.r,.65,['#b9cd9e','#c7b8d8','#d7c393'][i],island.x,-.3,island.z);cyl(island.r,island.r*.68,2.3,'#b2bca0',island.x,-1.75,island.z);cyl(island.r*.67,0,2.6,'#a3b1a0',island.x,-4.1,island.z);cyl(island.r*.95,island.r*.95,.025,['#d6dfb9','#ded4e4','#e6dbb6'][i],island.x,.04,island.z);}
+for(const [i,island] of ISLANDS.entries()){cyl(island.r-.1,island.r,.65,['#b9cd9e','#c7b8d8','#d7c393'][i%3],island.x,-.3,island.z);cyl(island.r,island.r*.68,2.3,'#b2bca0',island.x,-1.75,island.z);cyl(island.r*.67,0,2.6,'#a3b1a0',island.x,-4.1,island.z);cyl(island.r*.95,island.r*.95,.025,['#d6dfb9','#ded4e4','#e6dbb6'][i%3],island.x,.04,island.z);}
 for(const b of BRIDGES){const dx=b.bx-b.ax,dz=b.bz-b.az,l=Math.hypot(dx,dz),g=group((b.ax+b.bx)/2,0,(b.az+b.bz)/2);g.rotation.y=Math.atan2(dx,dz);for(let i=0;i<l/.36;i++){box(b.width,.14,.31,'#c5a27c',0,.08,-l/2+i*.36,g)}for(const side of [-1,1]){for(const end of [-l/2,l/2])cyl(.06,.08,.85,'#b69b79',side*(b.width/2-.08),.45,end,g);const rail=cyl(.035,.035,l,'#d9c8a5',side*(b.width/2-.08),.74,0,g);rail.rotation.x=Math.PI/2}}
 // An open-front cottage: geometry, lighting, and shadows rather than a flat illustration.
 const floor=box(9,.17,7.6,'#d9bca0',-3,.08,-3.2);for(let x=-7.3;x<1.5;x+=.55)box(.025,.02,7.5,'#c7aa8c',x,.18,-3.2);
@@ -46,6 +46,16 @@ for(let i=0;i<14;i++){const z=2.8-i*.55,x=-.5+Math.sin(i*.4)*.23;const stone=cyl
 const ml=group(18,0,-6);cyl(1.2,1.3,.2,'#c7b8d0',0,.15,0,ml);box(1.5,.8,.8,'#a69ab9',0,.65,0,ml);box(1.1,.75,.12,'#e8dfed',0,1.3,0,ml);box(.93,.6,.03,'#8c9b9a',0,1.3,.08,ml);for(let i=0;i<5;i++)sphere(.07,'#e1dfb1',-.35+i*.18,1.3+Math.sin(i)*.15,.13,ml);ml.userData.spot='ml';
 const telescope=group(-16,0,11);for(let i=0;i<3;i++){const leg=cyl(.045,.06,1.3,'#a38d70',Math.sin(i*2.094)*.3,.6,Math.cos(i*2.094)*.3,telescope);leg.rotation.z=Math.cos(i*2.094)*.3;leg.rotation.x=Math.sin(i*2.094)*.3}const scope=cyl(.25,.19,1.25,'#a6b5a0',0,1.5,0,telescope);scope.rotation.z=.7;const lens=cyl(.27,.27,.08,'#d9ca9e',-.43,1.98,0,telescope);lens.rotation.z=.7;telescope.userData.spot='quant';
 const labels=[label('the little library',-5.7,3.65,-5.6),label('your learning desk',-2.8,2.8,-3.8),label('discovery post',3.5,2.9,3.5),label('project workshop',4,3.1,-6),label('ML island',18,3.1,-6),label('quant observatory',-16,3.2,11)];
+// Lightweight procedural exhibits; portals keep distant districts separate from the home path graph.
+for(const [i,d] of EXTRA_DISTRICTS.entries()){
+const g=group(d.x,0,d.z),color=bookColors[i%bookColors.length];
+cyl(1.9,2,.15,'#e7dfc6',0,.13,-.8,g);for(const x of [-1.5,1.5])cyl(.1,.14,2.4,'#b7aa8a',x,1.3,-.8,g);box(3.5,.2,2.4,color,0,2.6,-.8,g);
+if(i%3===0){for(let j=0;j<3;j++){box(.8,.35,.8,bookColors[(j+i)%5],-.9+j*.9,.5+j*.25,-.7,g);box(.65,.08,.72,'#f4efd9',-.9+j*.9,.7+j*.25,-.7,g)}}
+else if(i%3===1){for(let j=0;j<5;j++)cyl(.28,.33,.5+j*.2,color,-1+j*.5,.5+j*.1,-.8,g)}
+else {const ring=mesh(new T.TorusGeometry(.75,.08,8,24),color,0,1.35,-.8,g);ring.rotation.y=.35;sphere(.3,'#e0c991',0,1.35,-.8,g)}
+g.userData.spot=d.id;tree(d.x+3,d.z-1,.65);pot(d.x-2.7,d.z+.4,.8);labels.push(label(d.name,d.x,3.5,d.z-.8));
+const portal=mesh(new T.TorusGeometry(.6,.07,8,24),'#c9bdd8',d.x,.16,d.z+3.3);portal.rotation.x=-Math.PI/2;
+}
 // Simple original capybara avatar, with a satchel and a tiny scarf.
 const avatar=group(0,0,3);const body=sphere(.42,'#c3a17e',0,.62,0,avatar,1,1.05,1.25);const head=sphere(.35,'#cfad87',0,1.12,-.22,avatar,1,.88,1.2);sphere(.26,'#d9ba94',0,1.01,-.5,avatar,1,.65,.7);for(const x of [-.23,.23]){sphere(.1,'#b18b6d',x,1.37,-.24,avatar,.8,1,.6);sphere(.034,'#4d5141',x,1.16,-.43,avatar);sphere(.04,'#e3b1a0',x*1.1,1.05,-.45,avatar,1,.5,.5)}sphere(.035,'#766449',0,1.04,-.68,avatar,1.4,.65,.6);const scarf=cyl(.31,.31,.12,'#a5b396',0,.94,-.14,avatar);box(.18,.32,.06,'#a5b396',.2,.8,-.46,avatar);box(.43,.43,.18,'#8b9c78',0,.7,.46,avatar);const legs=[];for(const x of [-.23,.23])for(const z of [-.27,.27])legs.push(sphere(.14,'#b99472',x,.17,z,avatar,.8,1.4,1));sphere(.1,'#b99472',0,.55,.55,avatar);
 // A few clouds and butterflies keep the space alive without external assets.

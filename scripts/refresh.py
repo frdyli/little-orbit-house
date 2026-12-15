@@ -1,4 +1,8 @@
 """Collect public metadata. No third-party dependencies; no visitor API keys."""
+import base64
+import math
+import tomllib
+from html.parser import HTMLParser
 import hashlib
 import html
 import json
@@ -94,7 +98,8 @@ def merge(old, new):
         if prior and prior.get('summary_origin') == 'OpenAI summary' and prior.get('source_hash') == x.get('source_hash'):
             x = {**x, 'description': prior['description'], 'summary_origin': prior['summary_origin']}
         items[k] = {**x, 'id': k}
-    return sorted(items.values(), key=lambda x: x.get('published_at') or x.get('collected_at', ''), reverse=True)[:180]
+    ordered = sorted(items.values(), key=lambda x: timestamp(x.get('published_at') or x.get('created_at') or x.get('collected_at')), reverse=True)
+    return [x for x in ordered if x.get('resource_type') == 'repository'][:200] + [x for x in ordered if x.get('resource_type') != 'repository'][:300]
 
 
 def summarize(items, old):
@@ -127,12 +132,154 @@ def summarize(items, old):
         print('Optional summarization failed; source excerpts retained.', file=sys.stderr)
 
 
+
+def timestamp(value):
+    if not value:
+        return 0.0
+    try:
+        d = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    except (ValueError, TypeError):
+        try:
+            d = parsedate_to_datetime(value)
+        except (ValueError, TypeError, OverflowError):
+            return 0.0
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d.timestamp()
+
+
+def star_growth(samples, current_time, hours):
+    """Only label a window when a real observation is close to that window."""
+    target = timestamp(current_time) - hours * 3600
+    possible = [s for s in samples if abs(timestamp(s['at']) - target) <= hours * 3600 * .25]
+    if not possible:
+        return None
+    baseline = min(possible, key=lambda s: abs(timestamp(s['at']) - target))
+    current = samples[-1]
+    elapsed = (timestamp(current['at']) - timestamp(baseline['at'])) / 3600
+    if elapsed <= 0:
+        return None
+    return {'stars': current['stars'] - baseline['stars'], 'hours': round(elapsed, 2), 'from': baseline['at'], 'to': current['at']}
+
+
+def repo_category(repo):
+    text = ' '.join([repo.get('name', ''), repo.get('description') or '', ' '.join(repo.get('topics') or [])]).lower()
+    rules = [('agent', 'Agents & workflows'), ('mcp', 'Skills & MCP'), ('3d', 'Design & 3D'),
+             ('reinforcement', 'RL & decision-making'), ('graph', 'Graphs & networks'),
+             ('database', 'Data & databases'), ('inference', 'Latency & performance'),
+             ('image', 'Creative & hobbies'), ('video', 'Creative & hobbies'), ('llm', 'Models & local AI'),
+             ('machine-learning', 'ML & evaluation'), ('developer', 'Coding & devtools')]
+    return next((category for word, category in rules if word in text), 'Coding & devtools')
+
+
+def repo_entry(repo, histories, checked):
+    name = repo['full_name']
+    samples = histories.setdefault(name, [])
+    cutoff = timestamp(checked) - 15 * 86400
+    samples[:] = [s for s in samples if timestamp(s.get('at')) > cutoff]
+    # Keep a single sample for near-identical reruns; no fabricated backfilled history.
+    if samples and timestamp(checked) - timestamp(samples[-1]['at']) < 1800:
+        samples[-1] = {'at': checked, 'stars': repo['stargazers_count']}
+    else:
+        samples.append({'at': checked, 'stars': repo['stargazers_count']})
+    samples[:] = samples[-140:]
+    item = entry(name, repo['html_url'], repo.get('description') or 'Inspect the original repository for details.',
+                 repo_category(repo), 'Repository', repo.get('created_at'))
+    item.update({'resource_type': 'repository', 'repo': name, 'stars': repo['stargazers_count'],
+                 'forks': repo.get('forks_count', 0), 'language': repo.get('language'),
+                 'topics': (repo.get('topics') or [])[:12], 'created_at': repo.get('created_at'),
+                 'pushed_at': repo.get('pushed_at'), 'checked_at': checked,
+                 'license': (repo.get('license') or {}).get('spdx_id'), 'archived': bool(repo.get('archived')),
+                 'growth_24h': star_growth(samples, checked, 24), 'growth_7d': star_growth(samples, checked, 168),
+                 'review_status': 'metadata-only', 'default_branch': repo.get('default_branch')})
+    return item
+
+
+def inspect_repo(repo, previous=None):
+    """Bounded source inspection, not code execution or a generated call graph."""
+    if previous and previous.get('pushed_at') == repo.get('pushed_at'):
+        return previous
+    name = repo['repo']
+    commits = get(f'https://api.github.com/repos/{name}/commits?per_page=1', github=True)
+    if not commits:
+        return None
+    sha = commits[0]['sha']
+    files = get(f'https://api.github.com/repos/{name}/contents?ref={sha}', github=True)
+    paths = [x['path'] for x in files if x.get('type') == 'file'][:100]
+    selected = [p for p in paths if p in ['package.json', 'pyproject.toml']]
+    readme = next((p for p in paths if p.lower() in ['readme.md', 'readme.rst', 'readme']), None)
+    if readme:
+        selected.append(readme)
+    clues = {'repository': name, 'commit_sha': sha, 'pushed_at': repo.get('pushed_at'), 'checked_at': now(),
+             'status': 'source-clues', 'files': [], 'dependencies': [], 'scripts': {}, 'entry_points': [],
+             'readme_excerpt': '', 'note': 'Observed files and manifest fields only. Architecture and runtime behavior have not been verified.'}
+    for path in selected[:3]:
+        payload = get(f'https://api.github.com/repos/{name}/contents/{urllib.parse.quote(path)}?ref={sha}', github=True)
+        if payload.get('encoding') != 'base64' or payload.get('size', 0) > 100000:
+            continue
+        body = base64.b64decode(payload['content']).decode('utf-8', errors='replace')
+        clues['files'].append({'path': path, 'url': f'https://github.com/{name}/blob/{sha}/{path}'})
+        if path == 'package.json':
+            manifest = json.loads(body)
+            clues['dependencies'] = list((manifest.get('dependencies') or {}).keys())[:20]
+            clues['scripts'] = {k: clean(v, 160) for k, v in list((manifest.get('scripts') or {}).items())[:8]}
+            clues['entry_points'] = [f'{k}: {str(manifest[k])[:200]}' for k in ['main', 'module', 'bin'] if k in manifest]
+        elif path == 'pyproject.toml':
+            manifest = tomllib.loads(body)
+            project = manifest.get('project', {})
+            clues['dependencies'] = project.get('dependencies', [])[:20]
+            clues['scripts'] = {k: str(v)[:160] for k, v in list(project.get('scripts', {}).items())[:8]}
+        else:
+            clues['readme_excerpt'] = clean(body, 600)
+    return clues
+
+
+class NewsLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.href = None
+        self.parts = []
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            self.href = dict(attrs).get('href')
+            self.parts = []
+    def handle_data(self, data):
+        if self.href:
+            self.parts.append(data)
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.href:
+            self.links.append((self.href, clean(' '.join(self.parts), 180)))
+            self.href = None
+
+
+def company_news(source):
+    parser = NewsLinks()
+    parser.feed(get(source['url']).decode('utf-8', errors='replace'))
+    results, seen = [], set()
+    for href, title in parser.links:
+        url = urllib.parse.urljoin(source['url'], href)
+        if '/news/' not in url or len(title) < 16 or url in seen:
+            continue
+        seen.add(url)
+        item = entry(title, url, 'Official company news. Open the original announcement for exact changes and availability.',
+                     'Models & local AI', 'Company announcement')
+        item['resource_type'] = 'announcement'
+        item['date_note'] = 'Publication date not extracted; ordered by collection only.'
+        results.append(item)
+    return results[:8]
+
+
 def refresh():
     old = json.loads(FEED.read_text()) if FEED.exists() else {'items': []}
     config = json.loads((ROOT / 'scripts/sources.json').read_text())
     catalog = json.loads((ROOT / 'site/data/catalog.json').read_text())['items']
     categories = {x.get('repo'): x['category'] for x in catalog}
-    items, statuses = [], []
+    history_path = ROOT / 'site/data/stars-history.json'
+    histories = json.loads(history_path.read_text()) if history_path.exists() else {}
+    old_repos = {x['repo']: x for x in old.get('items', []) if x.get('resource_type') == 'repository'}
+    checked = now()
+    items, statuses, repositories = [], [], {}
 
     def collect(name, callback):
         try:
@@ -140,7 +287,6 @@ def refresh():
             items.extend(batch)
             statuses.append({'name': name, 'status': 'ok', 'items': len(batch)})
         except Exception as error:
-            # Never print response bodies, request headers, or credentials.
             code = getattr(error, 'code', type(error).__name__)
             statuses.append({'name': name, 'status': 'error', 'error': str(code)})
             print(f'Source failed: {name} ({code})', file=sys.stderr)
@@ -148,27 +294,84 @@ def refresh():
     for repo in config['repos']:
         def releases(repo=repo):
             raw = get(f'https://api.github.com/repos/{repo}/releases?per_page=2', github=True)
-            return [entry(repo + ' · ' + (r.get('name') or r['tag_name']), r['html_url'], r.get('body') or r['tag_name'],
-                          categories.get(repo, 'Coding & devtools'), 'GitHub release', r.get('published_at'))
-                    for r in raw if not r.get('draft') and not r.get('prerelease')]
-        collect(repo, releases)
-    for source in config['feeds']:
-        collect(source['name'], lambda s=source: parse_rss(get(s['url']), s['category']))
-    cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).date().isoformat()
+            result = []
+            for release in raw:
+                if release.get('draft') or release.get('prerelease'):
+                    continue
+                item = entry(repo + ' · ' + (release.get('name') or release['tag_name']), release['html_url'],
+                             release.get('body') or release['tag_name'], categories.get(repo, 'Coding & devtools'),
+                             'GitHub release', release.get('published_at'))
+                item.update({'resource_type': 'release', 'repo': repo})
+                result.append(item)
+            return result
+        collect('Releases: ' + repo, releases)
+    for source in config.get('feeds', []):
+        def feed_items(source=source):
+            batch = parse_rss(get(source['url']), source['category'])
+            for x in batch:
+                x['resource_type'] = 'announcement'
+                x['publisher'] = source['name']
+            return batch
+        collect(source['name'], feed_items)
+    for source in config.get('company_news', []):
+        collect(source['name'], lambda source=source: company_news(source))
+    created_cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).date().isoformat()
+    pushed_cutoff = (datetime.now(timezone.utc) - timedelta(days=14)).date().isoformat()
     for source in config.get('searches', []):
         def search(source=source):
-            query = source['query'] + ' pushed:>' + cutoff
-            raw = get('https://api.github.com/search/repositories?' + urllib.parse.urlencode({'q': query, 'sort': 'updated', 'per_page': 5}), github=True)
-            return [entry(r['full_name'], r['html_url'], r.get('description') or 'Inspect the original repository before using.', source['category'], 'Unreviewed repo candidate') for r in raw['items'] if not r.get('archived') and not r.get('fork')]
-        collect(source['query'], search)
+            query = source['query'].replace('{created_cutoff}', created_cutoff).replace('{pushed_cutoff}', pushed_cutoff)
+            raw = get('https://api.github.com/search/repositories?' + urllib.parse.urlencode({'q': query, 'sort': source.get('sort', 'stars'), 'per_page': source.get('limit', 10)}), github=True)
+            for repo in raw['items']:
+                if not repo.get('archived') and not repo.get('fork'):
+                    repositories[repo['full_name']] = repo
+            return []
+        collect('Discovery: ' + source['name'], search)
+    # Current counts for the curated/watch list, not historical all-time scores presented as trends.
+    watch = list(dict.fromkeys(config.get('metadata_repos', []) + config['repos'] + list(old_repos)[:35]))[:70]
+    for repo in watch:
+        if repo in repositories:
+            continue
+        def metadata(repo=repo):
+            value = get(f'https://api.github.com/repos/{repo}', github=True)
+            if not value.get('fork'):
+                repositories[repo] = value
+            return []
+        collect('Metadata: ' + repo, metadata)
+    for repo in repositories.values():
+        items.append(repo_entry(repo, histories, checked))
+    repo_items = [x for x in items if x.get('resource_type') == 'repository']
+    repo_items.sort(key=lambda x: (bool(old_repos.get(x['repo'], {}).get('inspection')), timestamp((old_repos.get(x['repo'], {}).get('inspection') or {}).get('checked_at'))))
+    inspection_count = 0
+    for item in repo_items:
+        previous = old_repos.get(item['repo'], {}).get('inspection')
+        if previous and previous.get('pushed_at') == item.get('pushed_at'):
+            item['inspection'] = previous
+            continue
+        if inspection_count >= 6:
+            continue
+        inspection_count += 1
+        try:
+            item['inspection'] = inspect_repo(item, previous)
+        except Exception:
+            if previous:
+                item['inspection'] = {**previous, 'stale': True}
+            print('Repository clue collection failed: ' + item['repo'], file=sys.stderr)
     for item in items:
         item['source_hash'] = hashlib.sha256(item['description'].encode()).hexdigest()
-    summarize(items, old.get('items', []))
-    output = {'last_attempt': now(), 'last_success': now() if any(s['status'] == 'ok' for s in statuses) else old.get('last_success'),
-              'sources': statuses, 'items': merge(old.get('items', []), items)}
-    tmp = FEED.with_suffix('.tmp')
-    tmp.write_text(json.dumps(output, indent=2) + '\n')
-    tmp.replace(FEED)
+    summarize([x for x in items if x.get('resource_type') != 'repository'], old.get('items', []))
+    output = {'schema_version': 2, 'last_attempt': checked,
+              'last_success': checked if any(s['status'] == 'ok' for s in statuses) else old.get('last_success'),
+              'sources': statuses, 'items': merge(old.get('items', []), items),
+              'ranking': {'popular': 'Current GitHub stars, descending. Stars are popularity signals, not quality or safety verification.',
+                          'rising': 'Measured positive star growth over an observed window near 24 hours. No backfilled or invented growth.',
+                          'new': 'Repository creation within the last 30 days, not its last push date.',
+                          'coverage': 'Configured official sources, watched repos, and bounded GitHub search queries; not the entire web.'}}
+    cutoff = timestamp(checked) - 15 * 86400
+    histories = {name: recent for name, samples in histories.items() if (recent := [s for s in samples if timestamp(s.get('at')) > cutoff])}
+    for path, value in [(FEED, output), (history_path, histories)]:
+        tmp = path.with_suffix('.tmp')
+        tmp.write_text(json.dumps(value, indent=2) + '\n')
+        tmp.replace(path)
     return 0 if any(s['status'] == 'ok' for s in statuses) else 1
 
 

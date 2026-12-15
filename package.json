@@ -1,17 +1,28 @@
 {
-  "name": "little-orbit-playable-world",
+  "name": "little-orbit-learning-world",
   "private": true,
   "type": "module",
   "scripts": {
     "build:world": "esbuild world/main.js --bundle --format=esm --target=es2022 --minify --outfile=site/play/world.js",
     "test:world": "node --test tests/world-model.test.mjs",
-    "dev": "esbuild world/main.js --bundle --format=esm --outfile=site/play/world.js --servedir=site --serve=0.0.0.0:8080"
+    "dev": "vite --host 0.0.0.0",
+    "build:app": "tsc --noEmit && vite build --config vite.config.ts",
+    "build": "npm run build:app && npm run build:world",
+    "typecheck": "tsc --noEmit",
+    "test:app": "node --experimental-strip-types --test tests/app-model.test.mjs"
   },
   "dependencies": {
     "three": "0.180.0",
-    "page-flip": "2.0.7"
+    "page-flip": "2.0.7",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
   },
   "devDependencies": {
-    "esbuild": "0.25.5"
+    "esbuild": "0.28.2",
+    "@types/react": "19.2.0",
+    "@types/react-dom": "19.2.0",
+    "typescript": "5.9.3",
+    "vite": "8.0.16",
+    "@vitejs/plugin-react": "6.0.2"
   }
 }

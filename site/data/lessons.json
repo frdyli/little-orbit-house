@@ -1,0 +1,234 @@
+{
+  "revision": "2026-12-15-v2",
+  "lessons": [
+    {
+      "id": "replay-safe-api",
+      "title": "Why retries must not charge twice",
+      "topic": "Workplace & APIs",
+      "minutes": 20,
+      "outcome": "Design a replay-safe operation and distinguish duplicate delivery from a duplicate business effect.",
+      "prerequisites": [
+        "HTTP requests",
+        "A database key"
+      ],
+      "explanation": "A client can lose the response after a server has already completed a request. Retrying is reasonable, but repeating the effect may be wrong. Give the logical operation a stable identity. Store the identity and result with the effect in a transaction, and return the recorded result for an equivalent retry. A new random key on every attempt identifies attempts, not the operation. Also define what happens when the same key arrives with different arguments, and how long the record is retained. A process-local set is a useful teaching model, but it does not survive a restart and does not solve concurrent workers.",
+      "example": {
+        "input": "Two logical payments: A and B, each $10. Deliver A twice more.",
+        "code": "BEGIN;\nINSERT INTO operations(key, request_hash) VALUES (:key, :hash)\n  ON CONFLICT DO NOTHING;\n-- Only the owner of a new operation applies the effect.\n-- Record its result in the same transaction.\nCOMMIT;",
+        "output": "Four deliveries, two accepted payment effects, total $20.",
+        "why": "The durable operation identity controls whether to apply an effect. This sketch omits production details such as validating a reused key and handling in-flight requests."
+      },
+      "prediction": {
+        "question": "If the first response is lost after commit, should a retry apply the effect again?",
+        "answer": "No. It should find the stored operation and return the result. Define behavior for an operation that is still in flight and for mismatched arguments."
+      },
+      "failure": "Checking a key and applying the effect in separate unprotected steps creates a race. Two workers may both observe that it is absent. A unique constraint and a transaction help make the ownership decision atomic.",
+      "exercise": "Run the webhook lab with three duplicate deliveries. Compare idempotency on/off. Then explain how a unique constraint would replace the in-memory set, and write a concurrent-request test.",
+      "lab": "webhooks",
+      "recall": "Explain why at-least-once delivery can still produce one accepted effect, and name the assumptions needed.",
+      "rubric": [
+        "Separate delivery count from accepted effects",
+        "Use a stable operation key across retries",
+        "Explain persistence, concurrency and mismatched-input handling"
+      ],
+      "sources": [
+        {
+          "label": "Stripe: idempotent requests",
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        }
+      ]
+    },
+    {
+      "id": "planning-versus-execution",
+      "title": "A valid path is not a completed journey",
+      "topic": "Graphs & networks",
+      "minutes": 25,
+      "outcome": "Explain path planning, collision checking and continuous execution using this website\u2019s actual code.",
+      "prerequisites": [
+        "Coordinates",
+        "Loops and functions"
+      ],
+      "explanation": "The world uses x and z for walking and y for height. pathTo searches a grid of allowed locations and reconstructs a route using parent links. The frame loop then moves continuously toward waypoints. move checks proposed positions against walkable areas and furniture. These are separate responsibilities: a route that passes discrete checks can still fail when the continuous follower cuts a corner or disagrees about a boundary. Keeping this model outside the renderer makes the behavior testable without WebGL.",
+      "example": {
+        "input": "A player at (0, 3), a desk blocker, and the library approach point.",
+        "code": "const route = pathTo(player, library.target);\nconst next = nextWaypoint(player, route);\nconst direction = normalize(next - player);\nplayer = move(player, direction * boundedDistance);",
+        "output": "Plan a route, follow it in small increments, reject blocked moves, and open the library only after arrival.",
+        "why": "Rendering shows the result. It is not proof that navigation completed. The real implementation also handles input takeover, camera-relative movement and numerical tolerances."
+      },
+      "prediction": {
+        "question": "Does checking that every planned waypoint is allowed prove that a character will reach the destination?",
+        "answer": "No. You must test the continuous follower as well, including corners and multiple timestep sizes."
+      },
+      "failure": "This project had a corner-sticking bug near the library. Close-to-waypoint positions and floating-point boundaries could leave the follower unable to continue. Explicit waypoint arrival handling and a regression across timestep sizes now check the behavior.",
+      "exercise": "Build a 2D version with two blockers. Draw the planned path and actual position trace. Remove arrival snapping and try to reproduce a disagreement.",
+      "lab": "workflow",
+      "recall": "Which responsibilities belong to the planner, follower, collision model and renderer?",
+      "rubric": [
+        "Trace the real functions at the pinned commit",
+        "Reproduce a failure with coordinates",
+        "Test actual arrival at more than one frame interval"
+      ],
+      "sources": [
+        {
+          "label": "Pinned world model",
+          "url": "https://github.com/frdyli/little-orbit-house/blob/bba949e4c28e27fe7dc25d4df93e736f50ab9a5f/world/model.js"
+        },
+        {
+          "label": "Pinned navigation tests",
+          "url": "https://github.com/frdyli/little-orbit-house/blob/bba949e4c28e27fe7dc25d4df93e736f50ab9a5f/tests/world-model.test.mjs"
+        }
+      ]
+    },
+    {
+      "id": "durable-agent-effects",
+      "title": "A checkpoint does not undo a tool action",
+      "topic": "Agents & workflows",
+      "minutes": 20,
+      "outcome": "Locate the failure window between an external effect and a completion checkpoint.",
+      "prerequisites": [
+        "State machines",
+        "Retries"
+      ],
+      "explanation": "An agent workflow can retrieve information, validate it, propose an action and call a tool. Checkpoints record what the runtime knows about the workflow. Suppose a tool creates a ticket, then the process crashes before recording completion. On resume, the runtime may repeat that step. The checkpoint alone cannot tell the external system to forget its earlier effect. Use a stable operation identity or another deliberate deduplication/transaction design for side effects. Keep model choices separate from deterministic validation, permissions and budgets.",
+      "example": {
+        "input": "Create one synthetic ticket, crash after creation, then resume.",
+        "code": "operationId = runId + \":create-ticket\"\nresult = tool.createTicket(args, operationId)\ncheckpoint.save({ step: \"created\", result })",
+        "output": "With tool-side deduplication, the retry refers to the same operation. Without it, the simulator creates two effects.",
+        "why": "This is a synthetic model, not a claim that every real tool supports idempotency keys. A real integration must inspect the provider\u2019s semantics."
+      },
+      "prediction": {
+        "question": "If a node is retried after a crash, is repeating all its external actions necessarily safe?",
+        "answer": "No. Separate pure computation from side effects, and make retries safe for the actual tool semantics."
+      },
+      "failure": "A visually neat workflow can loop, exceed budget, or duplicate effects. A frontend graph editor does not enforce execution rules. The runtime needs explicit state, tool contracts, permissions, stop conditions and traceable errors.",
+      "exercise": "Toggle the crash and stable operation ID in the workflow lab. Identify the last durable state and the duplicated effect. Then propose a read-only personal workflow before adding any write action.",
+      "lab": "workflow",
+      "recall": "What is the difference between persisting a workflow state and making an external effect idempotent?",
+      "rubric": [
+        "Identify the effect/checkpoint failure window",
+        "Use a reproducible trace",
+        "State what the external tool actually guarantees"
+      ],
+      "sources": [
+        {
+          "label": "LangGraph persistence",
+          "url": "https://docs.langchain.com/oss/javascript/langgraph/persistence"
+        },
+        {
+          "label": "Stripe idempotency example",
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        }
+      ]
+    },
+    {
+      "id": "tail-latency",
+      "title": "Why an average can hide a slow experience",
+      "topic": "Latency & performance",
+      "minutes": 20,
+      "outcome": "Read latency percentiles and explain how queueing changes them.",
+      "prerequisites": [
+        "Percentages",
+        "Requests and workers"
+      ],
+      "explanation": "A latency distribution contains more information than its average. p95 is a threshold at or below which about 95 percent of the measured requests fall. It is not the latency of every user, nor an error rate. As arrivals approach a service\u2019s capacity, requests can wait in a queue. A few slow requests can occupy workers and increase delays for others. Compare changes on the same workload and record the environment, concurrency, request sizes, sample count and measurement window.",
+      "example": {
+        "input": "500 simulated requests, a fixed random seed, configurable worker count, cache hit rate and arrival interval.",
+        "code": "start = max(arrivalTime, workerAvailableAt)\nfinish = start + serviceTime\nlatency = finish - arrivalTime",
+        "output": "The lab reports p50/p95/p99 and completed requests per simulated second.",
+        "why": "These are model outputs under stated assumptions, not measurements of a real provider or production system."
+      },
+      "prediction": {
+        "question": "Can increasing workers improve tail latency even when individual service times do not change?",
+        "answer": "Yes, when queue waiting is significant. It is not a universal fix: other shared bottlenecks and limits may dominate in a real system."
+      },
+      "failure": "Comparing one warm cached request with another cold uncached request can produce a misleading winner. Likewise, model tokens per second and time to first token answer different questions.",
+      "exercise": "Hold the arrival interval fixed and change worker count. Then change cache hit rate. Describe which part of total latency your change affects, and one limitation of the model.",
+      "lab": "latency",
+      "recall": "How would you design a fair latency comparison, and what could p95 tell you that a mean does not?",
+      "rubric": [
+        "State sample size and workload",
+        "Distinguish waiting from service time",
+        "Label simulated versus measured results"
+      ],
+      "sources": [
+        {
+          "label": "vLLM metrics design",
+          "url": "https://github.com/vllm-project/vllm/blob/main/docs/design/metrics.md"
+        }
+      ]
+    },
+    {
+      "id": "source-backed-discovery",
+      "title": "Popularity, recency and evidence are different signals",
+      "topic": "Coding & devtools",
+      "minutes": 15,
+      "outcome": "Evaluate a new repository without confusing stars, activity or generated prose with verification.",
+      "prerequisites": [
+        "Basic Git and repositories"
+      ],
+      "explanation": "A repository\u2019s creation time tells you when that repository began, not when every feature was released. A pushed timestamp indicates code activity, not necessarily a meaningful product release. GitHub stars are popularity signals. A large total says little about how quickly interest is changing today. A growth number requires two actual observations with a stated time window. Documentation, source inspection and an observed run support different strengths of claims. A generated summary should retain its original sources and uncertainty.",
+      "example": {
+        "input": "Repository A has 20,000 stars; B has 500. Only one snapshot has been collected.",
+        "code": "popular = sortByCurrentStars(repositories)\nrising = repositoriesWithMeasuredPositiveGrowth(history)\n// Missing history remains unknown, not zero or invented growth.",
+        "output": "A can rank higher under Popular. Rising remains pending until suitable observations exist.",
+        "why": "The ranking answers a specific question; it is not a universal quality score or a security audit."
+      },
+      "prediction": {
+        "question": "Is a repository updated today necessarily a newly released tool?",
+        "answer": "No. Inspect creation dates and actual release/announcement records. An old tool may simply have a recent maintenance commit."
+      },
+      "failure": "A plausible explanation of a repo can cite the wrong version or infer runtime behavior from a README alone. Pin the commit, inspect specific files, and separate observation from inference.",
+      "exercise": "Choose one repository from the feed. Find its original source, license, first creation date and a recent release. List one verified fact, one inference and one unanswered question.",
+      "lab": "workflow",
+      "recall": "What evidence would you need to claim that a tool grew in popularity over the last day?",
+      "rubric": [
+        "Use real observation times",
+        "Separate a release from a repository",
+        "Label code inspection versus tested behavior"
+      ],
+      "sources": [
+        {
+          "label": "GitHub repository search",
+          "url": "https://docs.github.com/en/rest/search/search#search-repositories"
+        }
+      ]
+    },
+    {
+      "id": "retrieval-baseline",
+      "title": "Start retrieval with questions you can check",
+      "topic": "Retrieval & knowledge",
+      "minutes": 25,
+      "outcome": "Design a small retrieval evaluation before adding more model complexity.",
+      "prerequisites": [
+        "Documents and search",
+        "A simple baseline"
+      ],
+      "explanation": "A retrieval system selects candidate evidence for a question. Its performance depends on the corpus, document boundaries, indexing and ranking. Before adding embeddings or reranking, write a small set of real questions and identify passages that support answers. A keyword baseline can reveal whether the problem is missing documents, poor terminology or a ranking issue. Evaluate retrieval separately from the fluency of a generated answer. A relevant passage still does not automatically support every claim in the final response.",
+      "example": {
+        "input": "Question: how does this app avoid getting stuck at furniture corners?",
+        "code": "question -> keyword search -> world/model.js\nrelevant symbols -> nextWaypoint, walkable\nverification -> continuous-following regression test",
+        "output": "A source-linked explanation with a stated code revision and a test that checks the mechanism.",
+        "why": "A generic description of pathfinding would sound relevant while missing the actual failure and fix."
+      },
+      "prediction": {
+        "question": "If the final answer sounds correct, does that prove the retriever found supporting evidence?",
+        "answer": "No. Check the retrieved passages and map material claims to what they actually establish."
+      },
+      "failure": "An evaluation built only from easy examples can hide failures on ambiguous questions, changed terminology and out-of-date code. Keep a small held-out set and inspect individual misses.",
+      "exercise": "Write ten questions about a public repo, mark relevant files or spans, run a lexical baseline, and categorize the misses before trying another retrieval method.",
+      "lab": "workflow",
+      "recall": "Which failures belong to corpus coverage, retrieval, and answer generation?",
+      "rubric": [
+        "Keep a visible baseline",
+        "Use labeled relevant evidence",
+        "Separate retrieval quality from answer fluency"
+      ],
+      "sources": [
+        {
+          "label": "PostgreSQL full-text search",
+          "url": "https://www.postgresql.org/docs/current/textsearch.html"
+        }
+      ]
+    }
+  ]
+}

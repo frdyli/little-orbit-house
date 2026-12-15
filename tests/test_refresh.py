@@ -51,6 +51,37 @@ class FeedTests(unittest.TestCase):
         new = {**old, 'description':'Original excerpt', 'summary_origin':'source excerpt'}
         self.assertEqual(r.merge([old], [new])[0]['description'], 'A cached summary')
 
+    def test_growth_requires_real_nearby_baseline(self):
+        recent = '2026-12-15T12:00:00Z'
+        self.assertIsNone(r.star_growth([{'at':recent,'stars':300}],recent,24))
+        samples = [{'at':'2026-12-14T11:00:00Z','stars':220},{'at':recent,'stars':300}]
+        self.assertEqual(r.star_growth(samples,recent,24)['stars'],80)
+        self.assertEqual(r.star_growth(samples,recent,24)['hours'],25)
+        self.assertIsNone(r.star_growth(samples,recent,168))
+
+    def test_repo_metadata_preserves_true_creation_and_baseline(self):
+        repo={'full_name':'a/b','html_url':'https://github.com/a/b','created_at':'2020-01-01T00:00:00Z','pushed_at':'2026-12-15T00:00:00Z','stargazers_count':100}
+        history={}
+        first=r.repo_entry(repo,history,'2026-12-14T00:00:00Z')
+        self.assertIsNone(first['growth_24h'])
+        second=r.repo_entry({**repo,'stargazers_count':125},history,'2026-12-15T00:00:00Z')
+        self.assertEqual(second['created_at'],repo['created_at'])
+        self.assertEqual(second['growth_24h']['stars'],25)
+        self.assertEqual(len(history['a/b']),2)
+
+    def test_source_inspection_is_pinned_and_cached(self):
+        import base64
+        manifest=json.dumps({'dependencies':{'react':'19'},'scripts':{'build':'vite build'}})
+        payload={'encoding':'base64','size':len(manifest),'content':base64.b64encode(manifest.encode()).decode()}
+        with patch.object(r,'get',side_effect=[[{'sha':'abc123'}],[{'path':'package.json','type':'file'}],payload]) as get:
+            result=r.inspect_repo({'repo':'a/b','pushed_at':'today'})
+        self.assertEqual(result['dependencies'],['react'])
+        self.assertIn('/blob/abc123/',result['files'][0]['url'])
+        self.assertTrue(all('ref=abc123' in call.args[0] for call in get.call_args_list[1:]))
+        with patch.object(r,'get') as get:
+            self.assertEqual(r.inspect_repo({'repo':'a/b','pushed_at':'today'},result),result)
+            get.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

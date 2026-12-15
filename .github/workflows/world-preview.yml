@@ -2,8 +2,6 @@ name: Playable world preview
 on:
   push:
     branches: [feat/playable-learning-world]
-  pull_request:
-    paths: ['world/**', 'site/play/**', 'package*.json', 'tests/world*', '.github/workflows/world-preview.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,12 +15,12 @@ jobs:
         with:
           node-version: '22'
       - name: Install pinned 3D and book libraries
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Test movement, collisions, and island paths
         run: npm run test:world
       - name: Bundle the playable world
         run: |
-          npm run build:world
+          npm run build
           node scripts/standalone-world.mjs
       - uses: actions/setup-python@v5
         with:
