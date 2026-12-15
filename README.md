@@ -8,7 +8,7 @@ The public site contains a discovery catalog and project ideas. Favorites, check
 
 - Responsive home with a desk, window, plants, rabbit, and clickable garden islands.
 - CSS perspective and layered illustration; motion toggle, reduced-motion support, keyboard navigation, and a conventional navigation menu.
-- 26 curated starter resources across 17 categories. These are established resources, not claims that every tool is newly released.
+- 26 curated starter resources across 18 categories. These are established resources, not claims that every tool is newly released.
 - Search, category filters, favorites, source links, and a random learning quest.
 - Eight six-step learning paths: SWE, agents, ML, quant, RL, graphs, design, and general knowledge/hobbies.
 - Four gentle daily check-ins, reflection notes, and eight project briefs with local status tracking.
@@ -32,7 +32,7 @@ python3 -m unittest discover -s tests -v
 node --check site/app.js
 ```
 
-Optional full browser check, with the local server running:
+Optional full browser check, (starts its own temporary local server):
 
 ```sh
 python3 -m pip install playwright
