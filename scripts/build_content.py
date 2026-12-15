@@ -1,5 +1,5 @@
 """Validate declarative content, then publish the same manifests to both interfaces."""
-import json, math
+import json, math, re
 from pathlib import Path
 from catalogue import write, update_archive
 from datetime import datetime, timezone
@@ -8,6 +8,9 @@ ROOT=Path(__file__).resolve().parents[1]
 def validate(curriculum, templates, districts):
     nodes={x['id']:x for x in curriculum['concepts']}
     if len(nodes)!=len(curriculum['concepts']):raise ValueError('Duplicate concept IDs')
+    if any(not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',key) for key in nodes):raise ValueError('Invalid concept ID')
+    intervals=templates.get('review_intervals_days',[])
+    if not intervals or any(not isinstance(n,int) or n<=0 for n in intervals) or intervals!=sorted(set(intervals)):raise ValueError('Review intervals must be positive and increasing')
     visiting,visited=set(),set()
     def walk(key):
         if key not in nodes:raise ValueError('Unknown prerequisite: '+key)
@@ -27,7 +30,11 @@ def validate(curriculum, templates, districts):
         if not c['recipe']['steps']:raise ValueError('Empty recipe')
     ids=[d['id'] for d in districts]
     if len(set(ids))!=len(ids):raise ValueError('Duplicate district IDs')
+    if not {'home-commons','ml-conservatory','quant-coast'}.issubset(ids):raise ValueError('Core world districts missing')
     for d in districts:
+        if not all(isinstance(d.get(key),str) and d[key] for key in ['id','title','route','icon','question','learnerOutput']):raise ValueError('Missing district fields')
+        if not re.fullmatch(r'[a-z][a-z0-9-]*(?:/[a-zA-Z0-9_%:.-]+)*',d['route']):raise ValueError('District routes must be internal app paths')
+        if not d.get('portal') and not all(isinstance(d.get(key),(int,float)) and math.isfinite(d[key]) for key in ['x','z','r']):raise ValueError('Invalid base district coordinates')
         if d['visual'] not in ['books','bars','orbit','home','ml','quant']:raise ValueError('Unsupported exhibit primitive')
         if any(c not in nodes for c in d.get('concepts',[])):raise ValueError('Unknown district concept')
     if not any(t['id']=='resource' and 'resource' in t['kinds'] for t in templates['templates']):raise ValueError('Missing fallback resource template')
@@ -44,6 +51,8 @@ def build(root=ROOT):
         angle=i*2*math.pi/len(portal)
         d.update(x=round(39*math.cos(angle),3),z=round(39*math.sin(angle),3),r=4.8)
     connections=[c for p in packs for c in p.get('connections',[])]
+    ids={d['id'] for d in districts}
+    if any(c['from'] not in ids or c['to'] not in ids for c in connections):raise ValueError('Unknown world connection endpoint')
     write(root/'site/data/curriculum.json',{**curriculum,'activity_templates':templates['templates'],'review_intervals_days':templates['review_intervals_days']})
     write(root/'site/data/world.json',{'schema_version':1,'districts':districts})
     write(root/'site/data/atlas.json',{'schemaVersion':3,'districts':districts,'connections':connections})

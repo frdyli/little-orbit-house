@@ -1,17 +1,16 @@
-import { useEffect, useState } from 'react';
-import type { Data, Item, Track, District } from '../types';
+import { selectItems,time } from '../lib';
+import type { Data } from '../types';
 import type { Store } from '../ui';
-import { External, Empty, Dialog, Heading, date, checkedTime, number } from '../ui';
-import { selectItems, time } from '../lib';
+import { External,Heading,checkedTime } from '../ui';
 export function Home({ data, store }: {
-    data: Data;
-    store: Store;
+  data: Data;
+  store: Store;
 }) {
-    const { progress } = store;
-    const completed = Object.values(progress.lessons).filter(Boolean).length;
-    const latest = selectItems(data.items, 'releases', '', '', progress.interests);
-    const picks = (latest.length ? latest : selectItems(data.items, 'foryou', '', '', progress.interests)).slice(0, 3);
-    return <>
+  const { progress } = store;
+  const completed = Object.values(progress.lessons).filter(Boolean).length;
+  const latest = selectItems(data.items, 'releases', '', '', progress.interests);
+  const picks = (latest.length ? latest : selectItems(data.items, 'foryou', '', '', progress.interests)).slice(0, 3);
+  return <>
     <Heading eyebrow="YOUR CURIOSITY HAS A HOME" title="Hello, curious human.">A few new ideas, a little practice, and somewhere lovely to put it all.</Heading>
     <section className="hero">
       <div>
@@ -24,15 +23,15 @@ export function Home({ data, store }: {
         </div>
       </div>
       <a className="house-art" href="play/" aria-label="Enter the 3D learning world">
-        <div className="sun"/>
-        <div className="orbit-line"/>
+        <div className="sun" />
+        <div className="orbit-line" />
         <span className="cloud one">☁</span>
         <span className="cloud two">☁</span>
         <div className="island">
-          <div className="roof"/>
+          <div className="roof" />
           <div className="cottage">
-            <div className="window"/>
-            <div className="door"/>
+            <div className="window" />
+            <div className="door" />
           </div>
           <span className="plant">♣</span>
           <span className="flower">✿</span>
@@ -41,7 +40,18 @@ export function Home({ data, store }: {
         <div className="floating-tag">⌂ Make yourself at home.</div>
       </a>
     </section>
-    <section className="card next-step space-top"><div><span className="eyebrow">BUILD THE FOUNDATIONS, KEEP THE DISCOVERIES</span><h2>Your junior SWE learning home.</h2><p>Docker, AWS, Terraform, languages and APIs—then a fresh quest from any discovery. Keep the explanation and revisit it.</p></div><div className="actions"><a className="primary" href="#studio">Open learning quests →</a><a href="#journal">My recall queue ↗</a></div></section><div className="stats">
+    <section className="card next-step space-top">
+      <div>
+        <span className="eyebrow">BUILD THE FOUNDATIONS, KEEP THE DISCOVERIES</span>
+        <h2>Your junior SWE learning home.</h2>
+        <p>Docker, AWS, Terraform, languages and APIs—then a fresh quest from any discovery. Keep the explanation and revisit it.</p>
+      </div>
+      <div className="actions">
+        <a className="primary" href="#studio">Open learning quests →</a>
+        <a href="#journal">My recall queue ↗</a>
+      </div>
+    </section>
+    <div className="stats">
       <div>
         <strong>{data.items.length}</strong>
         <span>things to discover</span>
@@ -102,13 +112,13 @@ export function Home({ data, store }: {
       <p className="clamp">{item.description}</p>
       <External url={item.url}>Explore source</External>
     </article>)}</div>
-    <Freshness data={data}/>
+    <Freshness data={data} />
   </>;
 }
 export function Freshness({ data }: {
-    data: Data;
+  data: Data;
 }) {
-    return <details className="source-health">
+  return <details className="source-health">
     <summary>◌ Feed health · last successful collection {checkedTime(data.feed.last_success)} · {data.feed.sources.filter(s => s.status === 'ok').length}/{data.feed.sources.length} sources healthy</summary>
     <p>The collector is scheduled every 3 hours. GitHub may delay scheduled runs. This page rechecks the published snapshot every 5 minutes while visible. “Refresh snapshot” reads the latest publication; it does not start a crawl.</p>
     <p>Source dates and observed star counts are evidence of recency and popularity. They do not establish quality, safety or workplace approval.</p>

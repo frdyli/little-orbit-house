@@ -1,21 +1,21 @@
-import { useEffect, useState } from 'react';
-import type { Data, Item, Track, District } from '../types';
+import { useEffect,useState } from 'react';
+import type { Data,Track } from '../types';
 import type { Store } from '../ui';
-import { External, Empty, Dialog, Heading, date, checkedTime, number } from '../ui';
+import { External,Heading } from '../ui';
 export function Learning({ data, store, id }: {
-    data: Data;
-    store: Store;
-    id?: string;
+  data: Data;
+  store: Store;
+  id?: string;
 }) {
-    const lesson = data.lessons.find(l => l.id === id);
-    const [reveal, setReveal] = useState(false);
-    useEffect(() => {
-        setReveal(false);
-        if (lesson)
-            store.update({ lastActivity: { kind: 'learn', id: lesson.id, title: lesson.title } });
-    }, [id]);
+  const lesson = data.lessons.find(l => l.id === id);
+  const [reveal, setReveal] = useState(false);
+  useEffect(() => {
+    setReveal(false);
     if (lesson)
-        return <>
+      store.update({ lastActivity: { kind: 'learn', id: lesson.id, title: lesson.title } });
+  }, [id]);
+  if (lesson)
+    return <>
       <a className="back-link" href="#learn">← All lessons & tracks</a>
       <Heading eyebrow={`${lesson.topic.toUpperCase()} / ABOUT ${lesson.minutes} MINUTES`} title={lesson.title}>{lesson.outcome}</Heading>
       <div className="lesson-layout">
@@ -53,10 +53,10 @@ export function Learning({ data, store, id }: {
             <h2>Check your understanding</h2>
             <p>{lesson.recall}</p>
             <ul>{lesson.rubric.map(r => <li key={r}>{r}</li>)}</ul>
-            <label className="field">Your evidence or explanation<textarea aria-label="Your evidence or explanation" placeholder="A result, a test, or an explanation in your own words…" value={store.progress.notes[lesson.id] || ''} onChange={e => store.update({ notes: { [lesson.id]: e.target.value } })}/>
+            <label className="field">Your evidence or explanation<textarea aria-label="Your evidence or explanation" placeholder="A result, a test, or an explanation in your own words…" value={store.progress.notes[lesson.id] || ''} onChange={e => store.update({ notes: { [lesson.id]: e.target.value } })} />
             </label>
             <label className="check">
-              <input type="checkbox" checked={!!store.progress.lessons[lesson.id]} onChange={e => store.update({ lessons: { [lesson.id]: e.target.checked } })}/>I tried the exercise and checked the result</label>
+              <input type="checkbox" checked={!!store.progress.lessons[lesson.id]} onChange={e => store.update({ lessons: { [lesson.id]: e.target.checked } })} />I tried the exercise and checked the result</label>
             <small>Self-reported practice, saved privately on this browser.</small>
           </section>
           <section>
@@ -76,9 +76,19 @@ export function Learning({ data, store, id }: {
         </aside>
       </div>
     </>;
-    return <>
+  return <>
     <Heading eyebrow="THE SKILL LIBRARY" title="Open an idea. Make it yours.">Worked examples first. A little experiment next. Evidence of what you can actually explain.</Heading>
-    <section className="card next-step"><div><h2>Start with foundations. Keep growing with the feed.</h2><p>Docker, AWS, Terraform and languages have guided practice packs. Every current discovery can open a source-derived quest.</p></div><a className="primary" href="#studio">Open learning quests →</a></section><div className="section-title"><h2>Editorial worked examples</h2></div><div className="three-grid">{data.lessons.map(l => <a className="card lesson-card" key={l.id} href={`#learn/${l.id}`}>
+    <section className="card next-step">
+      <div>
+        <h2>Start with foundations. Keep growing with the feed.</h2>
+        <p>Docker, AWS, Terraform and languages have guided practice packs. Every current discovery can open a source-derived quest.</p>
+      </div>
+      <a className="primary" href="#studio">Open learning quests →</a>
+    </section>
+    <div className="section-title">
+      <h2>Editorial worked examples</h2>
+    </div>
+    <div className="three-grid">{data.lessons.map(l => <a className="card lesson-card" key={l.id} href={`#learn/${l.id}`}>
       <span className="category">{l.topic}</span>
       <h3>{l.title}</h3>
       <p>{l.outcome}</p>
@@ -95,17 +105,17 @@ export function Learning({ data, store, id }: {
       <a href="#roadmap">See a guided route ↗</a>
     </div>
     <p className="muted">Track checklists record your own practice, including progress from the 3D books. They are learning prompts, not completed courses.</p>
-    <div className="two-grid">{data.learning.tracks.map(t => <TrackCard key={t.id} track={t} store={store}/>)}</div>
+    <div className="two-grid">{data.learning.tracks.map(t => <TrackCard key={t.id} track={t} store={store} />)}</div>
   </>;
 }
 function TrackCard({ track, store }: {
-    track: Track;
-    store: Store;
+  track: Track;
+  store: Store;
 }) {
-    return <section className="card track">
+  return <section className="card track">
     <div className="eyebrow">{track.icon} {track.subtitle}</div>
     <h3>{track.title}</h3>{track.steps.map((step, i) => <label className="check" key={i}>
-      <input type="checkbox" data-step={`${track.id}-${i}`} checked={!!store.progress.steps[`${track.id}-${i}`]} onChange={e => store.update({ steps: { [`${track.id}-${i}`]: e.target.checked } })}/>
+      <input type="checkbox" data-step={`${track.id}-${i}`} checked={!!store.progress.steps[`${track.id}-${i}`]} onChange={e => store.update({ steps: { [`${track.id}-${i}`]: e.target.checked } })} />
       <span>{step}</span>
     </label>)}</section>;
 }

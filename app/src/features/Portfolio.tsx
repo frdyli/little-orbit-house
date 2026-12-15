@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
-import type { Data, Item, Track, District } from '../types';
+import { useState } from 'react';
+import type { Data } from '../types';
 import type { Store } from '../ui';
-import { External, Empty, Dialog, Heading, date, checkedTime, number } from '../ui';
+import { External,Heading } from '../ui';
 export function Portfolio({ data, store }: {
-    data: Data;
-    store: Store;
+  data: Data;
+  store: Store;
 }) {
-    const { draft } = store.progress;
-    const [saved, setSaved] = useState(false);
-    const fields = [['title', 'Project title'], ['problem', 'Problem and intended user'], ['design', 'Design and alternatives'], ['validation', 'How you tested it'], ['results', 'Results, evidence and limitations'], ['next', 'What you would build next']];
-    function exportDraft() { const text = '# ' + (draft.title || 'My project') + '\n\n' + fields.slice(1).map(([key, label]) => '## ' + label + '\n\n' + (draft[key] || 'Add your evidence here.')).join('\n\n'); store.download('my-project-case-study.md', text, 'text/markdown'); }
-    return <>
+  const { draft } = store.progress;
+  const [saved, setSaved] = useState(false);
+  const fields = [['title', 'Project title'], ['problem', 'Problem and intended user'], ['design', 'Design and alternatives'], ['validation', 'How you tested it'], ['results', 'Results, evidence and limitations'], ['next', 'What you would build next']];
+  function exportDraft() { const text = '# ' + (draft.title || 'My project') + '\n\n' + fields.slice(1).map(([key, label]) => '## ' + label + '\n\n' + (draft[key] || 'Add your evidence here.')).join('\n\n'); store.download('my-project-case-study.md', text, 'text/markdown'); }
+  return <>
     <Heading eyebrow="THE PORTFOLIO SHELF" title="Show what you can explain.">A working demo matters. So do your design choices, your tests and what you learned when things failed.</Heading>
     <section className="card case-study">
       <span className="eyebrow">CASE STUDY / THIS VERY PROJECT</span>
@@ -19,7 +19,12 @@ export function Portfolio({ data, store }: {
         <b>The problem:</b> a stream of new tools is easy to collect and hard to turn into engineering ability.</p>
       <p>
         <b>The experience:</b> a React and TypeScript learning desk shares public content and browser-local progress with a Three.js exploration world. Worked lessons connect discovery to small experiments and portfolio evidence.</p>
-      <p><b>The learning engine:</b> versioned content packs describe foundations, reusable activity templates and world destinations. New feed items open source-derived practice briefs. Monthly archive shards retain discoveries, while weekly boards record observed popularity and growth. Private activity snapshots preserve what you studied.</p><p><a href="https://github.com/frdyli/little-orbit-house/blob/main/docs/architecture-review.md" target="_blank" rel="noreferrer">Read the architecture review and decision records ↗</a></p><div className="architecture">
+      <p>
+        <b>The learning engine:</b> versioned content packs describe foundations, reusable activity templates and world destinations. New feed items open source-derived practice briefs. Monthly archive shards retain discoveries, while weekly boards record observed popularity and growth. Private activity snapshots preserve what you studied.</p>
+      <p>
+        <a href="https://github.com/frdyli/little-orbit-house/blob/main/docs/architecture-review.md" target="_blank" rel="noreferrer">Read the architecture review and decision records ↗</a>
+      </p>
+      <div className="architecture">
         <div>
           <b>Public sources</b>
           <small>GitHub APIs · company feeds</small>
@@ -87,7 +92,7 @@ export function Portfolio({ data, store }: {
     </article>)}</div>
     <section className="card draft space-top">
       <span className="eyebrow">YOUR PRIVATE CASE STUDY DRAFT</span>
-      <h2>Build the story as you build the project.</h2>{fields.map(([key, label]) => <label className="field" key={key}>{label}{key === 'title' ? <input aria-label={label} value={draft[key] || ''} onChange={e => { store.update({ draft: { [key]: e.target.value } }); setSaved(false); }}/> : <textarea aria-label={label} value={draft[key] || ''} onChange={e => { store.update({ draft: { [key]: e.target.value } }); setSaved(false); }}/>}</label>)}<div className="actions">
+      <h2>Build the story as you build the project.</h2>{fields.map(([key, label]) => <label className="field" key={key}>{label}{key === 'title' ? <input aria-label={label} value={draft[key] || ''} onChange={e => { store.update({ draft: { [key]: e.target.value } }); setSaved(false); }} /> : <textarea aria-label={label} value={draft[key] || ''} onChange={e => { store.update({ draft: { [key]: e.target.value } }); setSaved(false); }} />}</label>)}<div className="actions">
         <button className="primary" onClick={() => setSaved(true)}>{saved ? 'Draft saved locally ✓' : 'Save private draft'}</button>
         <button className="secondary" onClick={exportDraft}>Export case study .md</button>
       </div>
