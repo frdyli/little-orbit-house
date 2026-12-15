@@ -1,6 +1,6 @@
 {
-  "last_attempt": "2026-12-15T06:30:50.211976+00:00",
-  "last_success": "2026-12-15T06:30:50.211984+00:00",
+  "last_attempt": "2026-12-15T06:38:53.517111+00:00",
+  "last_success": "2026-12-15T06:38:53.517119+00:00",
   "sources": [
     {
       "name": "openai/codex",
@@ -145,6 +145,136 @@
   ],
   "items": [
     {
+      "id": "56a151a09b3e4f3c4234",
+      "title": "aqua5230/usage",
+      "url": "https://github.com/aqua5230/usage",
+      "description": "Keep your Claude Code, Codex, Antigravity, Grok CLI and Muse Code quota on screen: 5-hour and weekly limits with reset countdowns, in the macOS menu bar or Windows tray. Free, open source, no telemetry.",
+      "category": "Coding & devtools",
+      "kind": "Unreviewed repo candidate",
+      "published_at": null,
+      "collected_at": "2026-12-15T06:38:53.516974+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "\u2726",
+      "source_hash": "35d0496060abd4ce46446dd42cb4848b935d01634a6236db4506042baef4e80c"
+    },
+    {
+      "id": "01725d0835a5241f1a38",
+      "title": "agentic-os-org/ANOLISA",
+      "url": "https://github.com/agentic-os-org/ANOLISA",
+      "description": "ANOLISA (Agentic Nexus Operating Layer & Interface System Architecture) | Agentic OS with runtime, security, observability, and Tokenless response compression for lower token usage and cost.",
+      "category": "Coding & devtools",
+      "kind": "Unreviewed repo candidate",
+      "published_at": null,
+      "collected_at": "2026-12-15T06:38:53.516951+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "\u2726",
+      "source_hash": "a2ab25457a00a3f3b8c09a03b04a4eb518c7b4bae2e44eb59736222c0b1951d1"
+    },
+    {
+      "id": "043c38933d4d42cd625b",
+      "title": "Kangentic/kangentic",
+      "url": "https://github.com/Kangentic/kangentic",
+      "description": "An agentic development environment for AI coding agents",
+      "category": "Coding & devtools",
+      "kind": "Unreviewed repo candidate",
+      "published_at": null,
+      "collected_at": "2026-12-15T06:38:53.516925+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "\u2726",
+      "source_hash": "d0c14d3056448f5ee6240dfe2ed8ed473cf31b3479c558dfe9977c9fc9b8122f"
+    },
+    {
+      "id": "99bb1f684a89c2e55ed7",
+      "title": "autonomous-ai/openharness",
+      "url": "https://github.com/autonomous-ai/openharness",
+      "description": "The ultimate harness for coding agents and beyond. All your agents. All your machines. One command center. Start with code, then follow your curiosity and build across disciplines: CAD, circuits, robots, games and music.",
+      "category": "Coding & devtools",
+      "kind": "Unreviewed repo candidate",
+      "published_at": null,
+      "collected_at": "2026-12-15T06:38:53.516901+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "\u2726",
+      "source_hash": "0e61c43e25cc1fecaa3d490e1740aecc76b7dd8844e8efe5b9f99bc30844a4b5"
+    },
+    {
+      "id": "4a9af95178960d515941",
+      "title": "epilande/ccmux",
+      "url": "https://github.com/epilande/ccmux",
+      "description": "\ud83d\udd2e Run all your AI coding agents in tmux: jump to the one that needs you, spawn them into worktrees, and hand work between them",
+      "category": "Coding & devtools",
+      "kind": "Unreviewed repo candidate",
+      "published_at": null,
+      "collected_at": "2026-12-15T06:38:53.516850+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "\u2726",
+      "source_hash": "4f811aad8db72c250412711c527499f98413b3d0ddb9b6a659d56db0b9bed2b7"
+    },
+    {
+      "id": "dbbcb182b33b2dd84bd0",
+      "title": "citrolabs/ego-lite",
+      "url": "https://github.com/citrolabs/ego-lite",
+      "description": "The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.",
+      "category": "Agents & workflows",
+      "kind": "Unreviewed repo candidate",
+      "published_at": null,
+      "collected_at": "2026-12-15T06:38:53.073403+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "\u2726",
+      "source_hash": "30ad0ee0ba6523d4ef40c9cf80aa82e72b068fcf3d276946f3cb4b4dbd3556f8"
+    },
+    {
+      "id": "ec2b8bd43eefd65f9cb1",
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "category": "Agents & workflows",
+      "kind": "Unreviewed repo candidate",
+      "published_at": null,
+      "collected_at": "2026-12-15T06:38:53.073378+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "\u2726",
+      "source_hash": "ad2e9ffbd873d0bec5a9d7ca5911a8c3620ec346c9d0a51a483e3ab23eb81f45"
+    },
+    {
+      "id": "6b341b48dc38bcfe482b",
+      "title": "3441293738/creatorhub",
+      "url": "https://github.com/3441293738/creatorhub",
+      "description": "\u672c\u5730\u4f18\u5148\u7684 11 \u5e73\u53f0 AI \u521b\u4f5c\u4e0e\u77e9\u9635\u5de5\u4f5c\u53f0\uff1a\u91c7\u96c6\u76d1\u63a7\u4e0e\u589e\u957f\u9884\u8b66 \u2192 AI \u6587\u6848\u62c6\u89e3 \u2192 \u89c6\u9891\u4e8c\u521b\u65e0\u9650\u753b\u5e03 \u2192 \u77e9\u9635\u7fa4\u53d1\uff08\u652f\u6301\u6307\u7eb9\u6d4f\u89c8\u5668\u4e0e MCP\uff09\u3002\u8986\u76d6\u6296\u97f3/\u5c0f\u7ea2\u4e66/\u6d77\u5916\u5c0f\u7ea2\u4e66(RedNote)/\u5feb\u624b/\u89c6\u9891\u53f7/\u54d4\u54e9\u54d4\u54e9/TikTok/YouTube/Instagram/X(Twitter)/Facebook | Local-first AI Creator Studio",
+      "category": "Agents & workflows",
+      "kind": "Unreviewed repo candidate",
+      "published_at": null,
+      "collected_at": "2026-12-15T06:38:53.073358+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "\u2726",
+      "source_hash": "d7210991412eba6a670d383e9ec01c98a346b29d1d08cb3ca99322345eca33a0"
+    },
+    {
+      "id": "99cc8cc2964bda666975",
+      "title": "rome-os/rome",
+      "url": "https://github.com/rome-os/rome",
+      "description": "A compounding agent OS for recursive agents. Also an open source alternative to Grok Bot and Meta's Muse.",
+      "category": "Agents & workflows",
+      "kind": "Unreviewed repo candidate",
+      "published_at": null,
+      "collected_at": "2026-12-15T06:38:53.073327+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "\u2726",
+      "source_hash": "13f89a4923d4407cc78f853c26d62333c902aadab59386f6886ef3bfdacfa802"
+    },
+    {
+      "id": "75b90b8224bac171a5ab",
+      "title": "Pinvou/pinvou-agent",
+      "url": "https://github.com/Pinvou/pinvou-agent",
+      "description": "Open-source desktop AI agent for tools, files, knowledge, workflows, and real deliverables.",
+      "category": "Agents & workflows",
+      "kind": "Unreviewed repo candidate",
+      "published_at": null,
+      "collected_at": "2026-12-15T06:38:53.073280+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "\u2726",
+      "source_hash": "a5e4fd07c8b81cb1a6fa6a1ced6bff0d1321a0650041afd39209af8e347a87c0"
+    },
+    {
       "id": "1922d9d520f9ceba156c",
       "title": "QwenLM/qwen-code",
       "url": "https://github.com/QwenLM/qwen-code",
@@ -156,19 +286,6 @@
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "3848750a3e9b34cfe35bd25f746bd842cdcbe001c08371a53b215d6ef674f1f0"
-    },
-    {
-      "id": "01725d0835a5241f1a38",
-      "title": "agentic-os-org/ANOLISA",
-      "url": "https://github.com/agentic-os-org/ANOLISA",
-      "description": "ANOLISA (Agentic Nexus Operating Layer & Interface System Architecture) | Agentic OS with runtime, security, observability, and Tokenless response compression for lower token usage and cost.",
-      "category": "Coding & devtools",
-      "kind": "Unreviewed repo candidate",
-      "published_at": null,
-      "collected_at": "2026-12-15T06:30:50.211822+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "\u2726",
-      "source_hash": "a2ab25457a00a3f3b8c09a03b04a4eb518c7b4bae2e44eb59736222c0b1951d1"
     },
     {
       "id": "15050b602ba6fbb25b80",
@@ -236,32 +353,6 @@
       "source_hash": "1febe92cd02711fdfb4c9912db683cad3e2475fefcda49d82a4f97cab8e4007e"
     },
     {
-      "id": "6b341b48dc38bcfe482b",
-      "title": "3441293738/creatorhub",
-      "url": "https://github.com/3441293738/creatorhub",
-      "description": "\u672c\u5730\u4f18\u5148\u7684 11 \u5e73\u53f0 AI \u521b\u4f5c\u4e0e\u77e9\u9635\u5de5\u4f5c\u53f0\uff1a\u91c7\u96c6\u76d1\u63a7\u4e0e\u589e\u957f\u9884\u8b66 \u2192 AI \u6587\u6848\u62c6\u89e3 \u2192 \u89c6\u9891\u4e8c\u521b\u65e0\u9650\u753b\u5e03 \u2192 \u77e9\u9635\u7fa4\u53d1\uff08\u652f\u6301\u6307\u7eb9\u6d4f\u89c8\u5668\u4e0e MCP\uff09\u3002\u8986\u76d6\u6296\u97f3/\u5c0f\u7ea2\u4e66/\u6d77\u5916\u5c0f\u7ea2\u4e66(RedNote)/\u5feb\u624b/\u89c6\u9891\u53f7/\u54d4\u54e9\u54d4\u54e9/TikTok/YouTube/Instagram/X(Twitter)/Facebook | Local-first AI Creator Studio",
-      "category": "Agents & workflows",
-      "kind": "Unreviewed repo candidate",
-      "published_at": null,
-      "collected_at": "2026-12-15T06:30:49.864821+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "\u2726",
-      "source_hash": "d7210991412eba6a670d383e9ec01c98a346b29d1d08cb3ca99322345eca33a0"
-    },
-    {
-      "id": "ec2b8bd43eefd65f9cb1",
-      "title": "NousResearch/hermes-agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "description": "The agent that grows with you",
-      "category": "Agents & workflows",
-      "kind": "Unreviewed repo candidate",
-      "published_at": null,
-      "collected_at": "2026-12-15T06:30:49.864789+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "\u2726",
-      "source_hash": "ad2e9ffbd873d0bec5a9d7ca5911a8c3620ec346c9d0a51a483e3ab23eb81f45"
-    },
-    {
       "id": "a80f56f832cd8f29b50f",
       "title": "Comfy-Org/ComfyUI \u00b7 v0.49.0",
       "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0",
@@ -269,7 +360,7 @@
       "category": "Creative & hobbies",
       "kind": "GitHub release",
       "published_at": "2026-12-15T01:20:26Z",
-      "collected_at": "2026-12-15T06:30:48.314063+00:00",
+      "collected_at": "2026-12-15T06:38:51.165104+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "88424ebe9c21a84b5faa297d7c24ea5bee4f93502a87eaae4c390884505fdfe2"
@@ -282,7 +373,7 @@
       "category": "Agents & workflows",
       "kind": "GitHub release",
       "published_at": "2026-12-14T23:05:17Z",
-      "collected_at": "2026-12-15T06:30:44.691908+00:00",
+      "collected_at": "2026-12-15T06:38:46.614986+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "aae407e8ce105c5b51a1170c9ad4476616f635c1e7978b9d56e83947b50f58f2"
@@ -295,7 +386,7 @@
       "category": "Agents & workflows",
       "kind": "GitHub release",
       "published_at": "2026-12-14T22:29:11Z",
-      "collected_at": "2026-12-15T06:30:44.691982+00:00",
+      "collected_at": "2026-12-15T06:38:46.615054+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "1e96aa05fdaeb16207eaacc690f2900c575285e72054b5d966086ddedfdd4c8c"
@@ -308,7 +399,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-14T20:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.296994+00:00",
+      "collected_at": "2026-12-15T06:38:52.365750+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "6cf7c15a46a18d16b975a9be5b03ce3e1b51e6955d0cc1235d7d8f426331c507"
@@ -321,7 +412,7 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-14T19:55:28Z",
-      "collected_at": "2026-12-15T06:30:42.933166+00:00",
+      "collected_at": "2026-12-15T06:38:44.533195+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "2a4a04db361a96024319bcdf2aacc55e287f3bee26af5f73ef396cbd56325e6c"
@@ -334,7 +425,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-14T18:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297052+00:00",
+      "collected_at": "2026-12-15T06:38:52.365805+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "b0736f4ede74ca7ef05aa2bb5478815d5655efef0196a939d28b3489fe31e3b0"
@@ -347,7 +438,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-14T18:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297151+00:00",
+      "collected_at": "2026-12-15T06:38:52.365878+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "baf451bad56e5e1764589bdf11e5e92841fe783514ae6a3ab6b449b46a94902f"
@@ -360,7 +451,7 @@
       "category": "Agents & workflows",
       "kind": "GitHub release",
       "published_at": "2026-12-14T13:37:49Z",
-      "collected_at": "2026-12-15T06:30:45.197708+00:00",
+      "collected_at": "2026-12-15T06:38:47.246556+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "67cdcdee6d67e81fa6b7dcb536d9a2a5efbf4ae4400623de65d49ff179a06a78"
@@ -373,7 +464,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-14T12:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297094+00:00",
+      "collected_at": "2026-12-15T06:38:52.365844+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "b2f4b7d38d680a60d4b71451f986edec2b6a2bdeb781d00fd2a241d722a29936"
@@ -386,7 +477,7 @@
       "category": "Agents & workflows",
       "kind": "GitHub release",
       "published_at": "2026-12-14T11:56:58Z",
-      "collected_at": "2026-12-15T06:30:45.197238+00:00",
+      "collected_at": "2026-12-15T06:38:47.246163+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "c778b695c0a7086d77fa3c1a56add797eff771706f809a13fb2c6976bb8213b6"
@@ -399,7 +490,7 @@
       "category": "ML & evaluation",
       "kind": "GitHub release",
       "published_at": "2026-12-14T09:51:14Z",
-      "collected_at": "2026-12-15T06:30:46.622537+00:00",
+      "collected_at": "2026-12-15T06:38:49.157622+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "46ac921f1f5af203fed0d97bb85c93cd15a674bc43a14dc532baba46aa0eb43f"
@@ -412,7 +503,7 @@
       "category": "Workplace & documents",
       "kind": "GitHub release",
       "published_at": "2026-12-14T08:23:20Z",
-      "collected_at": "2026-12-15T06:30:45.496845+00:00",
+      "collected_at": "2026-12-15T06:38:47.556827+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "405b8e0c4ca533971c1f081efd790a40388b4dc318aaf41e4e761af0784c394c"
@@ -425,7 +516,7 @@
       "category": "Workplace & documents",
       "kind": "GitHub release",
       "published_at": "2026-12-14T08:20:27Z",
-      "collected_at": "2026-12-15T06:30:45.496906+00:00",
+      "collected_at": "2026-12-15T06:38:47.556886+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "9a0b5ea4073aa3f1397c0de7d9e2349d3dea54e87a1a5f34e8ea42f255108266"
@@ -438,7 +529,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-14T00:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297196+00:00",
+      "collected_at": "2026-12-15T06:38:52.365911+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "9c610f46d7bb96f643b36ec7f8a4325393de76559c285fb66ade560dce057dba"
@@ -451,7 +542,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-14T00:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297240+00:00",
+      "collected_at": "2026-12-15T06:38:52.365943+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "6080f10a597804899138781bcc1c8b4bb4cfacf3706095bc9a5644e9add08687"
@@ -464,7 +555,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-14T00:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297277+00:00",
+      "collected_at": "2026-12-15T06:38:52.365979+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "df73e676e3af648c82b1ca93b6cbf9333286a3c3bcce1c52caae70b6f0a69829"
@@ -477,7 +568,7 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-12T10:36:16Z",
-      "collected_at": "2026-12-15T06:30:49.236123+00:00",
+      "collected_at": "2026-12-15T06:38:52.279294+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "0db24301c3ff263bb4160f322eec2c599a2eb8460f3b10d0ea39669d8e6f6598"
@@ -490,7 +581,7 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-11T19:54:56Z",
-      "collected_at": "2026-12-15T06:30:42.933900+00:00",
+      "collected_at": "2026-12-15T06:38:44.533631+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "287ea79f81484e6c28385558239e8287f2c1deba952ec4c3e2c83d2bebcbf854"
@@ -503,7 +594,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-11T19:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297316+00:00",
+      "collected_at": "2026-12-15T06:38:52.366011+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "fe860cf9365bbe36f8c62a3f261987e50620d3a4220f405c45f46e143c285ba3"
@@ -516,7 +607,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-11T00:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297353+00:00",
+      "collected_at": "2026-12-15T06:38:52.366046+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "30d5ccfbc3a76f8d5de1db763d91937890746f7d4903cc2b83d2d9f39fa05312"
@@ -529,7 +620,7 @@
       "category": "Testing & reliability",
       "kind": "GitHub release",
       "published_at": "2026-12-10T20:33:27Z",
-      "collected_at": "2026-12-15T06:30:43.552781+00:00",
+      "collected_at": "2026-12-15T06:38:45.139623+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "710879d255f6164eb9a804c04f8e9fdb3d5ffc99404edf44f234ccfac9532520"
@@ -542,7 +633,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-10T17:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.447633+00:00",
+      "collected_at": "2026-12-15T06:38:52.665121+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "dff1d4a04b91d5e8b390a802ec3191084f9a47f5f2abc8158fcde7f8ce451326"
@@ -555,7 +646,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-10T17:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.447706+00:00",
+      "collected_at": "2026-12-15T06:38:52.665176+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "59a8ba178127fddb47ee5f27d92d467b11380970b7815b6db3dc5b589cfebfbf"
@@ -568,7 +659,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-10T17:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.447765+00:00",
+      "collected_at": "2026-12-15T06:38:52.665218+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "ee81c28da03e72e1f5059e591c8f313bc616dc562237c57d803bc21b096af538"
@@ -581,7 +672,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-10T16:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.447821+00:00",
+      "collected_at": "2026-12-15T06:38:52.665264+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "badd67214204220256acfbd779e62d3385c5374a863301071ccdc933dfe052b3"
@@ -594,7 +685,7 @@
       "category": "Robotics & embodied AI",
       "kind": "GitHub release",
       "published_at": "2026-12-10T15:58:04Z",
-      "collected_at": "2026-12-15T06:30:47.995252+00:00",
+      "collected_at": "2026-12-15T06:38:50.851035+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "1728093805d37aa6878079b6d7c9ffd6658239681a0b2b721b5ba13dbd97bcae"
@@ -607,7 +698,7 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-10T15:16:26Z",
-      "collected_at": "2026-12-15T06:30:49.236462+00:00",
+      "collected_at": "2026-12-15T06:38:52.279556+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "417d78a433dbe2b397654b217a2d2cada339c266779cb4249c951996edf3823e"
@@ -620,7 +711,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-10T15:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297387+00:00",
+      "collected_at": "2026-12-15T06:38:52.366081+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "02389f761d324d4b2815d7b12341ab06a6f459c53175cb6ea443872412ab9c72"
@@ -633,7 +724,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-10T14:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297424+00:00",
+      "collected_at": "2026-12-15T06:38:52.366110+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "1826e14b37d9f4684b7f54fc912855a4d2ffc4f92945353ee17e7216c8f601fa"
@@ -646,7 +737,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-10T12:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.297459+00:00",
+      "collected_at": "2026-12-15T06:38:52.366141+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "c62866b6ca33ad1f50f672b6efc0266594322d18b959e57385dcb4e6927e07b2"
@@ -659,7 +750,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-09T22:30:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.447865+00:00",
+      "collected_at": "2026-12-15T06:38:52.665301+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "4d62faa56fcaad2532b267e8acb7dd20cffb07f88b01acf9d34e7b266783fc4a"
@@ -672,7 +763,7 @@
       "category": "Creative & hobbies",
       "kind": "GitHub release",
       "published_at": "2026-12-09T20:37:32Z",
-      "collected_at": "2026-12-15T06:30:48.314399+00:00",
+      "collected_at": "2026-12-15T06:38:51.165362+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "3347009b5893dd68a1e86e18046e79d768b12220d3abcf232637d3fec620b6a2"
@@ -685,7 +776,7 @@
       "category": "Observability",
       "kind": "GitHub release",
       "published_at": "2026-12-09T17:36:56Z",
-      "collected_at": "2026-12-15T06:30:44.136635+00:00",
+      "collected_at": "2026-12-15T06:38:45.906492+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "d653dad57ea53e668a8a3dbd05fc57308a5d8f32bfd9ff710838e7502c8738c2"
@@ -698,7 +789,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-09T17:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.447910+00:00",
+      "collected_at": "2026-12-15T06:38:52.665338+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "5cbfd4c75ae740a33b105e2dd4944dff098850f94b9d98f4341acaf9dcd67775"
@@ -711,7 +802,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-08T17:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.447952+00:00",
+      "collected_at": "2026-12-15T06:38:52.665373+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "b30e63c445d11adb1a0d7b6a4d76a66d321e9636510e7da83f9388c1410a595f"
@@ -724,7 +815,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-08T17:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.447993+00:00",
+      "collected_at": "2026-12-15T06:38:52.665407+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "c5e6eb0bcb4925cdca53be7166b986364b7262f60c36551d5f909a573f64efad"
@@ -737,7 +828,7 @@
       "category": "Latency & performance",
       "kind": "GitHub release",
       "published_at": "2026-12-08T11:07:57Z",
-      "collected_at": "2026-12-15T06:30:44.425563+00:00",
+      "collected_at": "2026-12-15T06:38:46.310719+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "096fbd5e558481ba4871a5a253911363bc8b1e26818eda7f5628a598da1e4924"
@@ -750,7 +841,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-07T18:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.448031+00:00",
+      "collected_at": "2026-12-15T06:38:52.665441+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "f18124a4743e37d369f99c7fa402c6e0b67f10be1d093015589871c263034f04"
@@ -763,7 +854,7 @@
       "category": "Models & local AI",
       "kind": "GitHub release",
       "published_at": "2026-12-05T16:41:42Z",
-      "collected_at": "2026-12-15T06:30:48.899746+00:00",
+      "collected_at": "2026-12-15T06:38:51.844317+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "ede4da9aa567e6b2c694067d3191f2b3c380023b04e06b92037ad9c7df245288"
@@ -776,7 +867,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-03T18:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.448069+00:00",
+      "collected_at": "2026-12-15T06:38:52.665474+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "318240d55f00082d7fd8e0ccbbfafb3a77920e4320b839d79513cb878f4212ef"
@@ -789,7 +880,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-03T17:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.448107+00:00",
+      "collected_at": "2026-12-15T06:38:52.665508+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "d99fd39953b4db55f4275cd7edeae52a51c2ead1c122b862a3d93f48392f244c"
@@ -802,7 +893,7 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-03T14:00:00+00:00",
-      "collected_at": "2026-12-15T06:30:49.448178+00:00",
+      "collected_at": "2026-12-15T06:38:52.665546+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "fa17e015cc6d88de35f77ad2fcd988d66f36cf9d1954262525897cead06fbc68"
@@ -815,7 +906,7 @@
       "category": "Workplace & documents",
       "kind": "GitHub release",
       "published_at": "2026-12-03T05:00:58Z",
-      "collected_at": "2026-12-15T06:30:43.234907+00:00",
+      "collected_at": "2026-12-15T06:38:44.838420+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "413d5b468484dc5da494f76d8a8ea349fbc360cfcd02173cea5a3d2821225a37"
@@ -828,7 +919,7 @@
       "category": "Testing & reliability",
       "kind": "GitHub release",
       "published_at": "2026-12-01T19:43:07Z",
-      "collected_at": "2026-12-15T06:30:43.552831+00:00",
+      "collected_at": "2026-12-15T06:38:45.139679+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "06c529c7d4327414c901dee4a2eafe48b6b00049f8f2c34b6877585e7f8b8e9b"
@@ -841,7 +932,7 @@
       "category": "Data & databases",
       "kind": "GitHub release",
       "published_at": "2026-12-01T15:48:40Z",
-      "collected_at": "2026-12-15T06:30:46.087032+00:00",
+      "collected_at": "2026-12-15T06:38:48.439898+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "b02d3e3d82c55e8a6d1e4638580fafa22760579d02444db1705186675d07fe04"
@@ -854,7 +945,7 @@
       "category": "Data & databases",
       "kind": "GitHub release",
       "published_at": "2026-11-24T18:19:22Z",
-      "collected_at": "2026-12-15T06:30:46.088633+00:00",
+      "collected_at": "2026-12-15T06:38:48.441150+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "24b39f2218fe4008031130dc4bf346e7bbe09f80a0bc5e153329e46e5034b182"
@@ -867,7 +958,7 @@
       "category": "Observability",
       "kind": "GitHub release",
       "published_at": "2026-11-23T22:26:33Z",
-      "collected_at": "2026-12-15T06:30:44.136976+00:00",
+      "collected_at": "2026-12-15T06:38:45.906844+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "855463dd30f90a21e011a51965caddc840ebdbd4573b803ca4ba7db2cad646e4"
@@ -880,7 +971,7 @@
       "category": "Data & databases",
       "kind": "GitHub release",
       "published_at": "2026-11-20T13:34:16Z",
-      "collected_at": "2026-12-15T06:30:45.820065+00:00",
+      "collected_at": "2026-12-15T06:38:48.053922+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "fb25f6df3b222d480c725b090474bbc5f38a41459829d74c9087a2c5026bacf4"
@@ -893,7 +984,7 @@
       "category": "Latency & performance",
       "kind": "GitHub release",
       "published_at": "2026-11-16T23:22:00Z",
-      "collected_at": "2026-12-15T06:30:44.427059+00:00",
+      "collected_at": "2026-12-15T06:38:46.312210+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "4ee3e19e1d2804e9028c166b13cd6db9c5feda6eeb80cef30080cab8e44e41ca"
@@ -906,7 +997,7 @@
       "category": "Latency & performance",
       "kind": "GitHub release",
       "published_at": "2026-11-13T13:35:31Z",
-      "collected_at": "2026-12-15T06:30:43.855127+00:00",
+      "collected_at": "2026-12-15T06:38:45.495235+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "9a843b5ddbf5073f180cd719c6dd398e04c7ff82cea9f2cbbab784d61d1a8b82"
@@ -919,7 +1010,7 @@
       "category": "Latency & performance",
       "kind": "GitHub release",
       "published_at": "2026-11-12T13:27:33Z",
-      "collected_at": "2026-12-15T06:30:43.855741+00:00",
+      "collected_at": "2026-12-15T06:38:45.495752+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "c5ba3910300a2e0a74559e81066d9d8afe9a27134e199b1479f9029be5562026"
@@ -932,7 +1023,7 @@
       "category": "Robotics & embodied AI",
       "kind": "GitHub release",
       "published_at": "2026-11-05T17:13:20Z",
-      "collected_at": "2026-12-15T06:30:47.996706+00:00",
+      "collected_at": "2026-12-15T06:38:50.852355+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "a10ec616ad35e6af94330c193ac444112e70d6a43558c42a674b12b088972699"
@@ -945,7 +1036,7 @@
       "category": "RL & decision-making",
       "kind": "GitHub release",
       "published_at": "2026-10-26T09:35:00Z",
-      "collected_at": "2026-12-15T06:30:47.162132+00:00",
+      "collected_at": "2026-12-15T06:38:49.770199+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "6421220637f22bbf780a15122b9e0cd822f11c700134d1fab0e098e6da04b387"
@@ -958,7 +1049,7 @@
       "category": "Workplace & documents",
       "kind": "GitHub release",
       "published_at": "2026-10-21T19:40:32Z",
-      "collected_at": "2026-12-15T06:30:43.235062+00:00",
+      "collected_at": "2026-12-15T06:38:44.838530+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "51d732c556eea37ecdc225dcedd88aa88ce5c2fb3001db9f64e64573eb1dd337"
@@ -971,7 +1062,7 @@
       "category": "Data & databases",
       "kind": "GitHub release",
       "published_at": "2026-10-21T12:49:12Z",
-      "collected_at": "2026-12-15T06:30:45.823246+00:00",
+      "collected_at": "2026-12-15T06:38:48.056877+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "825c1d04c964f1130ac40e18a39e5d0d3b0a81055d752cb59f4636a91c266cbd"
@@ -984,7 +1075,7 @@
       "category": "RL & decision-making",
       "kind": "GitHub release",
       "published_at": "2026-10-05T11:01:32Z",
-      "collected_at": "2026-12-15T06:30:46.898185+00:00",
+      "collected_at": "2026-12-15T06:38:49.479340+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "40e3f0f98cccf77cb5a1ddf464421db144540dc1d09f799ff00da436b11af966"
@@ -997,7 +1088,7 @@
       "category": "Graphs & networks",
       "kind": "GitHub release",
       "published_at": "2026-09-21T16:46:13Z",
-      "collected_at": "2026-12-15T06:30:47.448529+00:00",
+      "collected_at": "2026-12-15T06:38:50.141010+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "94dd613dfe6b97b10c0fff2ff069e9756d98823eccbbd1a1e53657cef0532b11"
@@ -1010,7 +1101,7 @@
       "category": "RL & decision-making",
       "kind": "GitHub release",
       "published_at": "2026-06-15T16:59:47Z",
-      "collected_at": "2026-12-15T06:30:47.162293+00:00",
+      "collected_at": "2026-12-15T06:38:49.770300+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "499d44d447656d20fdc6d67dc07c596187c7606b56b35e77ab220e472fe1bef3"
@@ -1023,7 +1114,7 @@
       "category": "RL & decision-making",
       "kind": "GitHub release",
       "published_at": "2026-04-22T13:46:23Z",
-      "collected_at": "2026-12-15T06:30:46.898306+00:00",
+      "collected_at": "2026-12-15T06:38:49.479444+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "b10d970f87046377e975b89f7fd0c1bee0bb91673a22b460c689708091e5b30f"
@@ -1036,7 +1127,7 @@
       "category": "ML & evaluation",
       "kind": "GitHub release",
       "published_at": "2026-04-06T05:49:14Z",
-      "collected_at": "2026-12-15T06:30:46.622485+00:00",
+      "collected_at": "2026-12-15T06:38:49.157546+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "4f5e9296bb2e68805f7055edddaba13a69daab78ebd6acfdf3560c988169020d"
@@ -1049,7 +1140,7 @@
       "category": "Quant & time series",
       "kind": "GitHub release",
       "published_at": "2017-08-08T20:57:57Z",
-      "collected_at": "2026-12-15T06:30:47.691532+00:00",
+      "collected_at": "2026-12-15T06:38:50.481328+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "a88f5c646e8fc20964b9e900e10851c674234ce86f88727c2513831d4738fab4"
@@ -1062,7 +1153,7 @@
       "category": "Quant & time series",
       "kind": "GitHub release",
       "published_at": "2017-05-01T01:48:26Z",
-      "collected_at": "2026-12-15T06:30:47.691683+00:00",
+      "collected_at": "2026-12-15T06:38:50.481460+00:00",
       "summary_origin": "source excerpt",
       "icon": "\u2726",
       "source_hash": "7461ed9b52b4deeb8f6cdb23027c962e775071b0ceaaabff4ea2404b80f1dbe0"
