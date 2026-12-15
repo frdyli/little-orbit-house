@@ -1,0 +1,564 @@
+{
+  "id": "core-world",
+  "schema_version": 1,
+  "districts": [
+    {
+      "id": "home-commons",
+      "title": "Home Commons",
+      "identity": "Cozy cottage and community green",
+      "question": "Resume, reflect, decorate",
+      "relativeAnchor": [
+        0,
+        0
+      ],
+      "landmarks": [
+        {
+          "title": "Resume desk",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Private journal",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Decor studio",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A small next action and a private reflection",
+      "expansionWave": 1,
+      "route": "home",
+      "visual": "home",
+      "icon": "\u2302",
+      "concepts": [],
+      "x": 0,
+      "z": 0,
+      "r": 12,
+      "spot": "home",
+      "portal": false
+    },
+    {
+      "id": "release-harbor",
+      "title": "Release Harbor",
+      "identity": "Post office and arrivals dock",
+      "question": "What changed and what is available?",
+      "relativeAnchor": [
+        -2,
+        -1
+      ],
+      "landmarks": [
+        {
+          "title": "Arrival board",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Model-card kiosk",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Comparison dock",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A source-linked release explanation and a small trial",
+      "expansionWave": 2,
+      "route": "discover",
+      "visual": "bars",
+      "icon": "\u2691",
+      "concepts": [],
+      "portal": true
+    },
+    {
+      "id": "repository-quarter",
+      "title": "Repository Quarter",
+      "identity": "Transparent workshops",
+      "question": "How does this tool work?",
+      "relativeAnchor": [
+        2,
+        -1
+      ],
+      "landmarks": [
+        {
+          "title": "Repository cutaway",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Function trace bench",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Rebuild studio",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A small reconstructed mechanism with tests",
+      "expansionWave": 2,
+      "route": "studio",
+      "visual": "orbit",
+      "icon": "\u2318",
+      "concepts": [],
+      "portal": true
+    },
+    {
+      "id": "foundations-library",
+      "title": "Foundations Library",
+      "identity": "Bookshelves and study rooms",
+      "question": "What principle should I understand?",
+      "relativeAnchor": [
+        0,
+        -2
+      ],
+      "landmarks": [
+        {
+          "title": "Concept shelves",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Recall nook",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Prerequisite map",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "An explanation, a practice response, and evidence",
+      "expansionWave": 1,
+      "route": "studio",
+      "visual": "books",
+      "icon": "\u25a4",
+      "concepts": [],
+      "portal": true
+    },
+    {
+      "id": "systems-city",
+      "title": "Systems City",
+      "identity": "API gate, queue station, database vault",
+      "question": "How do reliable services behave?",
+      "relativeAnchor": [
+        -3,
+        -3
+      ],
+      "landmarks": [
+        {
+          "title": "Webhook replay station",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Transaction vault",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Concurrency crossing",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A tested invariant and an incident-style explanation",
+      "expansionWave": 2,
+      "route": "studio/api-reliability",
+      "visual": "bars",
+      "icon": "\u25a5",
+      "concepts": [],
+      "portal": true
+    },
+    {
+      "id": "performance-valley",
+      "title": "Performance Valley",
+      "identity": "Wind tunnels and trace towers",
+      "question": "Where does time and capacity go?",
+      "relativeAnchor": [
+        -4,
+        -1
+      ],
+      "landmarks": [
+        {
+          "title": "Latency greenhouse",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Trace tower",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Cache experiment",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A workload-defined performance comparison",
+      "expansionWave": 3,
+      "route": "labs/latency",
+      "visual": "orbit",
+      "icon": "\u2301",
+      "concepts": [],
+      "portal": true
+    },
+    {
+      "id": "agent-foundry",
+      "title": "Agent Foundry",
+      "identity": "Assembly benches and control room",
+      "question": "How should a useful bounded workflow run?",
+      "relativeAnchor": [
+        3,
+        -3
+      ],
+      "landmarks": [
+        {
+          "title": "Workflow bench",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Checkpoint theater",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Evaluation arena",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A traced workflow with explicit failure and stop behavior",
+      "expansionWave": 3,
+      "route": "studio/agents",
+      "visual": "books",
+      "icon": "\u2699",
+      "concepts": [],
+      "portal": true
+    },
+    {
+      "id": "ml-conservatory",
+      "title": "ML Conservatory",
+      "identity": "Experiment greenhouse",
+      "question": "Does this model improve on a baseline?",
+      "relativeAnchor": [
+        1,
+        -4
+      ],
+      "landmarks": [
+        {
+          "title": "Baseline beds",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Calibration room",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Leakage detector",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A reproducible experiment and error analysis",
+      "expansionWave": 4,
+      "route": "studio/ml-baselines",
+      "visual": "ml",
+      "icon": "\u273f",
+      "concepts": [],
+      "x": 18,
+      "z": -6,
+      "r": 4.6,
+      "spot": "ml",
+      "portal": false
+    },
+    {
+      "id": "decision-gardens",
+      "title": "Decision Gardens",
+      "identity": "Simulation gardens and small arenas",
+      "question": "How do policies make decisions?",
+      "relativeAnchor": [
+        3,
+        -5
+      ],
+      "landmarks": [
+        {
+          "title": "Bandit orchard",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Reward garden",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Policy arena",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A policy comparison across seeds and changed conditions",
+      "expansionWave": 4,
+      "route": "roadmap",
+      "visual": "orbit",
+      "icon": "\u2667",
+      "concepts": [],
+      "portal": true
+    },
+    {
+      "id": "graph-observatory",
+      "title": "Graph Observatory",
+      "identity": "Constellation instruments",
+      "question": "What do connections reveal?",
+      "relativeAnchor": [
+        -1,
+        -5
+      ],
+      "landmarks": [
+        {
+          "title": "Traversal telescope",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Community instrument",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Claim graph",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A graph with explicit semantics and a baseline comparison",
+      "expansionWave": 4,
+      "route": "studio/graphs",
+      "visual": "books",
+      "icon": "\u25ce",
+      "concepts": [],
+      "portal": true
+    },
+    {
+      "id": "quant-coast",
+      "title": "Quant Coast",
+      "identity": "Tide and time-series observatory",
+      "question": "Do patterns survive honest evaluation?",
+      "relativeAnchor": [
+        -3,
+        -5
+      ],
+      "landmarks": [
+        {
+          "title": "Forecast lighthouse",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Backtest pier",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Sensitivity pool",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "An educational time-aware experiment with limitations",
+      "expansionWave": 4,
+      "route": "roadmap",
+      "visual": "quant",
+      "icon": "\u2301",
+      "concepts": [],
+      "x": -16,
+      "z": 11,
+      "r": 4.5,
+      "spot": "quant",
+      "portal": false
+    },
+    {
+      "id": "creative-village",
+      "title": "Creative Village",
+      "identity": "Art studio, camera walk, music and kitchen",
+      "question": "What would I enjoy creating?",
+      "relativeAnchor": [
+        3,
+        1
+      ],
+      "landmarks": [
+        {
+          "title": "Creative-code studio",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Photography walk",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "General-knowledge cafe",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "An original creative artifact or sourced explanation",
+      "expansionWave": 3,
+      "route": "discover",
+      "visual": "orbit",
+      "icon": "\u2726",
+      "concepts": [],
+      "portal": true
+    },
+    {
+      "id": "project-yard",
+      "title": "Project Yard",
+      "identity": "Construction plots and exhibition hall",
+      "question": "What can I build and show?",
+      "relativeAnchor": [
+        0,
+        2
+      ],
+      "landmarks": [
+        {
+          "title": "Project bench",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Evidence shelf",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Portfolio gallery",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A runnable artifact and an honest case study",
+      "expansionWave": 1,
+      "route": "journal",
+      "visual": "books",
+      "icon": "\u2692",
+      "concepts": [],
+      "portal": true
+    },
+    {
+      "id": "architecture-museum",
+      "title": "Architecture Museum",
+      "identity": "Cutaway exhibits of Little Orbit",
+      "question": "How is this website designed and tested?",
+      "relativeAnchor": [
+        -2,
+        1
+      ],
+      "landmarks": [
+        {
+          "title": "Render-loop exhibit",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Ingestion machinery",
+          "status": "collection-or-playground"
+        },
+        {
+          "title": "Decision archive",
+          "status": "collection-or-playground"
+        }
+      ],
+      "learnerOutput": "A code/design review or improvement PR",
+      "expansionWave": 2,
+      "route": "portfolio",
+      "visual": "bars",
+      "icon": "\u25a7",
+      "concepts": [],
+      "portal": true
+    }
+  ],
+  "connections": [
+    {
+      "from": "home-commons",
+      "to": "release-harbor",
+      "kind": "path"
+    },
+    {
+      "from": "home-commons",
+      "to": "repository-quarter",
+      "kind": "path"
+    },
+    {
+      "from": "home-commons",
+      "to": "foundations-library",
+      "kind": "path"
+    },
+    {
+      "from": "home-commons",
+      "to": "project-yard",
+      "kind": "path"
+    },
+    {
+      "from": "home-commons",
+      "to": "architecture-museum",
+      "kind": "path"
+    },
+    {
+      "from": "home-commons",
+      "to": "creative-village",
+      "kind": "path"
+    },
+    {
+      "from": "release-harbor",
+      "to": "repository-quarter",
+      "kind": "path"
+    },
+    {
+      "from": "release-harbor",
+      "to": "performance-valley",
+      "kind": "path"
+    },
+    {
+      "from": "repository-quarter",
+      "to": "agent-foundry",
+      "kind": "path"
+    },
+    {
+      "from": "repository-quarter",
+      "to": "systems-city",
+      "kind": "path"
+    },
+    {
+      "from": "foundations-library",
+      "to": "systems-city",
+      "kind": "path"
+    },
+    {
+      "from": "foundations-library",
+      "to": "ml-conservatory",
+      "kind": "path"
+    },
+    {
+      "from": "foundations-library",
+      "to": "graph-observatory",
+      "kind": "path"
+    },
+    {
+      "from": "systems-city",
+      "to": "performance-valley",
+      "kind": "path"
+    },
+    {
+      "from": "systems-city",
+      "to": "quant-coast",
+      "kind": "path"
+    },
+    {
+      "from": "agent-foundry",
+      "to": "decision-gardens",
+      "kind": "path"
+    },
+    {
+      "from": "agent-foundry",
+      "to": "project-yard",
+      "kind": "path"
+    },
+    {
+      "from": "ml-conservatory",
+      "to": "decision-gardens",
+      "kind": "path"
+    },
+    {
+      "from": "ml-conservatory",
+      "to": "graph-observatory",
+      "kind": "path"
+    },
+    {
+      "from": "graph-observatory",
+      "to": "quant-coast",
+      "kind": "path"
+    },
+    {
+      "from": "creative-village",
+      "to": "project-yard",
+      "kind": "path"
+    },
+    {
+      "from": "architecture-museum",
+      "to": "repository-quarter",
+      "kind": "path"
+    }
+  ]
+}

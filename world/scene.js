@@ -50,8 +50,8 @@ const labels=[label('the little library',-5.7,3.65,-5.6),label('your learning de
 for(const [i,d] of EXTRA_DISTRICTS.entries()){
 const g=group(d.x,0,d.z),color=bookColors[i%bookColors.length];
 cyl(1.9,2,.15,'#e7dfc6',0,.13,-.8,g);for(const x of [-1.5,1.5])cyl(.1,.14,2.4,'#b7aa8a',x,1.3,-.8,g);box(3.5,.2,2.4,color,0,2.6,-.8,g);
-if(i%3===0){for(let j=0;j<3;j++){box(.8,.35,.8,bookColors[(j+i)%5],-.9+j*.9,.5+j*.25,-.7,g);box(.65,.08,.72,'#f4efd9',-.9+j*.9,.7+j*.25,-.7,g)}}
-else if(i%3===1){for(let j=0;j<5;j++)cyl(.28,.33,.5+j*.2,color,-1+j*.5,.5+j*.1,-.8,g)}
+if(d.visual==='books'){for(let j=0;j<3;j++){box(.8,.35,.8,bookColors[(j+i)%5],-.9+j*.9,.5+j*.25,-.7,g);box(.65,.08,.72,'#f4efd9',-.9+j*.9,.7+j*.25,-.7,g)}}
+else if(d.visual==='bars'){for(let j=0;j<5;j++)cyl(.28,.33,.5+j*.2,color,-1+j*.5,.5+j*.1,-.8,g)}
 else {const ring=mesh(new T.TorusGeometry(.75,.08,8,24),color,0,1.35,-.8,g);ring.rotation.y=.35;sphere(.3,'#e0c991',0,1.35,-.8,g)}
 g.userData.spot=d.id;tree(d.x+3,d.z-1,.65);pot(d.x-2.7,d.z+.4,.8);labels.push(label(d.name,d.x,3.5,d.z-.8));
 const portal=mesh(new T.TorusGeometry(.6,.07,8,24),'#c9bdd8',d.x,.16,d.z+3.3);portal.rotation.x=-Math.PI/2;

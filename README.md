@@ -2,6 +2,8 @@
 
 [Open the live learning desk](https://frdyli.github.io/little-orbit-house/) · [Enter the 3D world](https://frdyli.github.io/little-orbit-house/play/)
 
+[Foundations and learning quests](https://frdyli.github.io/little-orbit-house/#studio) · [Retained archive and weekly boards](https://frdyli.github.io/little-orbit-house/#archive) · [Private learning log](https://frdyli.github.io/little-orbit-house/#journal)
+
 A React + TypeScript discovery and learning app paired with a Three.js exploration world. Browse new releases, new repositories, GitHub star popularity and measured star growth; learn with worked examples and simulations; keep private practice and portfolio drafts on your browser.
 
 The public feed is scheduled every 3 hours through GitHub Actions. Actual runs can be delayed. The UI shows collection timestamps and per-source health. Star growth needs a real baseline, so it starts pending. Private progress is local and does not sync between devices.
@@ -18,6 +20,12 @@ python -m http.server 8080 --directory site
 
 ## Architecture and implementation
 
+[Architecture review, audit, tradeoffs and expansion guide](docs/architecture-review.md)
+
+Content packs define 23 prerequisite-linked foundations and 18 world districts. Source-derived practice activities use reusable templates and renderers. The current feed is bounded; retained monthly archive pages and weekly boards preserve discoveries. Learner entries pin activity revisions and keep evidence, recall answers and review dates privately. Backups can be merged into another browser.
+
+
+- `content`: versioned concept graph, practice templates and world expansion packs.
 - `app/src`: typed React interface, runtime snapshot validation, pure ranking/simulation functions and local state.
 - `world`: Three.js scene, movement/pathfinding and page-flip interactions. Shared progress uses `orbit-house-private-v1`.
 - `scripts/refresh.py`: public ingestion, bounded repository inspection and measured star history. No repository code is executed.
@@ -34,6 +42,7 @@ npm run test:world
 python -m unittest discover -s tests -v
 # after building, with Playwright + Chromium installed:
 python tests/browser_smoke.py
+python tests/learning_browser.py
 node scripts/standalone-world.mjs
 python tests/world_browser.py
 ```

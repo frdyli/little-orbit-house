@@ -1,7 +1,7 @@
-name: Discovery and learning v2 checks
+name: Learning platform checks
 on:
   pull_request:
-    paths: ['app/**', 'world/**', 'site/data/**', 'scripts/**', 'tests/**', 'package*.json', 'tsconfig.json', 'vite.config.ts', '.github/workflows/**']
+    paths: ['content/**', 'app/**', 'world/**', 'site/data/**', 'scripts/**', 'tests/**', 'package*.json', 'tsconfig.json', 'vite.config.ts', '.github/workflows/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,6 +38,7 @@ jobs:
       - name: Browser journeys and real WebGL
         run: |
           python tests/browser_smoke.py
+          python tests/learning_browser.py
           python tests/world_browser.py
       - name: Save screenshots and built preview
         if: always()

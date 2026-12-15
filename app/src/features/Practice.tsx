@@ -4,10 +4,12 @@ import type { Store } from '../ui';
 import { External, Empty, Dialog, Heading, date, checkedTime, number } from '../ui';
 const localDay = () => new Date().toLocaleDateString('en-CA');
 export function Practice({ data, store }: {
-  data: Data;
-  store: Store;
+    data: Data;
+    store: Store;
 }) {
-  const today = localDay(), habits = store.progress.habits[today] || {}; const [reflection, setReflection] = useState(store.progress.notes[`reflection-${today}`] || ''); return <>
+    const today = localDay(), habits = store.progress.habits[today] || {};
+    const [reflection, setReflection] = useState(store.progress.notes[`reflection-${today}`] || '');
+    return <>
     <Heading eyebrow="THE DAILY DESK" title="A little practice goes a long way.">No broken streaks. No race. Come back for something useful, then go and make something with it.</Heading>
     <div className="two-grid">
       <section className="card">
@@ -17,7 +19,7 @@ export function Practice({ data, store }: {
       </section>
       <section className="card">
         <h2>Leave a thought for tomorrow.</h2>
-        <label className="field">A private thought for today<textarea aria-label="A private thought for today" value={reflection} onChange={e => setReflection(e.target.value)} placeholder="Today I noticed… Next I want to try…" />
+        <label className="field">A private thought for today<textarea aria-label="A private thought for today" value={reflection} onChange={e => setReflection(e.target.value)} placeholder="Today I noticed… Next I want to try…"/>
         </label>
         <button className="primary" onClick={() => store.update({ notes: { [`reflection-${today}`]: reflection } })}>Save reflection</button>
       </section>

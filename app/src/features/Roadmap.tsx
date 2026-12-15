@@ -2,15 +2,19 @@ import { useEffect, useState } from 'react';
 import type { Data, Item, Track, District } from '../types';
 import type { Store } from '../ui';
 import { External, Empty, Dialog, Heading, date, checkedTime, number } from '../ui';
-const lessonRoutes: Record<string, string[]> = { swe: ['replay-safe-api', 'tail-latency', 'durable-agent-effects'], agents: ['retrieval-baseline', 'durable-agent-effects', 'source-backed-discovery'], ml: ['retrieval-baseline', 'tail-latency'], quant: ['tail-latency', 'source-backed-discovery'], graphs: ['planning-versus-execution', 'retrieval-baseline'], rl: ['planning-versus-execution', 'durable-agent-effects'] };
 export function Roadmap({ data, store }: {
-  data: Data;
-  store: Store;
+    data: Data;
+    store: Store;
 }) {
-  const [selected, setSelected] = useState('swe'); const track = data.learning.tracks.find(t => t.id === selected) || data.learning.tracks[0]; if (!track)
-    return <Empty>Learning routes are temporarily unavailable.</Empty>; const lessonIds = lessonRoutes[track.id] || ['source-backed-discovery']; const done = track.steps.filter((_, i) => store.progress.steps[`${track.id}-${i}`]).length; return <>
+    const [selected, setSelected] = useState('swe');
+    const track = data.learning.tracks.find(t => t.id === selected) || data.learning.tracks[0];
+    if (!track)
+        return <Empty>Learning routes are temporarily unavailable.</Empty>;
+    const lessonIds = data.curriculum.trackLessons[track.id] || ['source-backed-discovery'];
+    const done = track.steps.filter((_, i) => store.progress.steps[`${track.id}-${i}`]).length;
+    return <>
       <Heading eyebrow="A ROUTE, NOT A RACE" title="Where do you want to grow?">Start with workplace engineering. Wander into ML, graphs or quant. Leave an artifact at each stop.</Heading>
-      <label className="field inline-field">Choose a track<select value={selected} onChange={e => setSelected(e.target.value)}>{data.learning.tracks.map(t => <option value={t.id} key={t.id}>{t.icon} {t.title}</option>)}</select>
+      <section className="card next-step"><div><h2>A foundation route with prerequisites.</h2><p>The learning-quest map recommends your next foundation from the content graph and your own practice evidence.</p></div><a className="primary" href="#studio">Open the junior SWE route →</a></section><label className="field inline-field space-top">Choose a track<select value={selected} onChange={e => setSelected(e.target.value)}>{data.learning.tracks.map(t => <option value={t.id} key={t.id}>{t.icon} {t.title}</option>)}</select>
       </label>
       <div className="roadmap-layout">
         <section>
@@ -25,7 +29,7 @@ export function Roadmap({ data, store }: {
               <h3>{step}</h3>
               <p>Deliverable: a small working example, a failing case and a short explanation of your design.</p>
               <label className="check">
-                <input type="checkbox" checked={!!store.progress.steps[`${track.id}-${i}`]} onChange={e => store.update({ steps: { [`${track.id}-${i}`]: e.target.checked } })} />I practiced this and kept evidence</label>
+                <input type="checkbox" checked={!!store.progress.steps[`${track.id}-${i}`]} onChange={e => store.update({ steps: { [`${track.id}-${i}`]: e.target.checked } })}/>I practiced this and kept evidence</label>
             </div>
           </article>)}</div>
         </section>

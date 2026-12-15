@@ -18,6 +18,8 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from catalogue import update_archive
 FEED = ROOT / 'site/data/feed.json'
 USER_AGENT = 'LittleOrbitHouse/1.0 public-release-discovery'
 
@@ -348,6 +350,7 @@ def refresh():
             item['inspection'] = previous
             continue
         if inspection_count >= 6:
+            if previous:item['inspection'] = {**previous, 'stale': True}
             continue
         inspection_count += 1
         try:
@@ -372,6 +375,7 @@ def refresh():
         tmp = path.with_suffix('.tmp')
         tmp.write_text(json.dumps(value, indent=2) + '\n')
         tmp.replace(path)
+    update_archive(ROOT, old.get('items', []) + catalog, items, checked, histories)
     return 0 if any(s['status'] == 'ok' for s in statuses) else 1
 
 

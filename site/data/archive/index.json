@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "retention_started": "2026-12-15T08:59:31.137897+00:00",
+  "updated_at": "2026-12-15T08:59:31.137897+00:00",
+  "total": 247,
+  "months": [
+    {
+      "key": "2026-12",
+      "count": 247,
+      "pages": [
+        "data/archive/2026-12/page-0001.json",
+        "data/archive/2026-12/page-0002.json"
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "key": "2026-W51",
+      "path": "data/archive/weeks/2026-W51.json",
+      "through": "2026-12-15T08:59:31.137897+00:00"
+    }
+  ]
+}
