@@ -59,9 +59,16 @@ with sync_playwright() as p:
         page.get_by_role('button',name='Places',exact=False).click()
         page.locator('[data-walk=systems-city]').click()
         expect(page.locator('#panel h2')).to_have_text('Systems City')
-        expect(page.get_by_role('link',name='Open this learning collection')).to_have_attribute('href','../#learn/replay-safe-api')
+        expect(page.get_by_role('link',name='Open this learning collection')).to_have_attribute('href','../#studio/api-reliability')
         page.get_by_role('button',name='Close interaction').click()
         page.screenshot(path='test-results/world-outer-district.png')
+        page.get_by_role('button',name='Places',exact=False).click()
+        page.locator('[data-walk=container-dock]').click()
+        expect(page.locator('#panel h2')).to_have_text('Container Dock')
+        expect(page.get_by_role('link',name='Open this learning collection')).to_have_attribute('href','../#studio/docker')
+        page.get_by_role('link',name='Open this learning collection').click()
+        expect(page.get_by_role('heading',name='Docker: image, container and volume')).to_be_visible()
+
         page.goto(Path('test-results/little-orbit-3d-preview.html').resolve().as_uri())
         expect(page.locator('body')).to_have_attribute('data-world','ready',timeout=30000)
         assert not errors,errors

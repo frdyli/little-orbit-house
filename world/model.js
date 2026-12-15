@@ -1,17 +1,8 @@
-export const EXTRA_DISTRICTS=[
-{id:'release-harbor',name:'Release Harbor',icon:'⚑',route:'discover',x:39.000,z:0.000},
-{id:'repository-quarter',name:'Repository Quarter',icon:'⌘',route:'discover',x:32.809,z:21.085},
-{id:'foundations-library',name:'Foundations Library',icon:'▤',route:'learn',x:16.201,z:35.476},
-{id:'systems-city',name:'Systems City',icon:'▥',route:'learn/replay-safe-api',x:-5.550,z:38.603},
-{id:'performance-valley',name:'Performance Valley',icon:'⌁',route:'labs/latency',x:-25.540,z:29.474},
-{id:'agent-foundry',name:'Agent Foundry',icon:'⚙',route:'labs/workflow',x:-37.420,z:10.988},
-{id:'decision-gardens',name:'Decision Gardens',icon:'♧',route:'roadmap',x:-37.420,z:-10.988},
-{id:'graph-observatory',name:'Graph Observatory',icon:'◎',route:'learn/planning-versus-execution',x:-25.540,z:-29.474},
-{id:'creative-village',name:'Creative Village',icon:'✦',route:'discover',x:-5.550,z:-38.603},
-{id:'project-yard',name:'Project Yard',icon:'⚒',route:'portfolio',x:16.201,z:-35.476},
-{id:'architecture-museum',name:'Architecture Museum',icon:'▧',route:'portfolio',x:32.809,z:-21.085},
-];
-export const ISLANDS=[{x:0,z:0,r:12},{x:18,z:-6,r:4.6},{x:-16,z:11,r:4.5},...EXTRA_DISTRICTS.map(d=>({x:d.x,z:d.z,r:4.8}))];
+import manifest from '../site/data/world.json' with {type:'json'};
+export const DISTRICTS=manifest.districts;
+export const EXTRA_DISTRICTS=DISTRICTS.filter(d=>d.portal).map(d=>({...d,name:d.title}));
+export const DISTRICT_ALIASES=Object.fromEntries(DISTRICTS.filter(d=>d.spot).map(d=>[d.id,d.spot]));
+export const ISLANDS=DISTRICTS.map(d=>({x:d.x,z:d.z,r:d.r}));
 export const BRIDGES=[{ax:9,az:-3,bx:15,bz:-5,width:2.1},{ax:-8,az:5.5,bx:-14,bz:9.5,width:2.1}];
 export const BLOCKERS=[{x:-3,z:-3.8,w:3.4,d:1.5},{x:-5.7,z:-5.6,w:2.3,d:.9},{x:-6,z:-.3,w:1.7,d:2.8},{x:-3,z:-6.7,w:9,d:.4},{x:-7.4,z:-3.5,w:.4,d:6.6},{x:5,z:6,w:3.3,d:3.3},{x:4,z:-6,w:2.5,d:1.5},{x:-6,z:3,w:1.5,d:1.1}];
 export const SPOTS=[

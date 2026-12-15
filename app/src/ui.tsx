@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
+import { useEffect,useRef } from 'react';
+import { sourceURL,time } from './lib';
 import type { useProgress } from './storage';
-import { time, sourceURL } from './lib';
 export type Store = ReturnType<typeof useProgress>;
 export const date = (v?: string) => time(v) ? new Date(v!).toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Date unavailable';
 export const checkedTime = (v?: string) => time(v) ? new Date(v!).toLocaleString('en-SG', { timeZone: 'Asia/Singapore', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) + ' SGT' : 'not collected';
@@ -23,7 +23,9 @@ export function Dialog({ title, children, close }: {
   children: ReactNode;
   close: () => void;
 }) {
-  const ref = useRef<HTMLDialogElement>(null); useEffect(() => { ref.current?.showModal(); return () => ref.current?.close(); }, []); return <dialog ref={ref} className="detail" onCancel={close} onClick={e => {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { ref.current?.showModal(); return () => ref.current?.close(); }, []);
+  return <dialog ref={ref} className="detail" onCancel={close} onClick={e => {
     if (e.target === e.currentTarget)
       close();
   }}>

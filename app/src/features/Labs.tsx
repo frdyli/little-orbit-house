@@ -1,14 +1,25 @@
-import { useEffect, useState } from 'react';
-import type { Data, Item, Track, District } from '../types';
+import { useEffect,useState } from 'react';
+import { latencySimulation,webhookSimulation,workflowSimulation } from '../lib';
 import type { Store } from '../ui';
-import { External, Empty, Dialog, Heading, date, checkedTime, number } from '../ui';
-import { webhookSimulation, workflowSimulation, latencySimulation } from '../lib';
+import { Heading } from '../ui';
 export function Labs({ store, initial }: {
   store: Store;
   initial?: string;
 }) {
-  const [lab, setLab] = useState(initial || 'webhooks'), [duplicates, setDuplicates] = useState(2), [idempotent, setIdempotent] = useState(false), [crash, setCrash] = useState(true), [workers, setWorkers] = useState(2), [cache, setCache] = useState(20), [arrival, setArrival] = useState(20); useEffect(() => { setLab(['webhooks', 'workflow', 'latency'].includes(initial || '') ? initial! : 'webhooks'); }, [initial]); const webhook = webhookSimulation(duplicates, idempotent), flow = workflowSimulation(crash, idempotent), latency = latencySimulation(workers, cache, arrival); const events = lab === 'webhooks' ? webhook.events : flow.events; return <>
+  const [lab, setLab] = useState(initial || 'webhooks'), [duplicates, setDuplicates] = useState(2), [idempotent, setIdempotent] = useState(false), [crash, setCrash] = useState(true), [workers, setWorkers] = useState(2), [cache, setCache] = useState(20), [arrival, setArrival] = useState(20);
+  useEffect(() => { setLab(['webhooks', 'workflow', 'latency'].includes(initial || '') ? initial! : 'webhooks'); }, [initial]);
+  const webhook = webhookSimulation(duplicates, idempotent), flow = workflowSimulation(crash, idempotent), latency = latencySimulation(workers, cache, arrival);
+  const events = lab === 'webhooks' ? webhook.events : flow.events;
+  return <>
     <Heading eyebrow="THE EXPERIMENT GARDEN" title="What if you changed just one thing?">Small, deterministic simulations that make a design choice visible. No model calls or external actions.</Heading>
+    <section className="card next-step">
+      <div>
+        <h2>More than three experiments.</h2>
+        <p>Foundation packs and discovered repositories generate concept flows and manifest maps through reusable renderers. These three deeper simulators remain available below.</p>
+      </div>
+      <a className="primary" href="#studio">Explore data-driven activities →</a>
+    </section>
+    <div className="space-top" />
     <div className="tabs">{[['webhooks', '↻ Webhook replay'], ['workflow', '⌘ Agent recovery'], ['latency', '⌁ Tail latency']].map(([key, name]) => <a href={`#labs/${key}`} className={lab === key ? 'active' : ''} key={key}>{name}</a>)}</div>
     <div className="lab-layout">
       <section className="card controls">

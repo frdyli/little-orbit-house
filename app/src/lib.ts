@@ -3,23 +3,26 @@ export const time = (value?: string) => { const n = Date.parse(value || ''); ret
 export const sourceURL = (url: string) => {
   try {
     const u = new URL(url);
-    return u.protocol === 'https:' ? u.href : '#';
+    return u.protocol === 'https:' && !u.username && !u.password ? u.href : '#';
   }
   catch {
     return '#';
   }
 };
 export function mergeItems(seeds: Item[], live: Item[]): Item[] {
-  const byURL = new Map<string, Item>(); for (const item of seeds)
-    byURL.set(item.url.replace(/\/$/, ''), { ...item, curated: true }); for (const item of live) {
-      const key = item.url.replace(/\/$/, '');
-      if (item.archived) {
-        byURL.delete(key);
-        continue;
-      }
-      const prior = byURL.get(key);
-      byURL.set(key, { ...prior, ...item, id: prior?.id || item.id, curated: !!prior?.curated, quest: prior?.quest || item.quest });
-    } return [...byURL.values()];
+  const byURL = new Map<string, Item>();
+  for (const item of seeds)
+    byURL.set(item.url.replace(/\/$/, ''), { ...item, curated: true });
+  for (const item of live) {
+    const key = item.url.replace(/\/$/, '');
+    if (item.archived) {
+      byURL.delete(key);
+      continue;
+    }
+    const prior = byURL.get(key);
+    byURL.set(key, { ...prior, ...item, id: prior?.id || item.id, curated: !!prior?.curated, quest: prior?.quest || item.quest });
+  }
+  return [...byURL.values()];
 }
 export function selectItems(items: Item[], tab: string, query: string, topic: string, interests: string[], now = Date.now()): Item[] {
   const q = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -48,28 +51,41 @@ export interface LabEvent {
   effect: number;
 }
 export function webhookSimulation(duplicates: number, idempotent: boolean) {
-  const seen = new Set<string>(), events: LabEvent[] = []; let total = 0; for (const id of ['payment-A', 'payment-B', ...Array.from({ length: duplicates }, () => 'payment-A')]) {
+  const seen = new Set<string>(), events: LabEvent[] = [];
+  let total = 0;
+  for (const id of ['payment-A', 'payment-B', ...Array.from({ length: duplicates }, () => 'payment-A')]) {
     const repeated = seen.has(id);
     if (!idempotent || !repeated)
       total += 10;
     seen.add(id);
     events.push({ step: id, detail: repeated && idempotent ? 'Duplicate delivery; effect rejected' : repeated ? 'Duplicate applied again' : 'New event applied', effect: total });
-  } return { events, total, expected: 20, correct: total === 20 };
+  }
+  return { events, total, expected: 20, correct: total === 20 };
 }
 export function workflowSimulation(crash: boolean, idempotent: boolean) {
-  const events: LabEvent[] = [{ step: 'Retrieve', detail: 'Load three synthetic source records', effect: 0 }, { step: 'Validate', detail: 'Schema and required fields pass', effect: 0 }]; let effects = 1; events.push({ step: 'Tool action', detail: 'Synthetic ticket created', effect: effects }); if (crash) {
+  const events: LabEvent[] = [{ step: 'Retrieve', detail: 'Load three synthetic source records', effect: 0 }, { step: 'Validate', detail: 'Schema and required fields pass', effect: 0 }];
+  let effects = 1;
+  events.push({ step: 'Tool action', detail: 'Synthetic ticket created', effect: effects });
+  if (crash) {
     events.push({ step: 'Crash', detail: 'Effect happened before completion checkpoint', effect: effects });
     if (!idempotent)
       effects++;
     events.push({ step: 'Resume', detail: idempotent ? 'Stable operation ID prevents a duplicate effect' : 'Retry repeats the tool effect', effect: effects });
-  } events.push({ step: 'Checkpoint', detail: 'Completion recorded; run stops', effect: effects }); return { events, effects, correct: effects === 1 };
+  }
+  events.push({ step: 'Checkpoint', detail: 'Completion recorded; run stops', effect: effects });
+  return { events, effects, correct: effects === 1 };
 }
 export function latencySimulation(workers: number, cache: number, arrivalMs: number) {
-  let seed = 83; const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; const available = Array(workers).fill(0) as number[], samples: number[] = []; for (let i = 0; i < 500; i++) {
+  let seed = 83;
+  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const available = Array(workers).fill(0) as number[], samples: number[] = [];
+  for (let i = 0; i < 500; i++) {
     const arrival = i * arrivalMs, cached = random() * 100 < cache, service = cached ? 2 : 25 + random() * 30 + (random() < .04 ? 220 : 0);
     const index = available.indexOf(Math.min(...available));
     const end = Math.max(arrival, available[index]) + service;
     available[index] = end;
     samples.push(end - arrival);
-  } const sorted = [...samples].sort((a, b) => a - b), p = (n: number) => Math.round(sorted[Math.min(sorted.length - 1, Math.ceil(n * sorted.length) - 1)]); return { samples, p50: p(.5), p95: p(.95), p99: p(.99), throughput: Math.round(500 / Math.max(...available) * 1000) };
+  }
+  const sorted = [...samples].sort((a, b) => a - b), p = (n: number) => Math.round(sorted[Math.min(sorted.length - 1, Math.ceil(n * sorted.length) - 1)]);
+  return { samples, p50: p(.5), p95: p(.95), p99: p(.99), throughput: Math.round(500 / Math.max(...available) * 1000) };
 }

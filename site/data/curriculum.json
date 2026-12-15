@@ -1,0 +1,1271 @@
+{
+  "schema_version": 1,
+  "title": "Junior SWE foundations and curiosity paths",
+  "concepts": [
+    {
+      "id": "javascript",
+      "title": "Programming with JavaScript",
+      "group": "Start here",
+      "prerequisites": [],
+      "summary": "Programs transform inputs using values, control flow and functions. Start with a pure function: its return value depends on its arguments. Keep I/O at a boundary so you can check the transformation independently.",
+      "example": "const total = rows => rows.reduce((sum, row) => sum + row.amount, 0);\nconsole.assert(total([{amount: 3}, {amount: 4}]) === 7);",
+      "build": "Build a tiny expense summarizer. Define how it handles missing amounts, negative amounts and an empty list. Use integer cents for money.",
+      "recall": "How is returning a value different from printing it? Which inputs would break your function?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Programming with JavaScript",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+        }
+      ],
+      "terms": [
+        "javascript",
+        "node",
+        "js"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Input",
+            "detail": "Validate the input shape and units."
+          },
+          {
+            "label": "Transform",
+            "detail": "Compute a result without changing external state."
+          },
+          {
+            "label": "Output",
+            "detail": "Return a result; format it at the display boundary."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "terminal",
+      "title": "Linux, processes and the terminal",
+      "group": "Start here",
+      "prerequisites": [],
+      "summary": "A shell starts programs, connects their input/output streams and reports exit status. A process has an environment, working directory and permissions. Knowing those explains many “works on my machine” failures.",
+      "example": "pwd\nls -la\npython -m http.server 8080 --directory site\n# In another terminal: curl -I http://localhost:8080",
+      "build": "Run this website locally. Record the working directory, listening port, command and process you stop afterward. Explain a missing-file error.",
+      "recall": "Why can the same relative filename resolve differently in two terminals?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Linux, processes and the terminal",
+          "url": "https://www.gnu.org/software/bash/manual/bash.html"
+        }
+      ],
+      "terms": [
+        "linux",
+        "shell",
+        "terminal",
+        "cli",
+        "bash"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Shell",
+            "detail": "Resolve the command and arguments."
+          },
+          {
+            "label": "Process",
+            "detail": "Start with a working directory and environment."
+          },
+          {
+            "label": "I/O",
+            "detail": "Read input, write output and return an exit status."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "git",
+      "title": "Git and a reviewable change",
+      "group": "Start here",
+      "prerequisites": [
+        "terminal"
+      ],
+      "summary": "A commit names a snapshot and its parent history. A branch is a movable reference. Small changes with clear intent make review and recovery easier; tests demonstrate behavior rather than proving every possible input.",
+      "example": "git switch -c my-small-change\ngit diff\ngit add README.md\ngit diff --staged\n# Commit after reviewing the staged change.",
+      "build": "Create a branch, change one explanation, inspect the staged diff and write a commit message explaining why. Practice a merge conflict in a disposable repository.",
+      "recall": "How do working files, the staging area and a commit differ?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Git and a reviewable change",
+          "url": "https://git-scm.com/book/en/v2"
+        }
+      ],
+      "terms": [
+        "git",
+        "github",
+        "version-control"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Edit",
+            "detail": "Change working files."
+          },
+          {
+            "label": "Stage",
+            "detail": "Choose the exact diff to include."
+          },
+          {
+            "label": "Commit",
+            "detail": "Record a snapshot with an explanation."
+          },
+          {
+            "label": "Review",
+            "detail": "Inspect behavior, tradeoffs and validation."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "http",
+      "title": "HTTP, DNS and request boundaries",
+      "group": "Start here",
+      "prerequisites": [
+        "terminal"
+      ],
+      "summary": "A browser resolves a name, connects to a server and exchanges HTTP messages. Methods, status codes, headers and bodies form a contract. A successful connection is different from an application-level success.",
+      "example": "curl -i https://example.com\n# Inspect status, content-type and cache headers.",
+      "build": "Trace one request from this app in browser developer tools. Draw DNS, connection, request, response and rendering. Compare an existing JSON path with a missing one.",
+      "recall": "What would you check if HTML loads but a JSON request returns 404?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: HTTP, DNS and request boundaries",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+        }
+      ],
+      "terms": [
+        "http",
+        "api",
+        "network",
+        "dns",
+        "web"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Resolve",
+            "detail": "Translate a hostname to an address."
+          },
+          {
+            "label": "Connect",
+            "detail": "Establish the connection; HTTPS also needs TLS."
+          },
+          {
+            "label": "Request",
+            "detail": "Send a method, path and headers."
+          },
+          {
+            "label": "Response",
+            "detail": "Interpret status, headers and body."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript and runtime boundaries",
+      "group": "Languages",
+      "prerequisites": [
+        "javascript"
+      ],
+      "summary": "Types help check code before it runs. They do not validate a JSON response at runtime. Treat network data as unknown, check its shape, and narrow it before using it.",
+      "example": "type User = { id: string };\nfunction hasId(v: unknown): v is User {\n  return typeof v === \"object\" && v !== null && \"id\" in v && typeof v.id === \"string\";\n}",
+      "build": "Fetch a JSON list and validate each item. Add a malformed fixture. Compare the compiler check with the runtime check.",
+      "recall": "Why does casting JSON with “as User” not make an invalid response valid?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: TypeScript and runtime boundaries",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+        }
+      ],
+      "terms": [
+        "typescript",
+        "types",
+        "schema"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Unknown input",
+            "detail": "Receive untrusted data."
+          },
+          {
+            "label": "Validate",
+            "detail": "Check shape and required values."
+          },
+          {
+            "label": "Typed domain",
+            "detail": "Use the narrowed value in application logic."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "testing",
+      "title": "Tests, debugging and useful evidence",
+      "group": "Start here",
+      "prerequisites": [
+        "javascript"
+      ],
+      "summary": "A useful test checks an externally meaningful behavior. First reproduce a failure, then make a small change and keep the failing case as a regression. Add boundaries and invariants rather than copying implementation details.",
+      "example": "const result = total([]);\nconsole.assert(result === 0, \"empty input has a defined result\");",
+      "build": "Write a test that fails for a real bug in a small function. Fix it, then test an empty input and a boundary value. Explain what remains untested.",
+      "recall": "What makes a test capable of catching a regression rather than merely executing code?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Tests, debugging and useful evidence",
+          "url": "https://nodejs.org/api/test.html"
+        }
+      ],
+      "terms": [
+        "test",
+        "testing",
+        "pytest",
+        "playwright",
+        "debug"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Reproduce",
+            "detail": "Specify input and expected behavior."
+          },
+          {
+            "label": "Change",
+            "detail": "Fix the cause with a small diff."
+          },
+          {
+            "label": "Verify",
+            "detail": "Run the regression and relevant checks."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "sql",
+      "title": "SQL, indexes and transactions",
+      "group": "Start here",
+      "prerequisites": [
+        "javascript"
+      ],
+      "summary": "A relational database stores rows under constraints. Queries describe the result you want. Indexes can reduce reads for suitable queries but also cost storage and writes. A transaction groups operations with defined isolation behavior.",
+      "example": "SELECT customer_id, SUM(amount_cents) AS total\nFROM payments\nGROUP BY customer_id;\n-- Add a fixture containing duplicate and missing customer IDs.",
+      "build": "Create a local database with two related tables. Write an aggregate, inspect a query plan, and demonstrate an operation that should commit or roll back together.",
+      "recall": "Why is a unique constraint stronger than checking for a row in application code first?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: SQL, indexes and transactions",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+        }
+      ],
+      "terms": [
+        "sql",
+        "postgres",
+        "database",
+        "duckdb",
+        "sqlite",
+        "transaction"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Query",
+            "detail": "Describe filters, joins and aggregation."
+          },
+          {
+            "label": "Plan",
+            "detail": "Choose scans, joins and index access."
+          },
+          {
+            "label": "Transaction",
+            "detail": "Commit a consistent operation or roll it back."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "api-reliability",
+      "title": "APIs, retries and idempotency",
+      "group": "Build and operate",
+      "prerequisites": [
+        "http",
+        "sql",
+        "testing"
+      ],
+      "summary": "A response can be lost after an operation succeeds. Use a stable logical operation identity, validate reused inputs and record results durably. Design timeouts and retry limits alongside the contract.",
+      "example": "operation_id = \"invoice-123-charge\"\n# Reuse this logical identity across attempts, not a fresh key per retry.",
+      "build": "Build a small endpoint or local simulation with repeated requests. Show one accepted business effect and test concurrent attempts or explain the missing concurrency check.",
+      "recall": "Which state must survive a process restart for retry protection to work?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: APIs, retries and idempotency",
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        }
+      ],
+      "terms": [
+        "idempotency",
+        "retry",
+        "api",
+        "payments"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Receive",
+            "detail": "Validate request and logical operation ID."
+          },
+          {
+            "label": "Own",
+            "detail": "Atomically decide who may apply the effect."
+          },
+          {
+            "label": "Commit",
+            "detail": "Record the effect and result."
+          },
+          {
+            "label": "Retry",
+            "detail": "Return the durable result for an equivalent request."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "docker",
+      "title": "Docker: image, container and volume",
+      "group": "Build and operate",
+      "prerequisites": [
+        "terminal",
+        "http"
+      ],
+      "summary": "An image packages a filesystem and runtime configuration. A container is a running instance with process isolation and a writable layer. Store data that must survive replacement in a volume or external service.",
+      "example": "# Inspect a Dockerfile before building it.\ndocker build -t tiny-app .\ndocker run --rm -p 8080:8080 tiny-app\n# These commands run on your machine, not inside this website.",
+      "build": "Containerize a tiny HTTP app. Record image build inputs, the process command and port mapping. Replace the container and test whether expected data persists.",
+      "recall": "Why can deleting a container lose data even though its image still exists?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Docker: image, container and volume",
+          "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/"
+        }
+      ],
+      "terms": [
+        "docker",
+        "container",
+        "image",
+        "compose",
+        "podman"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Dockerfile",
+            "detail": "Declare build inputs and instructions."
+          },
+          {
+            "label": "Image",
+            "detail": "Produce a reusable filesystem and configuration."
+          },
+          {
+            "label": "Container",
+            "detail": "Run an isolated process from the image."
+          },
+          {
+            "label": "Volume",
+            "detail": "Keep chosen data outside the disposable writable layer."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "ci",
+      "title": "CI/CD and a safe release",
+      "group": "Build and operate",
+      "prerequisites": [
+        "git",
+        "testing",
+        "docker"
+      ],
+      "summary": "Continuous integration checks a proposed change in a reproducible environment. A deployment promotes a known artifact. Separate code validation from environment configuration and verify the public behavior after publishing.",
+      "example": "# Sketch of a pipeline, not a complete workflow:\n# checkout -> install locked dependencies -> test -> build -> publish -> verify",
+      "build": "Add a CI workflow to a small repository. Demonstrate a deliberately failing check in a branch, then fix it. Check the deployed URL and artifact rather than only the build status.",
+      "recall": "How could a successful build still produce a broken public deployment?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: CI/CD and a safe release",
+          "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+        }
+      ],
+      "terms": [
+        "ci",
+        "cd",
+        "github-actions",
+        "deployment"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Change",
+            "detail": "Select the revision being released."
+          },
+          {
+            "label": "Check",
+            "detail": "Install locked dependencies and test behavior."
+          },
+          {
+            "label": "Artifact",
+            "detail": "Build a known output."
+          },
+          {
+            "label": "Deploy",
+            "detail": "Publish and verify the public result."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "aws",
+      "title": "AWS fundamentals and a small system",
+      "group": "Build and operate",
+      "prerequisites": [
+        "http",
+        "docker"
+      ],
+      "summary": "Separate compute, storage, networking and identity. Choose the smallest set of managed services that meets the workload. Draw who can call what, where state lives, how requests fail and how costs are bounded.",
+      "example": "# Design exercise: browser -> HTTPS API -> compute -> database\n# Mark region, identity, state, logs and a budget limit on the diagram.",
+      "build": "Design an API with object storage and a database using official AWS guides. A diagram and local mock are enough to start. If you provision real resources, record costs, permissions and teardown steps.",
+      "recall": "Which part of your design remains if a compute instance is replaced?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: AWS fundamentals and a small system",
+          "url": "https://docs.aws.amazon.com/getting-started/"
+        }
+      ],
+      "terms": [
+        "aws",
+        "cloud",
+        "s3",
+        "lambda",
+        "ec2",
+        "dynamodb"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Client",
+            "detail": "Send an authenticated request."
+          },
+          {
+            "label": "Compute",
+            "detail": "Run application logic."
+          },
+          {
+            "label": "Storage",
+            "detail": "Persist objects or records."
+          },
+          {
+            "label": "Operations",
+            "detail": "Observe failures and control access and cost."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "iam",
+      "title": "Identity and least privilege",
+      "group": "Build and operate",
+      "prerequisites": [
+        "aws"
+      ],
+      "summary": "Authentication establishes an identity. Authorization decides what that identity can do to a resource. Prefer short-lived credentials and a narrowly scoped role over embedding long-lived secrets in applications.",
+      "example": "# Write a policy table: principal | action | resource | reason\n# Example: app role | read | one storage prefix | serve uploaded images",
+      "build": "Create an access matrix for your design. Explain one request that should succeed and one that should be denied. Keep secrets out of source control and frontend bundles.",
+      "recall": "How do proving who you are and checking what you may access differ?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Identity and least privilege",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+        }
+      ],
+      "terms": [
+        "iam",
+        "identity",
+        "permissions",
+        "authentication",
+        "authorization"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Identity",
+            "detail": "Determine the caller."
+          },
+          {
+            "label": "Policy",
+            "detail": "Evaluate allowed actions and resources."
+          },
+          {
+            "label": "Decision",
+            "detail": "Allow or deny; retain useful audit information."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "terraform",
+      "title": "Terraform and infrastructure state",
+      "group": "Build and operate",
+      "prerequisites": [
+        "aws",
+        "iam",
+        "git"
+      ],
+      "summary": "Terraform compares configuration with managed state and provider observations to produce a plan. A plan is a proposal, and applying it changes infrastructure. State needs access control, coordination and recovery practices.",
+      "example": "terraform fmt\nterraform validate\nterraform plan\n# Review before apply. A real provider may create billable resources.",
+      "build": "Follow an official tutorial using a small or local provider. Save configuration and a plan explanation. Identify replacement, deletion and state-locking behavior before applying anything.",
+      "recall": "Why are configuration, state and the actual cloud environment three different things?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Terraform and infrastructure state",
+          "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started"
+        }
+      ],
+      "terms": [
+        "terraform",
+        "infrastructure",
+        "iac",
+        "opentofu"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Configuration",
+            "detail": "Describe desired resources."
+          },
+          {
+            "label": "Refresh and plan",
+            "detail": "Compare desired state with managed resources."
+          },
+          {
+            "label": "Review",
+            "detail": "Inspect create, update, replace and destroy actions."
+          },
+          {
+            "label": "Apply",
+            "detail": "Make approved changes and record state."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "observability",
+      "title": "Logs, metrics, traces and latency",
+      "group": "Build and operate",
+      "prerequisites": [
+        "api-reliability"
+      ],
+      "summary": "Logs describe events, metrics summarize measurements and traces connect work across a request. Define useful signals from user behavior. Percentiles and error rates often reveal problems hidden by averages.",
+      "example": "# Request log: request_id, route, status, duration_ms\n# Metric: error count / request count over the same window\n# Trace: propagate a correlation context across services.",
+      "build": "Trace a request through a small app. Add one structured failure log and a latency measurement. Explain p50 versus p99 under a stated load.",
+      "recall": "Which evidence distinguishes slow service time from time spent waiting in a queue?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Logs, metrics, traces and latency",
+          "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+        }
+      ],
+      "terms": [
+        "observability",
+        "latency",
+        "trace",
+        "logging",
+        "metrics",
+        "opentelemetry"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Request",
+            "detail": "Attach a correlation context."
+          },
+          {
+            "label": "Work",
+            "detail": "Record spans and useful events."
+          },
+          {
+            "label": "Aggregate",
+            "detail": "Compute rates and latency distributions."
+          },
+          {
+            "label": "Investigate",
+            "detail": "Connect an alert to a specific failing request."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "queues",
+      "title": "Queues and asynchronous work",
+      "group": "Build and operate",
+      "prerequisites": [
+        "api-reliability"
+      ],
+      "summary": "A queue decouples request acceptance from completion. Workers need retry, visibility and poison-message behavior. Delivery guarantees do not automatically give exactly-once business effects.",
+      "example": "# accept job -> durable queue -> worker -> effect -> acknowledgement\n# Crash between effect and acknowledgement: what happens on redelivery?",
+      "build": "Build a small background-job simulation. Stop a worker after its effect, resume it and check for duplicate work. Record retry limits and a dead-letter path.",
+      "recall": "What is the difference between accepting a job and finishing it?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Queues and asynchronous work",
+          "url": "https://www.rabbitmq.com/tutorials/tutorial-two-python"
+        }
+      ],
+      "terms": [
+        "queue",
+        "job",
+        "worker",
+        "kafka",
+        "rabbitmq",
+        "background"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Enqueue",
+            "detail": "Persist accepted work."
+          },
+          {
+            "label": "Consume",
+            "detail": "Lease a message to a worker."
+          },
+          {
+            "label": "Effect",
+            "detail": "Perform replay-safe work."
+          },
+          {
+            "label": "Acknowledge",
+            "detail": "Record completion or arrange a bounded retry."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "security",
+      "title": "Security at application boundaries",
+      "group": "Build and operate",
+      "prerequisites": [
+        "iam",
+        "api-reliability"
+      ],
+      "summary": "Treat network input as untrusted. Validate structure, enforce authorization on the server and keep secrets outside public content. Escape display data and parameterize database queries instead of concatenating input into code.",
+      "example": "# Separate code from values:\n# SELECT * FROM users WHERE id = :user_id\n# Bind user_id using the database driver.",
+      "build": "Draw the trust boundaries of this website. Test a malformed JSON response and an unsafe link. Explain which protections require a real authenticated backend.",
+      "recall": "Why is hiding a button in the UI insufficient to enforce permission?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Security at application boundaries",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        }
+      ],
+      "terms": [
+        "security",
+        "auth",
+        "permission",
+        "validation"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Input",
+            "detail": "Receive untrusted data."
+          },
+          {
+            "label": "Validate",
+            "detail": "Check shape, size and allowed values."
+          },
+          {
+            "label": "Authorize",
+            "detail": "Enforce access at the trusted boundary."
+          },
+          {
+            "label": "Use",
+            "detail": "Keep data separate from executable code."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "systems",
+      "title": "System design with explicit tradeoffs",
+      "group": "Build and operate",
+      "prerequisites": [
+        "queues",
+        "observability",
+        "security"
+      ],
+      "summary": "Start with users, workload and failure expectations. Identify state ownership and boundaries, then choose the simplest architecture that meets those needs. Describe alternatives and the evidence that would justify a more complex design.",
+      "example": "# Decision record: context -> options -> choice -> consequences -> revisit trigger",
+      "build": "Write a one-page design for a webhook processor. Include idempotency, queueing, data storage, access control, observability and a failure recovery test.",
+      "recall": "What measured limitation would justify introducing another service?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: System design with explicit tradeoffs",
+          "url": "https://c4model.com/"
+        }
+      ],
+      "terms": [
+        "architecture",
+        "system-design",
+        "distributed",
+        "design"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Need",
+            "detail": "State the user problem and constraints."
+          },
+          {
+            "label": "Model",
+            "detail": "Name boundaries, state and request paths."
+          },
+          {
+            "label": "Choose",
+            "detail": "Compare alternatives and consequences."
+          },
+          {
+            "label": "Validate",
+            "detail": "Measure behavior and revisit assumptions."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "python",
+      "title": "Learn Python by rebuilding a small tool",
+      "group": "Languages",
+      "prerequisites": [
+        "javascript"
+      ],
+      "summary": "Use concepts you already know—values, functions and collections—to compare a new language. Learn its error handling, package environment, testing tools and I/O conventions through one small project.",
+      "example": "def total(rows):\n    return sum(row[\"amount\"] for row in rows)\n\nassert total([{\"amount\": 3}, {\"amount\": 4}]) == 7",
+      "build": "Rebuild your expense summarizer or a JSON feed collector in Python. Add input validation, tests and a short README explaining environment setup.",
+      "recall": "Which behaviors are language features, library choices and environment configuration?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Learn Python by rebuilding a small tool",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "terms": [
+        "python",
+        "pytorch",
+        "pandas"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Input",
+            "detail": "Read a small structured fixture."
+          },
+          {
+            "label": "Transform",
+            "detail": "Implement the same contract in Python."
+          },
+          {
+            "label": "Test",
+            "detail": "Use equivalent examples and boundary cases."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "go",
+      "title": "Learn Go through a small service",
+      "group": "Languages",
+      "prerequisites": [
+        "javascript",
+        "http"
+      ],
+      "summary": "Rebuild a familiar contract in Go. Pay attention to explicit error handling, types, packages and the standard HTTP library before adding concurrency. Measure behavior before assuming concurrency makes it faster.",
+      "example": "// Sketch: keep transformation separate from HTTP handling.\nfunc add(a int, b int) int { return a + b }",
+      "build": "Build a small JSON endpoint, validate input and add table-driven tests. Then compare shutdown and timeout behavior with your first implementation.",
+      "recall": "How do you communicate an expected failure separately from a normal result?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Learn Go through a small service",
+          "url": "https://go.dev/tour/"
+        }
+      ],
+      "terms": [
+        "golang",
+        "go-language",
+        "go"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Contract",
+            "detail": "Reuse a known input/output specification."
+          },
+          {
+            "label": "Implement",
+            "detail": "Use explicit types and errors."
+          },
+          {
+            "label": "Test",
+            "detail": "Check boundaries, timeouts and shutdown."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "rust",
+      "title": "Explore Rust through ownership",
+      "group": "Languages",
+      "prerequisites": [
+        "javascript"
+      ],
+      "summary": "Ownership describes which value is responsible for a resource. Borrowing allows access under rules checked by the compiler. Start with a small local program before mixing ownership, asynchronous I/O and a large framework.",
+      "example": "fn main() {\n    let label = String::from(\"orbit\");\n    let borrowed = &label;\n    println!(\"{}\", borrowed);\n}",
+      "build": "Build a small parser or command-line tool. Explain a borrow-checker error and the invariant it protects. Keep the example and compiler message in your log.",
+      "recall": "How is borrowing a value different from moving it?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Explore Rust through ownership",
+          "url": "https://doc.rust-lang.org/book/"
+        }
+      ],
+      "terms": [
+        "rust",
+        "ownership",
+        "cargo"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Own",
+            "detail": "Assign responsibility for a value."
+          },
+          {
+            "label": "Borrow",
+            "detail": "Access it under a defined lifetime and mutability rule."
+          },
+          {
+            "label": "Release",
+            "detail": "Clean up when its owner leaves scope."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs and dependency reasoning",
+      "group": "Explore further",
+      "prerequisites": [
+        "javascript"
+      ],
+      "summary": "A graph names entities and relationships. The meaning of an edge is part of the model: “requires” is different from “calls.” A prerequisite graph needs valid references and no dependency cycles to define a learning order.",
+      "example": "# A -> B means B requires A.\n# Repeatedly choose nodes whose prerequisites are already satisfied.",
+      "build": "Build a topological ordering for this curriculum. Reject a missing prerequisite and a cycle. Visualize a selected concept and its immediate prerequisites.",
+      "recall": "Why must the direction and meaning of an edge be stated explicitly?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Graphs and dependency reasoning",
+          "url": "https://networkx.org/documentation/stable/tutorial.html"
+        }
+      ],
+      "terms": [
+        "graph",
+        "networkx",
+        "dependency",
+        "dag"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Nodes",
+            "detail": "Define entities with stable IDs."
+          },
+          {
+            "label": "Edges",
+            "detail": "State the meaning and direction of a relationship."
+          },
+          {
+            "label": "Check",
+            "detail": "Validate references and detect cycles."
+          },
+          {
+            "label": "Traverse",
+            "detail": "Compute a route or dependency order."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "ml-baselines",
+      "title": "ML baselines and evaluation",
+      "group": "Explore further",
+      "prerequisites": [
+        "python",
+        "testing"
+      ],
+      "summary": "Define a prediction target and an evaluation split before choosing a complex model. Compare against a simple baseline, inspect errors and keep test data separate from repeated design decisions.",
+      "example": "# Split by the information available at prediction time.\n# Compare a simple baseline and a candidate on the same held-out examples.",
+      "build": "Build a small classifier or retrieval benchmark. Keep a fixed evaluation set, record a baseline and examine a few failures rather than reporting only one aggregate score.",
+      "recall": "How can information from the future leak into a training or validation process?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: ML baselines and evaluation",
+          "url": "https://scikit-learn.org/stable/getting_started.html"
+        }
+      ],
+      "terms": [
+        "ml",
+        "machine-learning",
+        "evaluation",
+        "model",
+        "retrieval",
+        "rag"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Target",
+            "detail": "Define what is predicted and when."
+          },
+          {
+            "label": "Split",
+            "detail": "Separate development and evaluation data."
+          },
+          {
+            "label": "Baseline",
+            "detail": "Measure a simple method."
+          },
+          {
+            "label": "Compare",
+            "detail": "Inspect quality, cost and failure cases."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    },
+    {
+      "id": "agents",
+      "title": "Agent workflows with evidence",
+      "group": "Explore further",
+      "prerequisites": [
+        "api-reliability",
+        "ml-baselines"
+      ],
+      "summary": "Treat an agent as a workflow with explicit state, tool schemas, authority and stopping conditions. A model chooses or produces actions; ordinary software must still enforce permissions, persistence and budget limits.",
+      "example": "# retrieve -> validate -> propose action -> check authority -> execute -> checkpoint\n# A checkpoint alone does not undo an external side effect.",
+      "build": "Build a read-only assistant or local workflow simulation first. Measure a deterministic baseline, test interruption recovery and explain every external effect.",
+      "recall": "Which guarantees come from your application, rather than from the model prompt?",
+      "checks": [
+        "Explain the input, state and output without looking.",
+        "Keep a reproducible example and one failing case.",
+        "Record what you tested and the assumptions you did not test."
+      ],
+      "resources": [
+        {
+          "label": "Official guide: Agent workflows with evidence",
+          "url": "https://docs.langchain.com/oss/python/langgraph/persistence"
+        }
+      ],
+      "terms": [
+        "agent",
+        "workflow",
+        "mcp",
+        "llm",
+        "langgraph",
+        "skill"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Observe",
+            "detail": "Retrieve permitted context."
+          },
+          {
+            "label": "Propose",
+            "detail": "Produce a typed candidate action."
+          },
+          {
+            "label": "Check",
+            "detail": "Validate schema, authority and budget."
+          },
+          {
+            "label": "Act",
+            "detail": "Execute within bounds and record evidence."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-15",
+      "status": "editorial-practice-guide"
+    }
+  ],
+  "trackLessons": {
+    "swe": [
+      "replay-safe-api",
+      "tail-latency",
+      "durable-agent-effects"
+    ],
+    "agents": [
+      "retrieval-baseline",
+      "durable-agent-effects",
+      "source-backed-discovery"
+    ],
+    "ml": [
+      "retrieval-baseline",
+      "tail-latency"
+    ],
+    "quant": [
+      "tail-latency",
+      "source-backed-discovery"
+    ],
+    "graphs": [
+      "planning-versus-execution",
+      "retrieval-baseline"
+    ],
+    "rl": [
+      "planning-versus-execution",
+      "durable-agent-effects"
+    ]
+  },
+  "activity_templates": [
+    {
+      "id": "repository",
+      "label": "Repository field study",
+      "kinds": [
+        "repository"
+      ],
+      "prompt": "Trace one input through {title}. Use the pinned manifest clues if available, then verify one function and test in the source.",
+      "build": "Rebuild one small behavior from {title} in an isolated project. Write the input/output contract and a failing case before adding complexity.",
+      "recall": "Without opening the source, explain one responsibility, a state boundary and a failure mode you actually verified.",
+      "checks": [
+        "Link the exact source revision or state that it is unpinned.",
+        "Separate observed source facts from your hypotheses.",
+        "Keep one reproducible result; do not treat stars as a quality score."
+      ]
+    },
+    {
+      "id": "release",
+      "label": "Release investigation",
+      "kinds": [
+        "release",
+        "announcement"
+      ],
+      "prompt": "Read the original announcement for {title}. Separate a documented change, its availability constraints and an unanswered question.",
+      "build": "Choose one documented change in {title}. Design the smallest local example that would demonstrate it. Keep provider/version assumptions with your result.",
+      "recall": "Explain what changed, who would use it and what evidence supports that interpretation.",
+      "checks": [
+        "Keep the source date and product/version if available.",
+        "Do not infer a feature or benchmark from a headline.",
+        "Record one adoption tradeoff and one thing still unverified."
+      ]
+    },
+    {
+      "id": "resource",
+      "label": "Guided source study",
+      "kinds": [
+        "resource"
+      ],
+      "prompt": "Read {title} and identify its core idea, an example and a limitation.",
+      "build": "Apply one idea from {title} to a small project you can explain and test.",
+      "recall": "Explain the idea in your own words and connect it to a foundation you already know.",
+      "checks": [
+        "Link the original source.",
+        "Keep your explanation separate from a source claim.",
+        "Record one worked example and a result."
+      ]
+    }
+  ],
+  "review_intervals_days": [
+    1,
+    3,
+    7,
+    14,
+    30,
+    60
+  ]
+}

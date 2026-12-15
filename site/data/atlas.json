@@ -1,7 +1,5 @@
 {
-  "schemaVersion": 2,
-  "status": "interactive-directory",
-  "coordinateMeaning": "Conceptual relative anchors only; not world-unit collision or navigation data.",
+  "schemaVersion": 3,
   "districts": [
     {
       "id": "home-commons",
@@ -27,7 +25,16 @@
         }
       ],
       "learnerOutput": "A small next action and a private reflection",
-      "expansionWave": 1
+      "expansionWave": 1,
+      "route": "home",
+      "visual": "home",
+      "icon": "⌂",
+      "concepts": [],
+      "x": 0,
+      "z": 0,
+      "r": 12,
+      "spot": "home",
+      "portal": false
     },
     {
       "id": "release-harbor",
@@ -53,7 +60,15 @@
         }
       ],
       "learnerOutput": "A source-linked release explanation and a small trial",
-      "expansionWave": 2
+      "expansionWave": 2,
+      "route": "discover",
+      "visual": "bars",
+      "icon": "⚑",
+      "concepts": [],
+      "portal": true,
+      "x": 39.0,
+      "z": 0.0,
+      "r": 4.8
     },
     {
       "id": "repository-quarter",
@@ -79,7 +94,15 @@
         }
       ],
       "learnerOutput": "A small reconstructed mechanism with tests",
-      "expansionWave": 2
+      "expansionWave": 2,
+      "route": "studio",
+      "visual": "orbit",
+      "icon": "⌘",
+      "concepts": [],
+      "portal": true,
+      "x": 35.628,
+      "z": 15.863,
+      "r": 4.8
     },
     {
       "id": "foundations-library",
@@ -105,7 +128,15 @@
         }
       ],
       "learnerOutput": "An explanation, a practice response, and evidence",
-      "expansionWave": 1
+      "expansionWave": 1,
+      "route": "studio",
+      "visual": "books",
+      "icon": "▤",
+      "concepts": [],
+      "portal": true,
+      "x": 26.096,
+      "z": 28.983,
+      "r": 4.8
     },
     {
       "id": "systems-city",
@@ -131,7 +162,15 @@
         }
       ],
       "learnerOutput": "A tested invariant and an incident-style explanation",
-      "expansionWave": 2
+      "expansionWave": 2,
+      "route": "studio/api-reliability",
+      "visual": "bars",
+      "icon": "▥",
+      "concepts": [],
+      "portal": true,
+      "x": 12.052,
+      "z": 37.091,
+      "r": 4.8
     },
     {
       "id": "performance-valley",
@@ -157,7 +196,15 @@
         }
       ],
       "learnerOutput": "A workload-defined performance comparison",
-      "expansionWave": 3
+      "expansionWave": 3,
+      "route": "labs/latency",
+      "visual": "orbit",
+      "icon": "⌁",
+      "concepts": [],
+      "portal": true,
+      "x": -4.077,
+      "z": 38.786,
+      "r": 4.8
     },
     {
       "id": "agent-foundry",
@@ -183,7 +230,15 @@
         }
       ],
       "learnerOutput": "A traced workflow with explicit failure and stop behavior",
-      "expansionWave": 3
+      "expansionWave": 3,
+      "route": "studio/agents",
+      "visual": "books",
+      "icon": "⚙",
+      "concepts": [],
+      "portal": true,
+      "x": -19.5,
+      "z": 33.775,
+      "r": 4.8
     },
     {
       "id": "ml-conservatory",
@@ -209,7 +264,16 @@
         }
       ],
       "learnerOutput": "A reproducible experiment and error analysis",
-      "expansionWave": 4
+      "expansionWave": 4,
+      "route": "studio/ml-baselines",
+      "visual": "ml",
+      "icon": "✿",
+      "concepts": [],
+      "x": 18,
+      "z": -6,
+      "r": 4.6,
+      "spot": "ml",
+      "portal": false
     },
     {
       "id": "decision-gardens",
@@ -235,7 +299,15 @@
         }
       ],
       "learnerOutput": "A policy comparison across seeds and changed conditions",
-      "expansionWave": 4
+      "expansionWave": 4,
+      "route": "roadmap",
+      "visual": "orbit",
+      "icon": "♧",
+      "concepts": [],
+      "portal": true,
+      "x": -31.552,
+      "z": 22.924,
+      "r": 4.8
     },
     {
       "id": "graph-observatory",
@@ -261,7 +333,15 @@
         }
       ],
       "learnerOutput": "A graph with explicit semantics and a baseline comparison",
-      "expansionWave": 4
+      "expansionWave": 4,
+      "route": "studio/graphs",
+      "visual": "books",
+      "icon": "◎",
+      "concepts": [],
+      "portal": true,
+      "x": -38.148,
+      "z": 8.109,
+      "r": 4.8
     },
     {
       "id": "quant-coast",
@@ -287,7 +367,16 @@
         }
       ],
       "learnerOutput": "An educational time-aware experiment with limitations",
-      "expansionWave": 4
+      "expansionWave": 4,
+      "route": "roadmap",
+      "visual": "quant",
+      "icon": "⌁",
+      "concepts": [],
+      "x": -16,
+      "z": 11,
+      "r": 4.5,
+      "spot": "quant",
+      "portal": false
     },
     {
       "id": "creative-village",
@@ -313,7 +402,15 @@
         }
       ],
       "learnerOutput": "An original creative artifact or sourced explanation",
-      "expansionWave": 3
+      "expansionWave": 3,
+      "route": "discover",
+      "visual": "orbit",
+      "icon": "✦",
+      "concepts": [],
+      "portal": true,
+      "x": -38.148,
+      "z": -8.109,
+      "r": 4.8
     },
     {
       "id": "project-yard",
@@ -339,7 +436,15 @@
         }
       ],
       "learnerOutput": "A runnable artifact and an honest case study",
-      "expansionWave": 1
+      "expansionWave": 1,
+      "route": "journal",
+      "visual": "books",
+      "icon": "⚒",
+      "concepts": [],
+      "portal": true,
+      "x": -31.552,
+      "z": -22.924,
+      "r": 4.8
     },
     {
       "id": "architecture-museum",
@@ -365,7 +470,139 @@
         }
       ],
       "learnerOutput": "A code/design review or improvement PR",
-      "expansionWave": 2
+      "expansionWave": 2,
+      "route": "portfolio",
+      "visual": "bars",
+      "icon": "▧",
+      "concepts": [],
+      "portal": true,
+      "x": -19.5,
+      "z": -33.775,
+      "r": 4.8
+    },
+    {
+      "id": "container-dock",
+      "title": "Container Dock",
+      "identity": "A foundation practice destination",
+      "question": "Understand, build and explain docker",
+      "learnerOutput": "A reproducible experiment and a private learning log entry.",
+      "route": "studio/docker",
+      "visual": "bars",
+      "icon": "▣",
+      "portal": true,
+      "concepts": [
+        "docker"
+      ],
+      "landmarks": [
+        {
+          "title": "Guided source study",
+          "status": "available"
+        },
+        {
+          "title": "Interactive concept flow",
+          "status": "available"
+        },
+        {
+          "title": "Build and recall journal",
+          "status": "available"
+        }
+      ],
+      "x": -4.077,
+      "z": -38.786,
+      "r": 4.8
+    },
+    {
+      "id": "cloud-garden",
+      "title": "Cloud Garden",
+      "identity": "A foundation practice destination",
+      "question": "Understand, build and explain aws",
+      "learnerOutput": "A reproducible experiment and a private learning log entry.",
+      "route": "studio/aws",
+      "visual": "orbit",
+      "icon": "☁",
+      "portal": true,
+      "concepts": [
+        "aws"
+      ],
+      "landmarks": [
+        {
+          "title": "Guided source study",
+          "status": "available"
+        },
+        {
+          "title": "Interactive concept flow",
+          "status": "available"
+        },
+        {
+          "title": "Build and recall journal",
+          "status": "available"
+        }
+      ],
+      "x": 12.052,
+      "z": -37.091,
+      "r": 4.8
+    },
+    {
+      "id": "terraform-terrace",
+      "title": "Terraform Terrace",
+      "identity": "A foundation practice destination",
+      "question": "Understand, build and explain terraform",
+      "learnerOutput": "A reproducible experiment and a private learning log entry.",
+      "route": "studio/terraform",
+      "visual": "books",
+      "icon": "▤",
+      "portal": true,
+      "concepts": [
+        "terraform"
+      ],
+      "landmarks": [
+        {
+          "title": "Guided source study",
+          "status": "available"
+        },
+        {
+          "title": "Interactive concept flow",
+          "status": "available"
+        },
+        {
+          "title": "Build and recall journal",
+          "status": "available"
+        }
+      ],
+      "x": 26.096,
+      "z": -28.983,
+      "r": 4.8
+    },
+    {
+      "id": "language-lodge",
+      "title": "Language Lodge",
+      "identity": "A foundation practice destination",
+      "question": "Understand, build and explain typescript",
+      "learnerOutput": "A reproducible experiment and a private learning log entry.",
+      "route": "studio/typescript",
+      "visual": "books",
+      "icon": "文",
+      "portal": true,
+      "concepts": [
+        "typescript"
+      ],
+      "landmarks": [
+        {
+          "title": "Guided source study",
+          "status": "available"
+        },
+        {
+          "title": "Interactive concept flow",
+          "status": "available"
+        },
+        {
+          "title": "Build and recall journal",
+          "status": "available"
+        }
+      ],
+      "x": 35.628,
+      "z": -15.863,
+      "r": 4.8
     }
   ],
   "connections": [
@@ -478,13 +715,26 @@
       "from": "architecture-museum",
       "to": "repository-quarter",
       "kind": "path"
+    },
+    {
+      "from": "foundations-library",
+      "to": "container-dock",
+      "kind": "practice"
+    },
+    {
+      "from": "foundations-library",
+      "to": "cloud-garden",
+      "kind": "practice"
+    },
+    {
+      "from": "foundations-library",
+      "to": "terraform-terrace",
+      "kind": "practice"
+    },
+    {
+      "from": "foundations-library",
+      "to": "language-lodge",
+      "kind": "practice"
     }
-  ],
-  "navigationPolicy": {
-    "fastTravel": true,
-    "searchFromBothModes": true,
-    "accessibleListAlternative": true,
-    "loadDetailedDistrictsOnDemand": true,
-    "learningAccessRequiresGameControlSkill": false
-  }
+  ]
 }

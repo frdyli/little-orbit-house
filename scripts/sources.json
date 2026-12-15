@@ -29,7 +29,17 @@
     "microsoft/vscode",
     "vercel/ai",
     "modelcontextprotocol/typescript-sdk",
-    "langchain-ai/deepagents"
+    "langchain-ai/deepagents",
+    "hashicorp/terraform",
+    "moby/moby",
+    "docker/compose",
+    "aws/aws-cli",
+    "nodejs/node",
+    "python/cpython",
+    "microsoft/TypeScript",
+    "golang/go",
+    "rust-lang/rust",
+    "kubernetes/kubernetes"
   ],
   "feeds": [
     {
@@ -51,6 +61,26 @@
       "name": "GitHub engineering",
       "url": "https://github.blog/engineering/feed/",
       "category": "Coding & devtools"
+    },
+    {
+      "name": "AWS What is New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+      "category": "Infrastructure & cloud"
+    },
+    {
+      "name": "TypeScript team",
+      "url": "https://devblogs.microsoft.com/typescript/feed/",
+      "category": "Languages & runtimes"
+    },
+    {
+      "name": "Go team",
+      "url": "https://go.dev/blog/feed.atom",
+      "category": "Languages & runtimes"
+    },
+    {
+      "name": "Docker blog",
+      "url": "https://www.docker.com/blog/feed/",
+      "category": "Infrastructure & cloud"
     }
   ],
   "searches": [

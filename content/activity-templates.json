@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "review_intervals_days": [
+    1,
+    3,
+    7,
+    14,
+    30,
+    60
+  ],
+  "templates": [
+    {
+      "id": "repository",
+      "label": "Repository field study",
+      "kinds": [
+        "repository"
+      ],
+      "prompt": "Trace one input through {title}. Use the pinned manifest clues if available, then verify one function and test in the source.",
+      "build": "Rebuild one small behavior from {title} in an isolated project. Write the input/output contract and a failing case before adding complexity.",
+      "recall": "Without opening the source, explain one responsibility, a state boundary and a failure mode you actually verified.",
+      "checks": [
+        "Link the exact source revision or state that it is unpinned.",
+        "Separate observed source facts from your hypotheses.",
+        "Keep one reproducible result; do not treat stars as a quality score."
+      ]
+    },
+    {
+      "id": "release",
+      "label": "Release investigation",
+      "kinds": [
+        "release",
+        "announcement"
+      ],
+      "prompt": "Read the original announcement for {title}. Separate a documented change, its availability constraints and an unanswered question.",
+      "build": "Choose one documented change in {title}. Design the smallest local example that would demonstrate it. Keep provider/version assumptions with your result.",
+      "recall": "Explain what changed, who would use it and what evidence supports that interpretation.",
+      "checks": [
+        "Keep the source date and product/version if available.",
+        "Do not infer a feature or benchmark from a headline.",
+        "Record one adoption tradeoff and one thing still unverified."
+      ]
+    },
+    {
+      "id": "resource",
+      "label": "Guided source study",
+      "kinds": [
+        "resource"
+      ],
+      "prompt": "Read {title} and identify its core idea, an example and a limitation.",
+      "build": "Apply one idea from {title} to a small project you can explain and test.",
+      "recall": "Explain the idea in your own words and connect it to a foundation you already know.",
+      "checks": [
+        "Link the original source.",
+        "Keep your explanation separate from a source claim.",
+        "Record one worked example and a result."
+      ]
+    }
+  ]
+}

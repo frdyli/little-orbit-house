@@ -1,15 +1,21 @@
-import { useEffect, useState } from 'react';
-import type { Data, Item, Track, District } from '../types';
+import { useState } from 'react';
+import { sourceKey } from '../domain/learning';
+import { selectItems,time } from '../lib';
+import type { Data,Item } from '../types';
 import type { Store } from '../ui';
-import { External, Empty, Dialog, Heading, date, checkedTime, number } from '../ui';
-import { selectItems, time } from '../lib';
+import { Dialog,Empty,External,Heading,date,number } from '../ui';
 import { Freshness } from './Home';
 const labels: Record<string, string> = { foryou: 'For you', releases: 'New releases', new: 'New repositories', popular: 'Popular · stars', rising: 'Rising · growth', useful: 'Useful picks', repos: 'All repositories', saved: 'My collection' };
 export function Discovery({ data, store }: {
   data: Data;
   store: Store;
 }) {
-  const [tab, setTab] = useState('foryou'), [query, setQuery] = useState(''), [topic, setTopic] = useState(''), [limit, setLimit] = useState(24), [selected, setSelected] = useState<Item | null>(null), [ranking, setRanking] = useState(false); const { progress, update } = store; const filtered = selectItems(data.items, tab === 'saved' ? 'repos-any' : tab, query, topic, progress.interests).filter(i => tab !== 'saved' || progress.saved.includes(i.id)); const topics = [...new Set([...data.learning.categories, ...data.items.map(i => i.category)])].sort(); function changeTab(t: string) { setTab(t); setLimit(24); } return <>
+  const [tab, setTab] = useState('foryou'), [query, setQuery] = useState(''), [topic, setTopic] = useState(''), [limit, setLimit] = useState(24), [selected, setSelected] = useState<Item | null>(null), [ranking, setRanking] = useState(false);
+  const { progress, update } = store;
+  const filtered = selectItems(data.items, tab === 'saved' ? 'repos-any' : tab, query, topic, progress.interests).filter(i => tab !== 'saved' || progress.saved.includes(i.id));
+  const topics = [...new Set([...data.learning.categories, ...data.items.map(i => i.category)])].sort();
+  function changeTab(t: string) { setTab(t); setLimit(24); }
+  return <>
     <Heading eyebrow="THE DISCOVERY GARDEN" title="A little new. A little useful.">Company releases, open-source tools, and ideas worth trying—with their sources attached.</Heading>
     <div className="search-row">
       <label className="search">
@@ -61,10 +67,14 @@ function RepoDetail({ item, close }: {
   item: Item;
   close: () => void;
 }) {
-  const i = item.inspection; return <Dialog title={item.title} close={close}>
+  const i = item.inspection;
+  return <Dialog title={item.title} close={close}>
     <span className="pill">{item.category}</span>
     <p>{item.description}</p>
-    <External url={item.url}>Read original source</External>{item.date_note && <p className="notice">{item.date_note}</p>}{item.quest && <section>
+    <div className="actions">
+      <External url={item.url}>Read original source</External>
+      <a className="primary" href={"#studio/" + encodeURIComponent(sourceKey(item.url))} onClick={close}>Start a learning quest →</a>
+    </div>{item.date_note && <p className="notice">{item.date_note}</p>}{item.quest && <section>
       <h3>A small thing to build</h3>
       <p>{item.quest}</p>
     </section>}{i ? <>

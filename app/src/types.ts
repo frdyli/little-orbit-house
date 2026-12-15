@@ -1,3 +1,4 @@
+import type { Curriculum,LearningEntry } from './domain/learning';
 export interface Growth {
   stars: number;
   hours: number;
@@ -108,6 +109,13 @@ export interface Lesson {
   }[];
 }
 export interface District {
+  route: string;
+  icon: string;
+  visual: string;
+  portal?: boolean;
+  x?: number;
+  z?: number;
+  r?: number;
   id: string;
   title: string;
   identity: string;
@@ -129,6 +137,8 @@ export interface Atlas {
   }[];
 }
 export interface Progress {
+  schemaVersion: number;
+  journal: Record<string, LearningEntry>;
   saved: string[];
   steps: Record<string, boolean>;
   lessons: Record<string, boolean>;
@@ -151,4 +161,5 @@ export interface Data {
   lessons: Lesson[];
   atlas: Atlas;
   errors: string[];
+  curriculum: Curriculum;
 }

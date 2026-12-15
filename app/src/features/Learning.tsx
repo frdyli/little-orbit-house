@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import type { Data, Item, Track, District } from '../types';
+import { useEffect,useState } from 'react';
+import type { Data,Track } from '../types';
 import type { Store } from '../ui';
-import { External, Empty, Dialog, Heading, date, checkedTime, number } from '../ui';
+import { External,Heading } from '../ui';
 export function Learning({ data, store, id }: {
   data: Data;
   store: Store;
@@ -10,7 +10,8 @@ export function Learning({ data, store, id }: {
   const lesson = data.lessons.find(l => l.id === id);
   const [reveal, setReveal] = useState(false);
   useEffect(() => {
-    setReveal(false); if (lesson)
+    setReveal(false);
+    if (lesson)
       store.update({ lastActivity: { kind: 'learn', id: lesson.id, title: lesson.title } });
   }, [id]);
   if (lesson)
@@ -46,7 +47,7 @@ export function Learning({ data, store, id }: {
             <p>{lesson.failure}</p>
             <h3>Your tiny build</h3>
             <p>{lesson.exercise}</p>
-            <a className="primary" href={`#labs/${lesson.lab}`}>Try the interactive experiment ↗</a>
+            <a className="primary" href={["replay-safe-api", "durable-agent-effects", "tail-latency"].includes(lesson.id) ? `#labs/${lesson.lab}` : "#studio"}>Explore related practice ↗</a>
           </section>
           <section>
             <h2>Check your understanding</h2>
@@ -77,6 +78,16 @@ export function Learning({ data, store, id }: {
     </>;
   return <>
     <Heading eyebrow="THE SKILL LIBRARY" title="Open an idea. Make it yours.">Worked examples first. A little experiment next. Evidence of what you can actually explain.</Heading>
+    <section className="card next-step">
+      <div>
+        <h2>Start with foundations. Keep growing with the feed.</h2>
+        <p>Docker, AWS, Terraform and languages have guided practice packs. Every current discovery can open a source-derived quest.</p>
+      </div>
+      <a className="primary" href="#studio">Open learning quests →</a>
+    </section>
+    <div className="section-title">
+      <h2>Editorial worked examples</h2>
+    </div>
     <div className="three-grid">{data.lessons.map(l => <a className="card lesson-card" key={l.id} href={`#learn/${l.id}`}>
       <span className="category">{l.topic}</span>
       <h3>{l.title}</h3>

@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react';
-import type { Data, Item, Track, District } from '../types';
+import { selectItems,time } from '../lib';
+import type { Data } from '../types';
 import type { Store } from '../ui';
-import { External, Empty, Dialog, Heading, date, checkedTime, number } from '../ui';
-import { selectItems, time } from '../lib';
+import { External,Heading,checkedTime } from '../ui';
 export function Home({ data, store }: {
   data: Data;
   store: Store;
 }) {
-  const { progress } = store; const completed = Object.values(progress.lessons).filter(Boolean).length; const latest = selectItems(data.items, 'releases', '', '', progress.interests); const picks = (latest.length ? latest : selectItems(data.items, 'foryou', '', '', progress.interests)).slice(0, 3); return <>
+  const { progress } = store;
+  const completed = Object.values(progress.lessons).filter(Boolean).length;
+  const latest = selectItems(data.items, 'releases', '', '', progress.interests);
+  const picks = (latest.length ? latest : selectItems(data.items, 'foryou', '', '', progress.interests)).slice(0, 3);
+  return <>
     <Heading eyebrow="YOUR CURIOSITY HAS A HOME" title="Hello, curious human.">A few new ideas, a little practice, and somewhere lovely to put it all.</Heading>
     <section className="hero">
       <div>
@@ -37,6 +40,17 @@ export function Home({ data, store }: {
         <div className="floating-tag">⌂ Make yourself at home.</div>
       </a>
     </section>
+    <section className="card next-step space-top">
+      <div>
+        <span className="eyebrow">BUILD THE FOUNDATIONS, KEEP THE DISCOVERIES</span>
+        <h2>Your junior SWE learning home.</h2>
+        <p>Docker, AWS, Terraform, languages and APIs—then a fresh quest from any discovery. Keep the explanation and revisit it.</p>
+      </div>
+      <div className="actions">
+        <a className="primary" href="#studio">Open learning quests →</a>
+        <a href="#journal">My recall queue ↗</a>
+      </div>
+    </section>
     <div className="stats">
       <div>
         <strong>{data.items.length}</strong>
@@ -47,7 +61,7 @@ export function Home({ data, store }: {
         <span>worked lessons</span>
       </div>
       <div>
-        <strong>14</strong>
+        <strong>{data.atlas.districts.length}</strong>
         <span>learning districts</span>
       </div>
       <div>

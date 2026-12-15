@@ -1,0 +1,140 @@
+{
+  "id": "foundations-expansion",
+  "schema_version": 1,
+  "districts": [
+    {
+      "id": "container-dock",
+      "title": "Container Dock",
+      "identity": "A foundation practice destination",
+      "question": "Understand, build and explain docker",
+      "learnerOutput": "A reproducible experiment and a private learning log entry.",
+      "route": "studio/docker",
+      "visual": "bars",
+      "icon": "\u25a3",
+      "portal": true,
+      "concepts": [
+        "docker"
+      ],
+      "landmarks": [
+        {
+          "title": "Guided source study",
+          "status": "available"
+        },
+        {
+          "title": "Interactive concept flow",
+          "status": "available"
+        },
+        {
+          "title": "Build and recall journal",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "id": "cloud-garden",
+      "title": "Cloud Garden",
+      "identity": "A foundation practice destination",
+      "question": "Understand, build and explain aws",
+      "learnerOutput": "A reproducible experiment and a private learning log entry.",
+      "route": "studio/aws",
+      "visual": "orbit",
+      "icon": "\u2601",
+      "portal": true,
+      "concepts": [
+        "aws"
+      ],
+      "landmarks": [
+        {
+          "title": "Guided source study",
+          "status": "available"
+        },
+        {
+          "title": "Interactive concept flow",
+          "status": "available"
+        },
+        {
+          "title": "Build and recall journal",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "id": "terraform-terrace",
+      "title": "Terraform Terrace",
+      "identity": "A foundation practice destination",
+      "question": "Understand, build and explain terraform",
+      "learnerOutput": "A reproducible experiment and a private learning log entry.",
+      "route": "studio/terraform",
+      "visual": "books",
+      "icon": "\u25a4",
+      "portal": true,
+      "concepts": [
+        "terraform"
+      ],
+      "landmarks": [
+        {
+          "title": "Guided source study",
+          "status": "available"
+        },
+        {
+          "title": "Interactive concept flow",
+          "status": "available"
+        },
+        {
+          "title": "Build and recall journal",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "id": "language-lodge",
+      "title": "Language Lodge",
+      "identity": "A foundation practice destination",
+      "question": "Understand, build and explain typescript",
+      "learnerOutput": "A reproducible experiment and a private learning log entry.",
+      "route": "studio/typescript",
+      "visual": "books",
+      "icon": "\u6587",
+      "portal": true,
+      "concepts": [
+        "typescript"
+      ],
+      "landmarks": [
+        {
+          "title": "Guided source study",
+          "status": "available"
+        },
+        {
+          "title": "Interactive concept flow",
+          "status": "available"
+        },
+        {
+          "title": "Build and recall journal",
+          "status": "available"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "foundations-library",
+      "to": "container-dock",
+      "kind": "practice"
+    },
+    {
+      "from": "foundations-library",
+      "to": "cloud-garden",
+      "kind": "practice"
+    },
+    {
+      "from": "foundations-library",
+      "to": "terraform-terrace",
+      "kind": "practice"
+    },
+    {
+      "from": "foundations-library",
+      "to": "language-lodge",
+      "kind": "practice"
+    }
+  ]
+}

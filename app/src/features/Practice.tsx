@@ -1,13 +1,15 @@
-import { useEffect, useState } from 'react';
-import type { Data, Item, Track, District } from '../types';
+import { useState } from 'react';
+import type { Data } from '../types';
 import type { Store } from '../ui';
-import { External, Empty, Dialog, Heading, date, checkedTime, number } from '../ui';
+import { Heading } from '../ui';
 const localDay = () => new Date().toLocaleDateString('en-CA');
 export function Practice({ data, store }: {
   data: Data;
   store: Store;
 }) {
-  const today = localDay(), habits = store.progress.habits[today] || {}; const [reflection, setReflection] = useState(store.progress.notes[`reflection-${today}`] || ''); return <>
+  const today = localDay(), habits = store.progress.habits[today] || {};
+  const [reflection, setReflection] = useState(store.progress.notes[`reflection-${today}`] || '');
+  return <>
     <Heading eyebrow="THE DAILY DESK" title="A little practice goes a long way.">No broken streaks. No race. Come back for something useful, then go and make something with it.</Heading>
     <div className="two-grid">
       <section className="card">
