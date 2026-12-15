@@ -1,0 +1,46 @@
+name: Playable world preview
+on:
+  push:
+    branches: [feat/playable-learning-world]
+  pull_request:
+    paths: ['world/**', 'site/play/**', 'package*.json', 'tests/world*', '.github/workflows/world-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playable-world:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned 3D and book libraries
+        run: npm install --no-audit --no-fund
+      - name: Test movement, collisions, and island paths
+        run: npm run test:world
+      - name: Bundle the playable world
+        run: npm run build:world
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test tools
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Test the real WebGL experience
+        run: python tests/world_browser.py
+      - name: Test the organized dashboard
+        run: python tests/browser_smoke.py
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-screenshots
+          path: test-results/
+      - name: Save runnable preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: playable-world-preview
+          path: site/

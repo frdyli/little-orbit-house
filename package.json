@@ -1,0 +1,17 @@
+{
+  "name": "little-orbit-playable-world",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:world": "esbuild world/main.js --bundle --format=esm --target=es2022 --minify --outfile=site/play/world.js",
+    "test:world": "node --test tests/world-model.test.mjs",
+    "dev": "esbuild world/main.js --bundle --format=esm --outfile=site/play/world.js --servedir=site --serve=0.0.0.0:8080"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "page-flip": "2.0.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.5"
+  }
+}
