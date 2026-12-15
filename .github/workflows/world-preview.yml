@@ -21,7 +21,9 @@ jobs:
       - name: Test movement, collisions, and island paths
         run: npm run test:world
       - name: Bundle the playable world
-        run: npm run build:world
+        run: |
+          npm run build:world
+          node scripts/standalone-world.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,6 +41,11 @@ jobs:
         with:
           name: world-screenshots
           path: test-results/
+      - name: Save standalone demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-this-3d-demo
+          path: test-results/little-orbit-3d-preview.html
       - name: Save runnable preview
         uses: actions/upload-artifact@v4
         with:
