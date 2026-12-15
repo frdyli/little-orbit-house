@@ -11,10 +11,12 @@ export const SPOTS=[
 {id:'quant',name:'The quant observatory',icon:'⌁',x:-16,z:11,target:{x:-15,z:10},action:'book',track:'quant',note:'Patterns, probabilities, and honest experiments.'}
 ];
 function segmentDistance(x,z,b){const dx=b.bx-b.ax,dz=b.bz-b.az,t=Math.max(0,Math.min(1,((x-b.ax)*dx+(z-b.az)*dz)/(dx*dx+dz*dz)));return Math.hypot(x-b.ax-t*dx,z-b.az-t*dz)}
-export function walkable(x,z){return Number.isFinite(x)&&Number.isFinite(z)&&(ISLANDS.some(i=>Math.hypot(x-i.x,z-i.z)<i.r-.35)||BRIDGES.some(b=>segmentDistance(x,z,b)<b.width/2-.18))&&!BLOCKERS.some(b=>Math.abs(x-b.x)<b.w/2+.25&&Math.abs(z-b.z)<b.d/2+.25)}
+export function walkable(x,z){return Number.isFinite(x)&&Number.isFinite(z)&&(ISLANDS.some(i=>Math.hypot(x-i.x,z-i.z)<i.r-.35)||BRIDGES.some(b=>segmentDistance(x,z,b)<b.width/2-.18))&&!BLOCKERS.some(b=>Math.abs(x-b.x)<b.w/2+.25-1e-7&&Math.abs(z-b.z)<b.d/2+.25-1e-7)}
 export function move(position,dx,dz){let {x,z}=position;if(walkable(x+dx,z))x+=dx;if(walkable(x,z+dz))z+=dz;return{x,z}}
 export function inputVector(keys,yaw){let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0),r=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0);const l=Math.hypot(f,r);if(l){f/=l;r/=l}return{x:-Math.sin(yaw)*f+Math.cos(yaw)*r,z:-Math.cos(yaw)*f-Math.sin(yaw)*r}}
 export function pathTo(start,goal){const step=.45,key=(x,z)=>`${x},${z}`,grid=v=>Math.round(v/step);const sx=grid(start.x),sz=grid(start.z),gx=grid(goal.x),gz=grid(goal.z),open=[{x:sx,z:sz,g:0,f:0}],seen=new Map([[key(sx,sz),0]]),parent=new Map();let last;
 for(let tries=0;open.length&&tries<18000;tries++){open.sort((a,b)=>b.f-a.f);const n=open.pop();if(Math.hypot(n.x-gx,n.z-gz)<1.5){last=n;break}for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const x=n.x+dx,z=n.z+dz,k=key(x,z),g=n.g+Math.hypot(dx,dz);if(Math.abs(x)>54||Math.abs(z)>40||!walkable(x*step,z*step)||!walkable((n.x+dx*.5)*step,(n.z+dz*.5)*step)||(dx&&dz&&(!walkable(x*step,n.z*step)||!walkable(n.x*step,z*step)))||g>=(seen.get(k)??Infinity))continue;seen.set(k,g);parent.set(k,n);open.push({x,z,g,f:g+Math.hypot(x-gx,z-gz)})}}
 if(!last)return[];const result=[];while(last.x!==sx||last.z!==sz){result.push({x:last.x*step,z:last.z*step});last=parent.get(key(last.x,last.z));if(!last)return[]}return result.reverse()}
 export function nearestSpot(position,max=2.5){return SPOTS.map(s=>({...s,distance:Math.hypot(s.x-position.x,s.z-position.z)})).filter(s=>s.distance<max).sort((a,b)=>a.distance-b.distance)[0]||null}
+
+export function nextWaypoint(position,path){while(path.length&&Math.hypot(path[0].x-position.x,path[0].z-position.z)<.14){const n=path.shift();position.x=n.x;position.z=n.z}return path[0]||null}

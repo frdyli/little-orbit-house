@@ -1,4 +1,6 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {walkable,move,inputVector,pathTo,SPOTS} from '../world/model.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {walkable,move,inputVector,pathTo,SPOTS,nextWaypoint} from '../world/model.js';
 test('island edges and furniture stop the player',()=>{assert(walkable(0,3));assert(!walkable(0,20));assert(!walkable(-3,-3.8));const p=move({x:0,z:11.6},0,1);assert.equal(p.z,11.6)});
 test('diagonal movement is normalized and camera-relative',()=>{const v=inputVector(new Set(['KeyW','KeyD']),0);assert(Math.abs(Math.hypot(v.x,v.z)-1)<1e-9);const f=inputVector(new Set(['KeyW']),Math.PI/2);assert(f.x<-.99)});
 test('every destination has a valid path from the spawn',()=>{for(const s of SPOTS){assert(walkable(s.target.x,s.target.z),s.id);const path=pathTo({x:0,z:3},s.target);assert(path.length>0,s.id);assert(path.every(p=>walkable(p.x,p.z)),s.id)}});
+
+test("walking follows planned paths without sticking at furniture corners",()=>{for(const dt of [.016,.04,.2])for(const spot of SPOTS){let p={x:-.5,z:2.2},path=pathTo(p,spot.target),frames=0;while(path.length&&frames++<1500){const n=nextWaypoint(p,path);if(!n)break;const dx=n.x-p.x,dz=n.z-p.z,l=Math.hypot(dx,dz),distance=Math.min(l,2.8*dt),steps=Math.ceil(distance/.08);for(let i=0;i<steps;i++)p=move(p,dx/l*distance/steps,dz/l*distance/steps)}assert.equal(path.length,0,`${spot.id} dt=${dt}`)}});
