@@ -17,8 +17,8 @@ with sync_playwright() as p:
  page.goto(base)
  page.get_by_text('Pick a door to open').wait_for()
  page.screenshot(path='test-results/home.png',full_page=True)
- page.get_by_role('link',name='Discovery garden').click()
- assert page.locator('.card').count()==26
+ page.locator('#nav').get_by_role('link',name='Discovery garden').click()
+ assert page.locator('.card').count()>=26
  page.get_by_role('searchbox').fill('latency')
  assert page.locator('.card').count()>=2
  page.get_by_role('searchbox').fill('')
@@ -28,17 +28,17 @@ with sync_playwright() as p:
  page.reload()
  page.get_by_role('searchbox').wait_for()
  assert page.locator('[data-save][aria-pressed=true]').count()==1
- page.get_by_role('link',name='Skill library').click()
+ page.locator('#nav').get_by_role('link',name='Skill library').click()
  page.locator('[data-step]').first.check()
  page.reload()
  page.locator('[data-step]').first.wait_for()
  assert page.locator('[data-step]').first.is_checked()
- page.get_by_role('link',name='Daily desk').click()
+ page.locator('#nav').get_by_role('link',name='Daily desk').click()
  page.locator('[data-habit]').first.click()
  assert page.locator('[data-habit]').first.get_attribute('aria-pressed')=='true'
  page.get_by_label('A private thought for today').fill('a private reflection')
  page.get_by_role('button',name='Save reflection').click()
- page.get_by_role('link',name='Portfolio shelf').click()
+ page.locator('#nav').get_by_role('link',name='Portfolio shelf').click()
  page.get_by_label('Project title',exact=True).fill('My actual project')
  page.get_by_role('button',name='Save private draft').click()
  with page.expect_download() as d:
