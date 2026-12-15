@@ -31,6 +31,10 @@ jobs:
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
+      - name: Smoke current public source collection
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/refresh.py
       - name: Browser journeys and real WebGL
         run: |
           python tests/browser_smoke.py

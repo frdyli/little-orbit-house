@@ -98,7 +98,8 @@ def merge(old, new):
         if prior and prior.get('summary_origin') == 'OpenAI summary' and prior.get('source_hash') == x.get('source_hash'):
             x = {**x, 'description': prior['description'], 'summary_origin': prior['summary_origin']}
         items[k] = {**x, 'id': k}
-    return sorted(items.values(), key=lambda x: timestamp(x.get('published_at') or x.get('created_at') or x.get('collected_at')), reverse=True)[:500]
+    ordered = sorted(items.values(), key=lambda x: timestamp(x.get('published_at') or x.get('created_at') or x.get('collected_at')), reverse=True)
+    return [x for x in ordered if x.get('resource_type') == 'repository'][:200] + [x for x in ordered if x.get('resource_type') != 'repository'][:300]
 
 
 def summarize(items, old):
@@ -365,6 +366,8 @@ def refresh():
                           'rising': 'Measured positive star growth over an observed window near 24 hours. No backfilled or invented growth.',
                           'new': 'Repository creation within the last 30 days, not its last push date.',
                           'coverage': 'Configured official sources, watched repos, and bounded GitHub search queries; not the entire web.'}}
+    cutoff = timestamp(checked) - 15 * 86400
+    histories = {name: recent for name, samples in histories.items() if (recent := [s for s in samples if timestamp(s.get('at')) > cutoff])}
     for path, value in [(FEED, output), (history_path, histories)]:
         tmp = path.with_suffix('.tmp')
         tmp.write_text(json.dumps(value, indent=2) + '\n')

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 const read=p=>fs.readFileSync(p,'utf8');
-const data=Object.fromEntries(['learning','catalog','feed'].map(n=>[n,JSON.parse(read(`site/data/${n}.json`))]));
+const data=Object.fromEntries(['learning','catalog','feed','lessons'].filter(n=>fs.existsSync(`site/data/${n}.json`)).map(n=>[n,JSON.parse(read(`site/data/${n}.json`))]));
 let html=read('site/play/index.html');
 const js=read('site/play/world.js').replaceAll('</script','<\\/script');
 const bootstrap='globalThis.__ORBIT_PREVIEW_DATA__='+JSON.stringify(data).replaceAll('<','\\u003c')+';';

@@ -28,7 +28,7 @@ jobs:
           node-version: '22'
       - name: Build React app and playable world
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm run build
           npm run test:world
           npm run test:app
@@ -68,3 +68,26 @@ jobs:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published HTML, bundle and discovery snapshot
+        env:
+          LIVE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python - <<'PYCODE'
+          import json,os,re,time,urllib.request,urllib.parse
+          base=os.environ['LIVE_URL']
+          for attempt in range(8):
+              try:
+                  html=urllib.request.urlopen(base+'?verify='+str(time.time()),timeout=20).read().decode()
+                  bundle=re.search(r'src="([^"]*assets/[^"]+\.js)"',html)
+                  assert bundle,'React bundle missing from published page'
+                  with urllib.request.urlopen(urllib.parse.urljoin(base,bundle.group(1)),timeout=20) as response:
+                      assert response.status==200
+                  feed=json.load(urllib.request.urlopen(base+'data/feed.json?verify='+str(time.time()),timeout=20))
+                  assert feed.get('schema_version')==2,'Old discovery snapshot still cached'
+                  repos=[x for x in feed['items'] if x.get('resource_type')=='repository']
+                  print('LIVE VERIFIED:',base,'| repos:',len(repos),'| last success:',feed.get('last_success'))
+                  break
+              except Exception:
+                  if attempt==7:raise
+                  time.sleep(5)
+          PYCODE
