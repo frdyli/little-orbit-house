@@ -1,0 +1,50 @@
+{
+  "repos": [
+    "openai/codex",
+    "anthropics/claude-code",
+    "microsoft/markitdown",
+    "microsoft/playwright",
+    "grafana/k6",
+    "open-telemetry/opentelemetry-collector",
+    "vllm-project/vllm",
+    "langchain-ai/langgraph",
+    "anthropics/skills",
+    "Tencent/BrowserSkill",
+    "n8n-io/n8n",
+    "duckdb/duckdb",
+    "pola-rs/polars",
+    "pgvector/pgvector",
+    "mlflow/mlflow",
+    "Farama-Foundation/Gymnasium",
+    "DLR-RM/stable-baselines3",
+    "networkx/networkx",
+    "QuantConnect/Lean",
+    "huggingface/lerobot",
+    "Comfy-Org/ComfyUI",
+    "pmndrs/react-three-fiber",
+    "ollama/ollama",
+    "astral-sh/uv"
+  ],
+  "feeds": [
+    {
+      "name": "OpenAI news",
+      "url": "https://openai.com/news/rss.xml",
+      "category": "Models & local AI"
+    },
+    {
+      "name": "Google AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "category": "Models & local AI"
+    }
+  ],
+  "searches": [
+    {
+      "query": "topic:ai-agent stars:>100 archived:false",
+      "category": "Agents & workflows"
+    },
+    {
+      "query": "topic:developer-tools stars:>100 archived:false",
+      "category": "Coding & devtools"
+    }
+  ]
+}

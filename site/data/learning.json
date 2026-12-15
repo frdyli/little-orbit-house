@@ -1,0 +1,234 @@
+{
+  "categories": [
+    "Agents & workflows",
+    "Coding & devtools",
+    "Creative & hobbies",
+    "Data & databases",
+    "Design & 3D",
+    "Graphs & networks",
+    "Latency & performance",
+    "ML & evaluation",
+    "Models & local AI",
+    "Observability",
+    "Quant & time series",
+    "RL & decision-making",
+    "Retrieval & knowledge",
+    "Robotics & embodied AI",
+    "Skills & MCP",
+    "Testing & reliability",
+    "Workplace & APIs",
+    "Workplace & documents"
+  ],
+  "tracks": [
+    {
+      "id": "swe",
+      "title": "Reliable software",
+      "icon": "\ud83d\udcbb",
+      "subtitle": "Your SWE foundation",
+      "steps": [
+        "Explain an API contract, error codes, and pagination with examples",
+        "Build an idempotent endpoint and test duplicate requests",
+        "Add a queue, retries, backoff, and a dead-letter path",
+        "Use a database transaction and demonstrate a race condition",
+        "Trace a failing request and write an incident-style explanation",
+        "Measure p95 latency under load and improve one bottleneck"
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "Agents that earn trust",
+      "icon": "\ud83e\udde9",
+      "subtitle": "AI engineering",
+      "steps": [
+        "Build a deterministic baseline before adding an LLM",
+        "Evaluate retrieval using a fixed labeled question set",
+        "Add tools with narrow input schemas and bounded permissions",
+        "Persist workflow state and demonstrate interruption recovery",
+        "Measure quality, cost, and latency together",
+        "Publish a failure analysis with source-linked evidence"
+      ]
+    },
+    {
+      "id": "ml",
+      "title": "ML researcher\u2019s notebook",
+      "icon": "\ud83e\uddea",
+      "subtitle": "ML + statistics",
+      "steps": [
+        "Define the prediction target and a simple baseline",
+        "Split data to prevent leakage and explain the split",
+        "Track experiments and calibrate probabilities",
+        "Inspect subgroup errors and data drift",
+        "Reproduce one paper result at a manageable scale",
+        "Write what your experiment does and does not establish"
+      ]
+    },
+    {
+      "id": "quant",
+      "title": "Quant curiosity lab",
+      "icon": "\ud83d\udcc8",
+      "subtitle": "Research, not trading advice",
+      "steps": [
+        "Build time-indexed data with explicit timestamps",
+        "Create a naive forecast and a leakage-free validation split",
+        "Compare a simple strategy with a transparent benchmark",
+        "Include transaction costs and stress assumptions",
+        "Test parameter sensitivity and avoid selecting on test data",
+        "Publish reproducible results and limitations"
+      ]
+    },
+    {
+      "id": "rl",
+      "title": "Little decision agents",
+      "icon": "\ud83c\udfae",
+      "subtitle": "RL + control",
+      "steps": [
+        "Explain states, actions, reward, and termination",
+        "Evaluate random and heuristic policies",
+        "Train a small policy across multiple seeds",
+        "Plot reward and uncertainty against environment steps",
+        "Test behavior after changing environment conditions",
+        "Explain why reward optimization can fail"
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Connected thinking",
+      "icon": "\ud83d\udd78",
+      "subtitle": "Graphs + knowledge",
+      "steps": [
+        "Build a graph and explain nodes and edge semantics",
+        "Compare traversal, shortest paths, and centrality",
+        "Create a prerequisite graph for your learning topics",
+        "Model claim updates with valid-from and valid-to times",
+        "Compare graph retrieval with a non-graph baseline",
+        "Publish an interactive graph and an evaluation"
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Make delightful interfaces",
+      "icon": "\ud83e\udeb4",
+      "subtitle": "Design + creative coding",
+      "steps": [
+        "Sketch a user journey and define the main task",
+        "Build a responsive and keyboard-accessible interface",
+        "Add one meaningful 3D interaction with a list alternative",
+        "Measure loading time and respect reduced-motion settings",
+        "Test the interface with three willing users",
+        "Publish before-and-after design decisions"
+      ]
+    },
+    {
+      "id": "life",
+      "title": "A curious life",
+      "icon": "\ud83c\udf37",
+      "subtitle": "Knowledge + hobbies",
+      "steps": [
+        "Choose a weekly question about science, history, or economics",
+        "Read two independent sources and write a five-sentence explanation",
+        "Make a small sketch, photo study, music loop, or recipe experiment",
+        "Explain one concept from memory and check what you missed",
+        "Connect a hobby to a small software project",
+        "Write a weekly reflection and pick a manageable next step"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "replay",
+      "title": "Webhook replay garden",
+      "icon": "\ud83d\udcb3",
+      "category": "Workplace & APIs",
+      "description": "Duplicate events should not duplicate the effect.",
+      "steps": [
+        "Write an event contract and idempotency invariant",
+        "Simulate retries, duplication, and out-of-order delivery",
+        "Add tests, traces, load measurements, and a failure write-up"
+      ]
+    },
+    {
+      "id": "latency",
+      "title": "Latency greenhouse",
+      "icon": "\u26a1",
+      "category": "Latency & performance",
+      "description": "Make the slow parts visible before optimizing them.",
+      "steps": [
+        "Build a tiny API and a repeatable load workload",
+        "Measure p50/p95/p99, errors, and saturation",
+        "Try caching or batching and explain the measured tradeoffs"
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Temporal memory microscope",
+      "icon": "\ud83d\udd70",
+      "category": "ML & evaluation",
+      "description": "Turn your coherence research into an explorable tool.",
+      "steps": [
+        "Represent updates and historical states explicitly",
+        "Compare model answers with an independent reference engine",
+        "Show failure cases with timestamps, sources, and reproducible runs"
+      ]
+    },
+    {
+      "id": "graph",
+      "title": "A map of what I know",
+      "icon": "\ud83d\udd78",
+      "category": "Graphs & networks",
+      "description": "A knowledge graph that reveals the next concept to learn.",
+      "steps": [
+        "Define prerequisite edges and make a small trustworthy graph",
+        "Add graph navigation and a non-graph list view",
+        "Compare your recommendations with a simple baseline"
+      ]
+    },
+    {
+      "id": "quant",
+      "title": "Honest backtest notebook",
+      "icon": "\ud83d\udcc8",
+      "category": "Quant & time series",
+      "description": "Show how attractive backtests can mislead.",
+      "steps": [
+        "Use a public dataset and document timestamps and provenance",
+        "Separate train, validation, and test periods; include costs",
+        "Publish sensitivity plots, baseline comparisons, and limits"
+      ]
+    },
+    {
+      "id": "rl",
+      "title": "Teach a tiny garden bot",
+      "icon": "\ud83e\udd16",
+      "category": "RL & decision-making",
+      "description": "Train a simulated agent to care for a tiny garden.",
+      "steps": [
+        "Define a small environment and random/heuristic baselines",
+        "Train an agent and evaluate across multiple seeds",
+        "Visualize behavior and test changed weather conditions"
+      ]
+    },
+    {
+      "id": "mascot",
+      "title": "Capybara focus nook",
+      "icon": "\ud83c\udf37",
+      "category": "Creative & hobbies",
+      "description": "A personal habit tool that rewards showing up gently.",
+      "steps": [
+        "Create a consistent original mascot and a small timer",
+        "Keep progress local and provide export/delete controls",
+        "Test keyboard flow and design a forgiving weekly routine"
+      ]
+    },
+    {
+      "id": "orbit",
+      "title": "Little Orbit House itself",
+      "icon": "\ud83c\udfe1",
+      "category": "Design & 3D",
+      "description": "An evolving portfolio project with real engineering decisions.",
+      "steps": [
+        "Ship a useful discovery experience",
+        "Add scheduled ingestion, provenance, deduplication, and failure handling",
+        "Publish an architecture note, accessibility checks, and operating costs"
+      ]
+    }
+  ]
+}
