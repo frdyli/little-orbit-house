@@ -55,6 +55,8 @@ with sync_playwright() as p:
         expect(page.locator('#touch-pad')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path='test-results/world-mobile.png')
+        page.goto(Path('test-results/little-orbit-3d-preview.html').resolve().as_uri())
+        expect(page.locator('body')).to_have_attribute('data-world','ready',timeout=30000)
         assert not errors,errors
         print('PASS: real WebGL, movement, hop, navigation, page flip, completion, dashboard sync, decor persistence, mobile controls')
     finally:
