@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install exact library versions
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Typecheck, build and test models
         run: |
           npm run build
@@ -48,10 +48,3 @@ jobs:
             test-results/
             site/
             package-lock.json
-      - name: Save development toolchain for local verification
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: v2-dev-toolchain
-          path: node_modules/
-          include-hidden-files: true

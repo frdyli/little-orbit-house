@@ -72,6 +72,11 @@ with sync_playwright() as p:
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),route+' overflows'
  page.goto(base+'/#home')
  page.screenshot(path='test-results/mobile.png',full_page=True)
+ broken=b.new_context().new_page()
+ broken.route('**/data/feed.json',lambda route:route.fulfill(status=200,content_type='application/json',body='{"items":"broken"}'))
+ broken.goto(base)
+ expect(broken.get_by_role('status')).to_contain_text('feed')
+ expect(broken.get_by_role('heading',name='Hello, curious human.')).to_be_visible()
  assert not errors,errors
  print('PASS: React routes, search, bookmarks, evidence, simulations, persistence, private export, atlas, visitor isolation, mobile layout; no JS errors')
  b.close()
