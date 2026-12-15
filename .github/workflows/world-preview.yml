@@ -2,8 +2,6 @@ name: Playable world preview
 on:
   push:
     branches: [feat/playable-learning-world]
-  pull_request:
-    paths: ['world/**', 'site/play/**', 'package*.json', 'tests/world*', '.github/workflows/world-preview.yml']
   workflow_dispatch:
 permissions:
   contents: read

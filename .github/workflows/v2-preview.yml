@@ -1,7 +1,5 @@
 name: Discovery and learning v2 checks
 on:
-  push:
-    branches: [feat/discovery-learning-v2]
   pull_request:
     paths: ['app/**', 'world/**', 'site/data/**', 'scripts/**', 'tests/**', 'package*.json', 'tsconfig.json', 'vite.config.ts', '.github/workflows/**']
   workflow_dispatch:
