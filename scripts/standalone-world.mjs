@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+const read=p=>fs.readFileSync(p,'utf8');
+const data=Object.fromEntries(['learning','catalog','feed'].map(n=>[n,JSON.parse(read(`site/data/${n}.json`))]));
+let html=read('site/play/index.html');
+const js=read('site/play/world.js').replaceAll('</script','<\\/script');
+const bootstrap='globalThis.__ORBIT_PREVIEW_DATA__='+JSON.stringify(data).replaceAll('<','\\u003c')+';';
+html=html.replace('<link rel="stylesheet" href="world.css">',()=>'<style>'+read('site/play/world.css')+'</style>');
+html=html.replace('<script type="module" src="world.js"></script>',()=>'<script type="module">'+bootstrap+js+'</script>');
+html=html.replaceAll('href="../"','href="https://frdyli.github.io/little-orbit-house/"');
+html=html.replace(' / your little learning world',' / downloadable prototype');
+html=html.replace('</body>','<script>document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.getAttribute("href").startsWith("../"))a.href="https://frdyli.github.io/little-orbit-house/"+a.getAttribute("href").slice(3)});</script></body>');
+fs.mkdirSync('test-results',{recursive:true});
+fs.writeFileSync('test-results/little-orbit-3d-preview.html',html);
+console.log('Standalone preview created: open little-orbit-3d-preview.html in a WebGL-capable browser. Its local progress is separate from the hosted dashboard.');
