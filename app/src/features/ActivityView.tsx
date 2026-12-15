@@ -9,7 +9,7 @@ export function ConceptFlow({ activity }: {
   const [step, setStep] = useState(0); useEffect(() => setStep(0), [activity.id]); const steps = activity.recipe.steps; return <section className="card flow-exhibit">
     <div className="eyebrow">{activity.recipe.kind === 'dependencies' ? 'MANIFEST RELATIONSHIPS · NOT A VERIFIED CALL GRAPH' : 'INTERACTIVE CONCEPT MODEL'}</div>
     <h2>{activity.recipe.kind === 'dependencies' ? 'What does this repository declare?' : 'Walk through the idea.'}</h2>
-    <svg viewBox="0 0 650 280" role="img" aria-label="Interactive activity concept visualization">{activity.recipe.kind === 'dependencies' && <g>
+    <label className="field inline-field">Inspect a stage or dependency<select aria-label="Inspect an activity stage" value={step} onChange={e=>setStep(+e.target.value)}>{steps.map((s,i)=><option value={i} key={i}>{i+1}. {s.label}</option>)}</select></label><svg viewBox={'0 0 650 '+((activity.recipe.kind==='dependencies'?90:30)+Math.ceil(steps.length/4)*65)} role="img" aria-label="Interactive activity concept visualization">{activity.recipe.kind === 'dependencies' && <g>
       <rect x="240" y="5" width="170" height="35" rx="10" fill="#d2dfc4" />
       <text x="325" y="27" textAnchor="middle" fontSize="11" fill="#536a48">Repository manifest</text>
     </g>}{steps.map((s, i) => {

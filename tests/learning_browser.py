@@ -20,6 +20,8 @@ with sync_playwright() as p:
   page.get_by_role('button',name='Visualise',exact=True).click()
   page.get_by_role('button',name='Next stage').click()
   expect(page.locator('.flow-inspector')).to_contain_text('Image')
+  page.get_by_label('Inspect an activity stage').select_option('2')
+  expect(page.locator('.flow-inspector')).to_contain_text('Container')
   page.screenshot(path='test-results/foundation-flow.png',full_page=True)
   page.get_by_role('button',name='Build & explain').click()
   page.get_by_label('Explain it in your own words').fill('An image is a reusable artifact; a container runs a process.')
