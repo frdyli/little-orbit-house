@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */3 * * *'
 permissions:
   contents: write
   pages: write
@@ -26,10 +26,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build playable world
+      - name: Build React app and playable world
         run: |
           npm install --no-audit --no-fund
-          npm run build:world
+          npm run build
+          npm run test:world
+          npm run test:app
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -54,7 +56,7 @@ jobs:
         run: |
           git config user.name 'orbit-house-bot'
           git config user.email 'orbit-house-bot@users.noreply.github.com'
-          git add site/data/feed.json
+          git add site/data/feed.json site/data/stars-history.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh public discovery snapshot [skip ci]'
             git push

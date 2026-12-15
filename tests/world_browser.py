@@ -55,6 +55,13 @@ with sync_playwright() as p:
         expect(page.locator('#touch-pad')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path='test-results/world-mobile.png')
+        page.set_viewport_size({'width':1440,'height':1000})
+        page.get_by_role('button',name='Places',exact=False).click()
+        page.locator('[data-walk=systems-city]').click()
+        expect(page.locator('#panel h2')).to_have_text('Systems City')
+        expect(page.get_by_role('link',name='Open this learning collection')).to_have_attribute('href','../#learn/replay-safe-api')
+        page.get_by_role('button',name='Close interaction').click()
+        page.screenshot(path='test-results/world-outer-district.png')
         page.goto(Path('test-results/little-orbit-3d-preview.html').resolve().as_uri())
         expect(page.locator('body')).to_have_attribute('data-world','ready',timeout=30000)
         assert not errors,errors

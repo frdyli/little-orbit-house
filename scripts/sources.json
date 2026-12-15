@@ -23,7 +23,13 @@
     "Comfy-Org/ComfyUI",
     "pmndrs/react-three-fiber",
     "ollama/ollama",
-    "astral-sh/uv"
+    "astral-sh/uv",
+    "google-gemini/gemini-cli",
+    "huggingface/transformers",
+    "microsoft/vscode",
+    "vercel/ai",
+    "modelcontextprotocol/typescript-sdk",
+    "langchain-ai/deepagents"
   ],
   "feeds": [
     {
@@ -35,16 +41,78 @@
       "name": "Google AI",
       "url": "https://blog.google/technology/ai/rss/",
       "category": "Models & local AI"
+    },
+    {
+      "name": "Hugging Face blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "category": "ML & evaluation"
+    },
+    {
+      "name": "GitHub engineering",
+      "url": "https://github.blog/engineering/feed/",
+      "category": "Coding & devtools"
     }
   ],
   "searches": [
     {
-      "query": "topic:ai-agent stars:>100 archived:false",
-      "category": "Agents & workflows"
+      "name": "New AI agents",
+      "query": "topic:ai-agent created:>{created_cutoff} stars:>20 archived:false fork:false",
+      "sort": "stars",
+      "limit": 12
     },
     {
-      "query": "topic:developer-tools stars:>100 archived:false",
-      "category": "Coding & devtools"
+      "name": "Active AI agents",
+      "query": "topic:ai-agent pushed:>{pushed_cutoff} stars:>500 archived:false fork:false",
+      "sort": "stars",
+      "limit": 12
+    },
+    {
+      "name": "New developer tools",
+      "query": "topic:developer-tools created:>{created_cutoff} stars:>20 archived:false fork:false",
+      "sort": "stars",
+      "limit": 12
+    },
+    {
+      "name": "Active developer tools",
+      "query": "topic:developer-tools pushed:>{pushed_cutoff} stars:>500 archived:false fork:false",
+      "sort": "stars",
+      "limit": 12
+    },
+    {
+      "name": "New machine learning",
+      "query": "topic:machine-learning created:>{created_cutoff} stars:>20 archived:false fork:false",
+      "sort": "stars",
+      "limit": 12
+    },
+    {
+      "name": "MCP tools",
+      "query": "topic:mcp pushed:>{pushed_cutoff} stars:>100 archived:false fork:false",
+      "sort": "stars",
+      "limit": 12
+    },
+    {
+      "name": "Creative AI",
+      "query": "topic:generative-ai created:>{created_cutoff} stars:>20 archived:false fork:false",
+      "sort": "stars",
+      "limit": 12
+    },
+    {
+      "name": "TypeScript tools",
+      "query": "topic:typescript created:>{created_cutoff} stars:>20 archived:false fork:false",
+      "sort": "stars",
+      "limit": 12
+    }
+  ],
+  "metadata_repos": [
+    "frdyli/little-orbit-house",
+    "lucaong/minisearch",
+    "timgit/pg-boss",
+    "pmndrs/react-three-fiber"
+  ],
+  "company_news": [
+    {
+      "name": "Anthropic news",
+      "url": "https://www.anthropic.com/news"
     }
   ]
 }

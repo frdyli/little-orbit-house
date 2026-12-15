@@ -22,7 +22,7 @@ jobs:
         run: npm run test:world
       - name: Bundle the playable world
         run: |
-          npm run build:world
+          npm run build
           node scripts/standalone-world.mjs
       - uses: actions/setup-python@v5
         with:
