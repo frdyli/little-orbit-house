@@ -65,7 +65,8 @@ with sync_playwright() as p:
   page.locator('#outfit-preview').click();page.wait_for_timeout(800);page.screenshot(path='test-results/town-outfit-preview.png')
   page.reload();expect(page.locator('body')).to_have_attribute('data-world','ready',timeout=30000);expect(page.locator('#world')).to_have_attribute('data-outfit-top','apron');expect(page.locator('#world')).to_have_attribute('data-home-level','1');page.get_by_role('button',name='Step into your world').click()
   page.get_by_role('button',name='Places',exact=False).click();page.locator('[data-walk=textbooks]').click()
-  expect(page.locator('iframe.workspace-frame')).to_be_visible(timeout=45000)
+  # This journey walks the complete route on SwiftShader, not a teleport.
+  expect(page.locator('iframe.workspace-frame')).to_be_visible(timeout=75000)
   workspace=page.frame_locator('iframe.workspace-frame');expect(workspace.get_by_role('button',name='My SWE chapter',exact=False)).to_be_visible(timeout=15000)
   page.get_by_role('button',name='Close interaction').click();page.set_viewport_size({'width':390,'height':844});page.get_by_role('button',name='Decorate',exact=False).click();assert page.locator('#panel').evaluate('(e)=>e.scrollWidth<=e.clientWidth+2');page.screenshot(path='test-results/town-mobile-house.png')
   assert not errors,errors
