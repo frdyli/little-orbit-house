@@ -28,7 +28,7 @@ export function Journal({ data, store }: {
     <div className="stats">
       <div>
         <strong>{entries.length}</strong>
-        <span>learning entries</span>
+        <span>guide & source entries</span>
       </div>
       <div>
         <strong>{due.length}</strong>

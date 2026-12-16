@@ -17,7 +17,7 @@ export const SPOTS=[
 {id:'workshop',name:'The code workshop',icon:'⌘',x:0,z:-1.3,target:{x:0,z:0},action:'workspace',workspace:'lab',note:'Write and execute JavaScript, Python or SQL.'},
 {id:'ml',name:'Research reading room',icon:'✦',x:21,z:19,target:{x:21,z:20},action:'book',track:'ml',note:'Foundations for ML experiments.'},
 {id:'quant',name:'Park observatory',icon:'⌁',x:6,z:18,target:{x:6,z:19.2},action:'book',track:'quant',note:'Probability, statistics and honest experiments.'},
-...town.buildings.filter(b=>!['home','garage'].includes(b.id)).map(b=>({id:b.id,name:b.title,icon:b.id==='textbooks'?'▤':b.id==='school'?'♧':'⌂',x:b.x,z:b.z+b.d/2+.3,target:{x:b.x,z:b.z+b.d/2+1.5},action:b.action,workspace:b.workspace,area:b.area,note:b.job})),
+...town.buildings.filter(b=>!['home','garage'].includes(b.id)).map(b=>({id:b.id,name:b.title,icon:b.id==='textbooks'?'▤':b.id==='school'?'♧':'⌂',x:b.x,z:b.z+b.d/2+.3,target:{x:b.x,z:b.z+b.d/2+1.5},action:b.action,workspace:b.workspace,area:b.area,exercise:b.exercise,note:b.job})),
 ...EXTRA_DISTRICTS.map((d,i)=>({...d,x:18+(i%3-1)*1.6,z:-10.1,target:{x:18+(i%3-1)*1.6,z:-9},action:'collection',portal:false,reference:true,note:'A reference collection at Orbit Works.'}))
 ];
 export function walkable(x,z){return Number.isFinite(x)&&Number.isFinite(z)&&Math.abs(x)<33.5&&Math.abs(z)<28.5&&!BLOCKERS.some(b=>Math.abs(x-b.x)<b.w/2+.25-1e-7&&Math.abs(z-b.z)<b.d/2+.25-1e-7)}

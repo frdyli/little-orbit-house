@@ -48,7 +48,7 @@ with sync_playwright() as p:
   expect(page.get_by_role('status').first).to_contain_text('Execution stopped',timeout=15000)
   page.get_by_label('Code editor',exact=True).fill('function solve(){ throw new Error(typeof localStorage + "/" + typeof document); }');page.get_by_role('button',name='Run code & tests').click()
   expect(page.locator('.fixture-results')).to_contain_text('undefined/undefined')
-  for ident,count in [('pipeline',3),('gradient',3),('sql-revenue',1)]:
+  for ident,count in [('pipeline',3),('gradient',3),('sql-revenue',2)]:
    page.get_by_label('Coding mission',exact=True).select_option(ident)
    page.get_by_label('Code editor',exact=True).fill(labs[ident]['solution']);page.get_by_role('button',name='Run code & tests').click()
    expect(page.locator('.fixture-results .pass')).to_have_count(count,timeout=90000)
@@ -60,9 +60,9 @@ with sync_playwright() as p:
   expect(page.locator('#world')).to_have_attribute('data-outfit-top','apron')
   page.locator('#upgrade-house').click();expect(page.locator('#world')).to_have_attribute('data-home-level','1')
   # Spend the remaining starter/reward seeds on a real placed object.
-  page.locator('[data-town-buy=shelf]').click();page.get_by_label('Owned furniture',exact=True).select_option(index=1)
+  page.locator('[data-town-buy=shelf]').click();page.get_by_label('Owned furniture',exact=True).select_option(label='Book cabinet · in collection')
   page.locator('[data-room-cell="0,0"]').click();page.get_by_label('Town lighting').select_option('evening')
-  page.get_by_role('button',name='Close interaction').click();page.screenshot(path='test-results/town-streets-evening.png')
+  page.locator('#outfit-preview').click();page.wait_for_timeout(800);page.screenshot(path='test-results/town-outfit-preview.png')
   page.reload();expect(page.locator('body')).to_have_attribute('data-world','ready',timeout=30000);expect(page.locator('#world')).to_have_attribute('data-outfit-top','apron');expect(page.locator('#world')).to_have_attribute('data-home-level','1');page.get_by_role('button',name='Step into your world').click()
   page.get_by_role('button',name='Places',exact=False).click();page.locator('[data-walk=textbooks]').click()
   expect(page.locator('iframe.workspace-frame')).to_be_visible(timeout=45000)

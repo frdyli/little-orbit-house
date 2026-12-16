@@ -86,7 +86,7 @@ export function importProgress(raw: string, current: Progress): Progress {
   merged.interests = [...new Set([...current.interests, ...incoming.interests])];
   if(incoming.village) {
     const a=normalizeVillage(current.village),b=incoming.village;
-    merged.village={...b,...a,profile:current.village?a.profile:b.profile,purchases:[...new Set([...b.purchases,...a.purchases])],placements:{...b.placements,...a.placements},proofs:{...b.proofs,...a.proofs},reviews:{...b.reviews,...a.reviews},town:{...b.town,...a.town,level:Math.max(a.town.level,b.town.level),receipts:{...b.town.receipts,...a.town.receipts},credits:{...b.town.credits,...a.town.credits},layout:{...b.town.layout,...a.town.layout},wardrobe:current.village?a.town.wardrobe:b.town.wardrobe}};
+    merged.village={...b,...a,profile:current.village?a.profile:b.profile,purchases:[...new Set([...b.purchases,...a.purchases])],placements:{...b.placements,...a.placements},proofs:{...b.proofs,...a.proofs},reviews:{...b.reviews,...a.reviews},town:{...b.town,...a.town,level:Math.max(a.town.level,b.town.level),touched:a.town.touched||b.town.touched,receipts:{...b.town.receipts,...a.town.receipts},credits:{...b.town.credits,...a.town.credits},layout:{...b.town.layout,...a.town.layout},wardrobe:a.town.touched?a.town.wardrobe:b.town.wardrobe,cycle:a.town.touched?a.town.cycle:b.town.cycle}};
   }
   for(const [key,value] of Object.entries(current.codeRuns||{})){const other=incoming.codeRuns?.[key];if(!other||Date.parse(value.at)>=Date.parse(other.at))(merged.codeRuns||={})[key]=value;}
   for(const [key,value] of Object.entries(current.toolTrials||{})) {

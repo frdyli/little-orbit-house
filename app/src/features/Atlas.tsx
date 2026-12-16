@@ -1,66 +1,16 @@
 import { useState } from 'react';
-import type { Data,District } from '../types';
+import town from '../../../content/town.json';
+import type { Data, District } from '../types';
 import { Heading } from '../ui';
 export function Atlas({ data }: {
-  data: Data;
+    data: Data;
 }) {
-  const [selected, setSelected] = useState<District | null>(null);
-  const districts = data.atlas.districts;
-  return <>
-    <Heading eyebrow="THE WORLD ATLAS" title="A bigger world for your ideas.">Learning districts connect discoveries to engineering, experiments and projects. Pick a place, then explore on foot.</Heading>
-    <div className="atlas-layout">
-      <section className="atlas-map" aria-label="Learning district map">
-        <div className="map-caption">LITTLE ORBIT ARCHIPELAGO <small>select a district to explore</small>
-        </div>
-        <svg viewBox="0 0 700 650" aria-label="Connected learning districts" role="img">
-          <defs>
-            <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1" fill="#c4cbbb" />
-            </pattern>
-          </defs>
-          <rect width="700" height="650" fill="url(#dots)" />{data.atlas.connections.map((c, i) => {
-            const a = districts.find(d => d.id === c.from), b = districts.find(d => d.id === c.to);
-            if (!a || !b)
-              return null;
-            const ai = districts.indexOf(a), bi = districts.indexOf(b);
-            const point = (n: number) => n === 0 ? [350, 325] : [350 + 245 * Math.cos((n - 1) * Math.PI * 2 / Math.max(1, districts.length - 1) - Math.PI / 2), 325 + 245 * Math.sin((n - 1) * Math.PI * 2 / Math.max(1, districts.length - 1) - Math.PI / 2)];
-            const [x1, y1] = point(ai), [x2, y2] = point(bi);
-            return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#b7c1ad" strokeDasharray="4 7" />;
-          })}{districts.map((d, i) => {
-            const angle = (i - 1) * Math.PI * 2 / Math.max(1, districts.length - 1) - Math.PI / 2, x = i === 0 ? 350 : 350 + 245 * Math.cos(angle), y = i === 0 ? 325 : 325 + 245 * Math.sin(angle);
-            return <g key={d.id} role="button" tabIndex={0} aria-label={d.title} onClick={() => setSelected(d)} onKeyDown={e => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setSelected(d);
-              }
-            }} className={selected?.id === d.id ? 'district selected' : 'district'}>
-              <ellipse cx={x} cy={y + 7} rx="49" ry="31" fill="#cfceb9" />
-              <ellipse cx={x} cy={y} rx="49" ry="31" fill={['#dce4ce', '#e5dcf0', '#f1dfcc', '#d5e6e3'][i % 4]} />
-              <text x={x} y={y + 5} textAnchor="middle" fontSize="24" fill="#667759">{d.icon}</text>
-              <text x={x} y={y + 48} textAnchor="middle" fontSize="11" fill="#47523f">{d.title}</text>
-            </g>;
-          })}</svg>
-        <p>Map connections describe learning relationships. The 3D world uses bridges around home and portals to the outer districts.</p>
-      </section>
-      <aside className="card atlas-detail">{selected ? <>
-        <span className="eyebrow">YOUR NEXT DESTINATION</span>
-        <h2>{selected.title}</h2>
-        <p>{selected.question}</p>
-        <h4>What you can make here</h4>
-        <p>{selected.learnerOutput}</p>
-        <div className="actions vertical">
-          <a className="primary" href={`play/?district=${selected.id}`}>Visit in 3D ↗</a>
-          <a className="secondary" href={'#' + (selected.route || 'studio')}>Open the learning collection →</a>
-        </div>
-        <ul>{selected.landmarks.map(l => <li key={l.title}>{l.title}</li>)}</ul>
-        <small>The district opens shared lessons, directories or simulations. Specialized interactive exhibits are being built in stages.</small>
-      </> : <>
-        <span className="tile sage">◎</span>
-        <h2>Follow your curiosity.</h2>
-        <p>Click an island to see its learning question, a useful output and a way into the world.</p>
-        <a className="primary" href="play/">Start at home ↗</a>
-      </>}</aside>
-    </div>
-    <div className="district-directory">{districts.map(d => <button key={d.id} onClick={() => setSelected(d)} aria-pressed={selected?.id === d.id}>{d.title} ↗</button>)}</div>
-  </>;
+    const [selected, setSelected] = useState('home'), [reference, setReference] = useState<District | null>(null);
+    const b = town.buildings.find(b => b.id === selected) || town.buildings[0];
+    const route = b.id === 'home' ? 'play/?district=home' : b.id === 'textbooks' ? '#library' : b.id === 'school' ? '#campus/skills' : b.id === 'hall' ? '#portfolio' : b.id === 'research' ? '#labs/gradient' : b.id === 'cafe' ? '#labs/pipeline' : '#labs';
+    return <><Heading eyebrow="THE TOWN MAP" title="A bigger world for your ideas.">Streets connect useful places. Choose an address, then walk there or open its workspace.</Heading><div className="atlas-layout"><section className="atlas-map" aria-label="Walkable town map"><div className="map-caption">LITTLE ORBIT TOWN<small>one continuous place to explore</small></div><svg viewBox="0 0 700 610" role="img" aria-label="Connected streets and learning buildings"><rect width="700" height="610" rx="20" fill="#dce5ca"/>{[-12, 6, 23].map(z => <rect key={'h' + z} x="10" y={300 + z * 9 - 21} width="680" height="42" fill="#bfc3b4"/>)}{[-5, 9].map(x => <rect key={'v' + x} x={350 + x * 9 - 21} y="15" width="42" height="580" fill="#bfc3b4"/>)}<ellipse cx="359" cy="444" rx="37" ry="29" fill="#adcac0"/>{town.buildings.map(building => <g key={building.id} role="button" tabIndex={0} aria-label={building.title} onClick={() => { setSelected(building.id); setReference(null); }} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setSelected(building.id);
+        setReference(null);
+    } }}><rect x={350 + building.x * 9 - building.w * 4} y={300 + building.z * 9 - building.d * 4} width={building.w * 8} height={building.d * 8} rx="9" fill={building.color} stroke={selected === building.id ? '#657b55' : '#a8b49a'} strokeWidth={selected === building.id ? 3 : 1}/><text x={350 + building.x * 9} y={300 + building.z * 9 + 4} textAnchor="middle" fontSize="10" fill="#42553b">{building.title}</text></g>)}<a href="play/?district=market" aria-label="Mochi’s market"><rect x="465" y="285" width="75" height="45" rx="8" fill="#dcc4d8"/><text x="502" y="313" textAnchor="middle" fontSize="10">Market</text></a></svg><p>Paths in the 3D town use the same building positions. Home is a walkable interior; other buildings open their learning workspace.</p></section><aside className="card atlas-detail">{reference ? <><span className="eyebrow">ORBIT WORKS / REFERENCE COLLECTION</span><h2>{reference.title}</h2><p>{reference.question}</p><h4>What you can make</h4><p>{reference.learnerOutput}</p><a className="primary" href={'#' + reference.route}>Open the learning collection →</a><a href={'play/?district=' + reference.id}>Visit in 3D ↗</a></> : <><span className="eyebrow">YOUR NEXT ADDRESS</span><h2>{b.title}</h2><p>{b.job}</p><div className="actions vertical"><a className="primary" href={'play/?district=' + (b.id === 'home' ? 'home' : b.id === 'garage' ? 'workshop' : b.id)}>Visit in 3D ↗</a><a className="secondary" href={route}>Open its workspace →</a></div></>}</aside></div><section className="space-top"><h2>Learning collections at Orbit Works</h2><p>The earlier districts are kept as reference collections. They no longer require separate islands.</p><div className="district-directory">{data.atlas.districts.map(d => <button key={d.id} aria-label={d.title} onClick={() => setReference(d)} aria-pressed={reference?.id === d.id}>{d.title} ↗</button>)}</div></section></>;
 }

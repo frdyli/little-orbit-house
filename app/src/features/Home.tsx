@@ -1,3 +1,4 @@
+import {townContent} from '../domain/town';
 import { selectItems,time } from '../lib';
 import type { Data } from '../types';
 import type { Store } from '../ui';
@@ -18,8 +19,8 @@ export function Home({ data, store }: {
         <h2>Small repairs.<br />Skills that stay with you.</h2>
         <p>Help a neighbour solve an engineering problem. Check your design, keep the evidence, and make a useful little home your own.</p>
         <div className="actions">
-          <a className="primary" href="play/?quest=bakery">Help at the 3D bakery ↗</a>
-          <a className="secondary" href="#discover">Find a useful tool ⤴</a>
+          <a className="primary" href="play/">Walk into your 3D town ↗</a>
+          <a className="secondary" href="#library">Bring my own textbook ⤴</a>
         </div>
       </div>
       <a className="house-art" href="play/" aria-label="Enter the 3D learning world">
@@ -44,7 +45,7 @@ export function Home({ data, store }: {
       <div>
         <span className="eyebrow">BUILD THE FOUNDATIONS, KEEP THE DISCOVERIES</span>
         <h2>Your junior SWE learning home.</h2>
-        <p>Docker, AWS, Terraform, languages and APIs—then a fresh quest from any discovery. Keep the explanation and revisit it.</p>
+        <p>Import your textbooks, write and test code, or build Docker, AWS, Terraform and API foundations. Keep the evidence and revisit it.</p>
       </div>
       <div className="actions">
         <a className="primary" href="#studio">Open learning quests →</a>
@@ -61,8 +62,8 @@ export function Home({ data, store }: {
         <span>worked lessons</span>
       </div>
       <div>
-        <strong>{data.atlas.districts.length}</strong>
-        <span>learning districts</span>
+        <strong>{townContent.buildings.length+2}</strong>
+        <span>places around town</span>
       </div>
       <div>
         <strong>{completed}</strong>

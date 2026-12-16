@@ -1,3 +1,7 @@
+# Current town implementation
+
+The default world now uses `town-scene.js`, `town-home.js`, the continuous model in `model.js`, and `content/town.json`. See [the current architecture and scope](../docs/town-and-hands-on-learning.md). Earlier island visuals remain in Git history. The remaining notes below describe the original prototype.
+
 # Playable learning world
 
 Branch: `feat/playable-learning-world`. This is a separate, single-player Three.js prototype, not a change to the production dashboard until merged.

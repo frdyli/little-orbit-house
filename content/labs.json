@@ -410,6 +410,21 @@
               ]
             ]
           }
+        },
+        {
+          "name": "Changed data: equal values and an untagged order",
+          "input": null,
+          "expected": {
+            "columns": [
+              "revenue"
+            ],
+            "values": [
+              [
+                24
+              ]
+            ]
+          },
+          "setup": "CREATE TABLE orders(id INTEGER, customer TEXT, amount INTEGER); INSERT INTO orders VALUES(4,'c',12),(5,'c',12),(6,'d',5); CREATE TABLE tags(order_id INTEGER, label TEXT); INSERT INTO tags VALUES(4,'x'),(4,'y'),(5,'x');"
         }
       ],
       "setup": "CREATE TABLE orders(id INTEGER, customer TEXT, amount INTEGER); INSERT INTO orders VALUES(1,'a',12),(2,'a',8),(3,'b',12); CREATE TABLE tags(order_id INTEGER, label TEXT); INSERT INTO tags VALUES(1,'x'),(1,'y'),(1,'z'),(2,'x'),(3,'x');",
@@ -446,6 +461,27 @@
               ]
             ]
           }
+        },
+        {
+          "name": "Changed customer groups",
+          "input": null,
+          "expected": {
+            "columns": [
+              "customer",
+              "total"
+            ],
+            "values": [
+              [
+                "c",
+                24
+              ],
+              [
+                "d",
+                5
+              ]
+            ]
+          },
+          "setup": "CREATE TABLE orders(id INTEGER, customer TEXT, amount INTEGER); INSERT INTO orders VALUES(4,'c',12),(5,'c',12),(6,'d',5); CREATE TABLE tags(order_id INTEGER, label TEXT); INSERT INTO tags VALUES(4,'x'),(4,'y'),(5,'x');"
         }
       ],
       "setup": "CREATE TABLE orders(id INTEGER, customer TEXT, amount INTEGER); INSERT INTO orders VALUES(1,'a',12),(2,'a',8),(3,'b',12); CREATE TABLE tags(order_id INTEGER, label TEXT); INSERT INTO tags VALUES(1,'x'),(1,'y'),(1,'z'),(2,'x'),(3,'x');",

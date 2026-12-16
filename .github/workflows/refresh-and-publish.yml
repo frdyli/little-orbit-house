@@ -97,6 +97,11 @@ jobs:
                   assert 'id="village-board"' in play and 'id="seed-balance"' in play,'Old world HTML still cached'
                   world_js=urllib.request.urlopen(base+'play/world.js?verify='+str(time.time()),timeout=20).read().decode()
                   assert 'Keep evidence + earn 12 seeds' in world_js,'Old world bundle still cached'
+                  labs=json.load(urllib.request.urlopen(base+'data/labs.json?verify='+str(time.time()),timeout=20))
+                  assert len(labs['exercises'])>=10 and 'Town library' in world_js,'Town or executable labs missing'
+                  for asset in ['vendor/python/pyodide.asm.wasm','vendor/sql/sql-wasm.wasm','vendor/pdf/pdf.worker.mjs','third-party-notices.txt']:
+                      with urllib.request.urlopen(urllib.request.Request(base+asset,method='HEAD'),timeout=20) as response:
+                          assert response.status==200,'Learning runtime missing: '+asset
                   repos=[x for x in feed['items'] if x.get('resource_type')=='repository']
                   print('LIVE VERIFIED:',base,'| repos:',len(repos),'| last success:',feed.get('last_success'))
                   break
