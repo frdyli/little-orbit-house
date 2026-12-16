@@ -23,7 +23,7 @@ These are design inspirations, not evidence that Little Orbit has improved reten
 4. Answer a transfer question and write an explanation. The simulator checks fixtures and the multiple-choice answer; it does not grade the explanation's truth.
 5. Keep a versioned evidence entry in the existing private journal. One first completion of a contract revision earns 12 seeds; re-opening it cannot farm currency.
 6. Spend seeds on a usable station or cosmetic. Place stations in six garden plots; collision and walking routes update with the layout.
-7. Return to a delayed transfer check after 1, 3 and 7 days from the last review. A recall sprout grows with successful reviews. Nothing is lost for missing a date.
+7. Return to a delayed transfer check after 1, 3, 7, 14 and 30 days from the last review, then monthly. A recall sprout grows with successful reviews. Nothing is lost for missing a date.
 
 The four first contracts teach different, workplace-relevant boundaries: duplicate order processing; container data and network lifecycles; agent replay and tool authority; analytics join grain. They are small deterministic models, not code execution, production verification or certification. Each includes official references and a prompt for further practice.
 
@@ -57,10 +57,10 @@ A comparison holds up to three tools. The private notebook keeps the learner's p
 - `app/src/domain/village.ts`: pure deterministic engines, proof checks, unique reward records, purchases, layout rules, delayed reviews and shared evidence entries.
 - `app/src/domain/curation.ts`: typed use-case briefs, explicit ranking reasons and private trial validation.
 - `world/companions.js`: original procedural species and accessories; reusable materials; idle/blink/walk animation respects reduced-motion settings.
-- `world/village-scene.js`: notice board, merchant, placement pads and functional station geometry. Replaced station geometries are disposed; unchanged draft edits do not rebuild the scene.
+- `world/village-scene.js`: notice board, merchant, placement pads and functional station geometry. Replaced station geometries are disposed; unchanged draft edits do not rebuild the scene. Trees that block the live camera fade so companions remain visible.
 - `world/village.js`: accessible interaction panels and world editor. Raycast plot placement and button-based placement share the same rules.
 - Existing React screens and Three.js world share `orbit-house-private-v1`. Migration preserves old notes, checklists and journal entries. Backup merge includes characters, purchases, layouts, proofs and trials. Immutable local reward records survive later catalogue changes.
-- Existing scheduled ingestion, retained archive and public static hosting continue separately from personal progress. No API secrets enter the client.
+- Existing scheduled ingestion, retained archive and public static hosting continue separately from personal progress. No API secrets enter the client. Built world scripts and styles use content hashes in their URLs to avoid stale cached game assets.
 
 This is a public single-player app with private local progress. Local rewards are editable browser data with no financial value, not a cheat-resistant server economy. A real shared creator market needs accounts, asset licensing, moderation and server-side ownership. Those are later capabilities, not implied by this catalogue.
 

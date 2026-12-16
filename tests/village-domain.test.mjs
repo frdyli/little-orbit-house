@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {emptyVillage,normalizeVillage,runContract,claim,balance,purchase,place,proofKey,proofEntry,dueReview,recall} from '../app/src/domain/village.ts';
 import {emptyProgress,importProgress,validEntry} from '../app/src/domain/progress.ts';
-import {rankUseful,usefulness,useCaseFor} from '../app/src/domain/curation.ts';
+import {rankUseful,usefulness,useCaseFor,validTrial} from '../app/src/domain/curation.ts';
 import {placedStations,SPOTS,walkable,pathTo} from '../world/model.js';
 const content=JSON.parse(readFileSync(new URL('../content/village.json',import.meta.url),'utf8'));
 const correct={bakery:{key:'order',write:'atomic'},greenhouse:{storage:'volume',port:'8080'},mailroom:{operation:'stable',authority:'allowlist'},'market-metrics':{grain:'orders',count:'distinct'}};
@@ -38,4 +38,13 @@ test('malformed avatar, rewards and placements are discarded on migration',()=>{
 });
 test('usefulness ranks goal fit above raw popularity without fabricating adoption',()=>{
  const duck={id:'d',title:'duckdb',url:'https://github.com/duckdb/duckdb',repo:'duckdb/duckdb',category:'Analytics',resource_type:'repository',description:'SQL',stars:100};const viral={...duck,id:'v',title:'viral',url:'https://github.com/x/viral',repo:'x/viral',stars:99999999};assert.equal(rankUseful([viral,duck],'analytics')[0].id,'d');assert(usefulness(duck,'analytics').score>usefulness(duck,'creative').score);assert(!useCaseFor(viral));assert.match(usefulness(viral,'analytics').reason,/need a trial/);
+});
+test('new contract revisions retain prior explanations, evidence and source versions',()=>{
+ const c=content.contracts[0],v=claim(emptyVillage(),c,answer(c),'2026-12-16T00:00:00Z'),old=proofEntry(c,v.proofs[proofKey(c)]);old.notes='My additional explanation';old.evidence='A separate working test';
+ const updated={...c,revision:'2'},next=claim(v,updated,answer(updated),'2026-12-20T00:00:00Z'),entry=proofEntry(updated,next.proofs[proofKey(updated)],old);
+ assert(entry.notes.includes('My additional explanation'));assert(entry.evidence.includes('A separate working test'));assert.equal(entry.versions[0].activity.revision,'1');assert.equal(entry.createdAt,old.createdAt);assert.equal(balance(next,content),48);assert(validEntry(entry));
+});
+test('trial import rejects malformed source facts and credentialed URLs',()=>{
+ const t={url:'https://github.com/duckdb/duckdb',title:'DuckDB',problem:'SQL',result:'20',constraints:'local',decision:'trial',updatedAt:'2026-12-16T00:00:00Z',snapshot:{stars:100,license:'MIT'}};
+ assert(validTrial(t));assert(!validTrial({...t,snapshot:{license:{unsafe:true}}}));assert(!validTrial({...t,snapshot:{stars:-2}}));assert(!validTrial({...t,url:'https://user:secret@example.com'}));
 });

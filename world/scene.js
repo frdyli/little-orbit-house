@@ -33,7 +33,7 @@ const shelf=group(-5.7,0,-5.6);box(2.4,2.8,.13,'#c0a17e',0,1.4,-.3,shelf);for(co
 box(1.7,.5,2.8,'#b1b997',-6,.55,-.3);accents.push(box(.4,1.15,2.8,'#a5b18d',-6.65,.9,-.3));for(const z of [-1.6,1])box(1.7,.6,.24,'#a5b18d',-6,.95,z);for(const z of [-.95,.35])accents.push(box(1.2,.25,1.1,'#c4c8a5',-5.9,.91,z));sphere(.25,'#e7d1bd',-5.9,1.2,-.85,scene,1,.8,1);
 // Project workbench with a tiny robot.
 const bench=group(4,0,-6);box(2.5,.18,1.5,'#bf9f7d',0,1,0,bench);for(const x of [-1,1])box(.15,1,.9,'#a78868',x,.5,0,bench);box(.48,.52,.4,'#bbc4b1',-.4,1.36,0,bench);box(.65,.4,.45,'#cbd5bd',-.4,1.8,0,bench);for(const x of [-.57,-.23])sphere(.05,'#5e7769',x,1.84,.24,bench);cyl(.025,.025,.25,'#8f9d87',-.4,2.15,0,bench);sphere(.07,'#e4c789',-.4,2.3,0,bench);box(.65,.08,.55,'#ac98bc',.6,1.16,.1,bench);bench.userData.spot='workshop';
-function tree(x,z,s=1){const g=group(x,0,z);g.scale.setScalar(s);cyl(.15,.24,1.7,'#ae8c6d',0,.85,0,g);sphere(1,'#a5bd8e',0,2.35,0,g,1,1.2,1);sphere(.7,'#b4c79b',-.6,2.1,.1,g);sphere(.75,'#b4c79b',.5,2.3,.1,g);plants.push(g);return g}
+function tree(x,z,s=1){const g=group(x,0,z);g.scale.setScalar(s);cyl(.15,.24,1.7,'#ae8c6d',0,.85,0,g);sphere(1,'#a5bd8e',0,2.35,0,g,1,1.2,1);sphere(.7,'#b4c79b',-.6,2.1,.1,g);sphere(.75,'#b4c79b',.5,2.3,.1,g);g.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.userData.occlusionRoot=g;}});plants.push(g);return g}
 for(const [x,z,s] of [[-9,-4,1.2],[-9,-7,1],[1,-9,1.15],[7,-7,1.2],[8,-3,.9],[-8,4,.8],[-2,9,1],[1,10,1.1],[19,-8,.8],[21,-5,.8],[-17,13,.8]])tree(x,z,s);
 function pot(x,z,s=1,parent=scene,y=0){const g=new T.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);cyl(.26,.19,.45,'#d1ad8e',0,.23,0,g);cyl(.22,.22,.02,'#80664f',0,.46,0,g);for(let i=0;i<5;i++){const a=i*1.256;sphere(.28,'#8ca77a',Math.sin(a)*.19,.66+(i%2)*.22,Math.cos(a)*.19,g,.6,1.6,.6)}return g}
 pot(-6.5,-2.1,1.1);pot(1,-5.4,1.25);pot(-1.25,-.2,.58,desk,1.35);pot(4,-7,1.1);
@@ -47,7 +47,7 @@ for(let i=0;i<14;i++){const z=2.8-i*.55,x=-.5+Math.sin(i*.4)*.23;const stone=cyl
 // Topic islands get their own objects rather than acting as flat menu tiles.
 const ml=group(18,0,-6);cyl(1.2,1.3,.2,'#c7b8d0',0,.15,0,ml);box(1.5,.8,.8,'#a69ab9',0,.65,0,ml);box(1.1,.75,.12,'#e8dfed',0,1.3,0,ml);box(.93,.6,.03,'#8c9b9a',0,1.3,.08,ml);for(let i=0;i<5;i++)sphere(.07,'#e1dfb1',-.35+i*.18,1.3+Math.sin(i)*.15,.13,ml);ml.userData.spot='ml';
 const telescope=group(-16,0,11);for(let i=0;i<3;i++){const leg=cyl(.045,.06,1.3,'#a38d70',Math.sin(i*2.094)*.3,.6,Math.cos(i*2.094)*.3,telescope);leg.rotation.z=Math.cos(i*2.094)*.3;leg.rotation.x=Math.sin(i*2.094)*.3}const scope=cyl(.25,.19,1.25,'#a6b5a0',0,1.5,0,telescope);scope.rotation.z=.7;const lens=cyl(.27,.27,.08,'#d9ca9e',-.43,1.98,0,telescope);lens.rotation.z=.7;telescope.userData.spot='quant';
-const labels=[label('the little library',-5.7,3.65,-5.6),label('your learning desk',-2.8,2.8,-3.8),label('discovery post',3.5,2.9,3.5),label('project workshop',4,3.1,-6),label('ML island',18,3.1,-6),label('quant observatory',-16,3.2,11)];
+const labels=[label('the little library',-5.7,3.65,-5.6),label('your learning desk',-2.8,2.8,-3.8),label('discovery post',3.5,2.9,3.5),label('project workshop',4,3.1,-6),label('village repairs',1,3,1.2),label('Mochi’s market',7.2,3.5,1.5),label('ML island',18,3.1,-6),label('quant observatory',-16,3.2,11)];
 // Lightweight procedural exhibits; portals keep distant districts separate from the home path graph.
 for(const [i,d] of EXTRA_DISTRICTS.entries()){
 const g=group(d.x,0,d.z),color=bookColors[i%bookColors.length];
@@ -58,13 +58,16 @@ else {const ring=mesh(new T.TorusGeometry(.75,.08,8,24),color,0,1.35,-.8,g);ring
 g.userData.spot=d.id;tree(d.x+3,d.z-1,.65);pot(d.x-2.7,d.z+.4,.8);labels.push(label(d.name,d.x,3.5,d.z-.8));
 const portal=mesh(new T.TorusGeometry(.6,.07,8,24),'#c9bdd8',d.x,.16,d.z+3.3);portal.rotation.x=-Math.PI/2;
 }
-const avatar=group(0,0,3),pet=companion(avatar),village=villageScene(scene);
+const avatar=group(0,0,3),pet=companion(avatar),village=villageScene(scene);avatar.rotation.y=Math.PI+.3;
 const legs=[];
 // A few clouds and butterflies keep the space alive without external assets.
 for(let i=0;i<9;i++){const g=group(Math.sin(i*2.4)*28,-5-i%3,Math.cos(i*2.4)*24);for(let j=0;j<3;j++)sphere(1.5,'#edf0e5',j*1.5,0,0,g,1.7,.5,1);clouds.push(g)}
 for(let i=0;i<6;i++){const g=group(2+i*.6,1.2,-1+i*.4);for(const sign of [-1,1]){const wing=sphere(.1,i%2?'#c9aacf':'#e1c48f',sign*.1,0,0,g,1.4,.2,1);wing.userData.sign=sign}butterflies.push(g)}
 const mark=new T.Mesh(new T.RingGeometry(.25,.33,24),new T.MeshBasicMaterial({color:'#fcf4cf',side:T.DoubleSide,transparent:true,opacity:.8}));mark.rotation.x=-Math.PI/2;mark.position.y=.24;mark.visible=false;scene.add(mark);
+// Fade only trees that actually block the companion from the live camera.
+const occlusionRay=new T.Raycaster(),lookPoint=new T.Vector3(),lookDirection=new T.Vector3();
+function occlude(dt,reduced){lookPoint.copy(avatar.position).y+=.9;lookDirection.subVectors(lookPoint,camera.position);occlusionRay.far=Math.max(0,lookDirection.length()-.2);occlusionRay.set(camera.position,lookDirection.normalize());const blocked=new Set(occlusionRay.intersectObjects(plants,true).map(h=>h.object.userData.occlusionRoot));for(const g of plants)g.traverse(o=>{if(o.isMesh){const desired=blocked.has(g)?.18:1;o.material.opacity=reduced?desired:T.MathUtils.lerp(o.material.opacity,desired,Math.min(1,dt*9));o.material.depthWrite=o.material.opacity>.98;o.castShadow=o.material.opacity>.55;}});}
 function theme(name){const colors={sage:['#e6d5c0','#bac6a4'],peach:['#edd1c2','#d7ab9e'],lavender:['#ddd2e7','#b8a4cc']}[name]||['#e6d5c0','#bac6a4'];for(const w of walls)w.material=mat(colors[0]);for(const a of accents)a.material=mat(colors[1])}
 function animate(t,speed,reduced){pet.animate(t,speed,reduced);village.animate(t,reduced);bookHinge.rotation.z=T.MathUtils.lerp(bookHinge.rotation.z,Math.hypot(avatar.position.x+3.7,avatar.position.z+3.5)<2.6?-1.1:0,.06);if(!reduced){for(let i=0;i<butterflies.length;i++){const b=butterflies[i];b.position.y=1.1+Math.sin(t*1.5+i)*.4;b.position.x=3+i*.4+Math.sin(t*.5+i)*1.1;for(const w of b.children)w.rotation.z=Math.sin(t*14)*.7*w.userData.sign}for(let i=0;i<clouds.length;i++)clouds[i].position.x+=Math.sin(t*.1+i)*.0007}}
-return{renderer,scene,camera,avatar,legs,mark,theme,animate,labels,sun,avatarStyle:pet.style,village};
+return{renderer,scene,camera,avatar,legs,mark,theme,animate,labels,sun,avatarStyle:pet.style,village,occlude};
 }

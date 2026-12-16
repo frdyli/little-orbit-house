@@ -125,7 +125,8 @@ export function ActivityView({ activity, curriculum, store }: {
         <p className="muted">Cloud tutorials and code exercises run on your own machine or provider account. This website stores the explanation, visualization and evidence.</p>
       </section>
     </div>}
-    {tab === 'recall' && <section className="card recall-card">
+    {tab === 'recall' && displayed.id.startsWith('village:') && <section className="card recall-card"><span className="eyebrow">YOUR CHECKED VILLAGE REVIEW</span><h2>Return to the recall garden.</h2><p>Your repair, delayed transfer check and growing sprout share one review schedule. Keep the explanation and evidence here, and do the checked review in your village.</p><a className="primary" href="play/?activity=recall">Open my recall garden →</a>{entry&&<p>Next review: {new Date(entry.review.due).toLocaleDateString('en-SG')}</p>}</section>}
+    {tab === 'recall' && !displayed.id.startsWith('village:') && <section className="card recall-card">
       <span className="eyebrow">TRY TO RETRIEVE IT BEFORE REREADING</span>
       <h2>{displayed.recall}</h2>
       <label className="field">Your recall answer<textarea aria-label="Your recall answer" value={answer} onChange={e => setAnswer(e.target.value)} placeholder="Write what you remember before revealing the source…" />

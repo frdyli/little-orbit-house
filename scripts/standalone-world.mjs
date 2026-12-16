@@ -4,8 +4,8 @@ const data=Object.fromEntries(['learning','catalog','feed','lessons'].filter(n=>
 let html=read('site/play/index.html');
 const js=read('site/play/world.js').replaceAll('</script','<\\/script');
 const bootstrap='globalThis.__ORBIT_PREVIEW_DATA__='+JSON.stringify(data).replaceAll('<','\\u003c')+';';
-html=html.replace('<link rel="stylesheet" href="world.css">',()=>'<style>'+read('site/play/world.css')+'</style>');
-html=html.replace('<script type="module" src="world.js"></script>',()=>'<script type="module">'+bootstrap+js+'</script>');
+html=html.replace(/<link rel="stylesheet" href="world\.css(?:\?[^"\s]*)?">/,()=>'<style>'+read('site/play/world.css')+'</style>');
+html=html.replace(/<script type="module" src="world\.js(?:\?[^"\s]*)?"><\/script>/,()=>'<script type="module">'+bootstrap+js+'</script>');
 html=html.replaceAll('href="../"','href="https://frdyli.github.io/little-orbit-house/"');
 html=html.replace(' / your little learning world',' / downloadable prototype');
 html=html.replace('</body>','<script>document.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.getAttribute("href").startsWith("../"))a.href="https://frdyli.github.io/little-orbit-house/"+a.getAttribute("href").slice(3)});</script></body>');
