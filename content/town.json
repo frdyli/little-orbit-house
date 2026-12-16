@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "bounds": {
+    "x": 34,
+    "z": 29
+  },
+  "buildings": [
+    {
+      "id": "home",
+      "title": "Your little home",
+      "x": -16,
+      "z": -6,
+      "w": 11,
+      "d": 9,
+      "color": "#c8d5af",
+      "job": "Wardrobe, furniture and house upgrades",
+      "action": "home"
+    },
+    {
+      "id": "textbooks",
+      "title": "Town library",
+      "x": -17,
+      "z": -20,
+      "w": 12,
+      "d": 7,
+      "color": "#baa9cd",
+      "job": "Import textbooks, organise shelves and study sources",
+      "action": "workspace",
+      "workspace": "library"
+    },
+    {
+      "id": "school",
+      "title": "Sprout school",
+      "x": 0,
+      "z": -20,
+      "w": 12,
+      "d": 7,
+      "color": "#e3c28e",
+      "job": "Skill paths and spaced recall",
+      "action": "workspace",
+      "workspace": "skills"
+    },
+    {
+      "id": "office",
+      "title": "Orbit Works",
+      "x": 18,
+      "z": -17,
+      "w": 11,
+      "d": 11,
+      "color": "#a9c4ca",
+      "job": "API, security, debugging and review tasks",
+      "action": "workspace",
+      "workspace": "lab",
+      "area": "Workplace"
+    },
+    {
+      "id": "garage",
+      "title": "The code workshop",
+      "x": 0,
+      "z": -6,
+      "w": 10,
+      "d": 7,
+      "color": "#b8c7aa",
+      "job": "Write and execute JavaScript, Python and SQL",
+      "action": "workspace",
+      "workspace": "lab"
+    },
+    {
+      "id": "research",
+      "title": "Miso research studio",
+      "x": 18,
+      "z": 14,
+      "w": 11,
+      "d": 8,
+      "color": "#c8b1cc",
+      "job": "ML, graphs, temporal consistency and prompt evaluation",
+      "action": "workspace",
+      "workspace": "lab",
+      "area": "Research lab",
+      "exercise": "gradient"
+    },
+    {
+      "id": "hall",
+      "title": "Town hall",
+      "x": -17,
+      "z": 15,
+      "w": 12,
+      "d": 8,
+      "color": "#ddbaaa",
+      "job": "Project evidence, goals and portfolio",
+      "action": "hall"
+    },
+    {
+      "id": "cafe",
+      "title": "Bean & Byte cafe",
+      "x": -29,
+      "z": 13,
+      "w": 6,
+      "d": 7,
+      "color": "#e0b8a5",
+      "job": "Hands-on cafe analytics and quiet focus",
+      "action": "workspace",
+      "workspace": "lab",
+      "area": "Workplace",
+      "exercise": "pipeline"
+    }
+  ],
+  "items": [
+    {
+      "id": "apron",
+      "title": "Strawberry apron",
+      "slot": "top",
+      "price": 6,
+      "color": "#cc8192",
+      "kind": "outfit"
+    },
+    {
+      "id": "hoodie",
+      "title": "Cloud hoodie",
+      "slot": "top",
+      "price": 8,
+      "color": "#a8b8d4",
+      "kind": "outfit"
+    },
+    {
+      "id": "overalls",
+      "title": "Gardener overalls",
+      "slot": "top",
+      "price": 8,
+      "color": "#7fa5a0",
+      "kind": "outfit"
+    },
+    {
+      "id": "beret",
+      "title": "Berry beret",
+      "slot": "hat",
+      "price": 6,
+      "color": "#ad718c",
+      "kind": "outfit"
+    },
+    {
+      "id": "sunhat",
+      "title": "Straw sunhat",
+      "slot": "hat",
+      "price": 6,
+      "color": "#dfc88d",
+      "kind": "outfit"
+    },
+    {
+      "id": "backpack",
+      "title": "Explorer backpack",
+      "slot": "bag",
+      "price": 6,
+      "color": "#b58b72",
+      "kind": "outfit"
+    },
+    {
+      "id": "sofa",
+      "title": "Cloud sofa",
+      "kind": "furniture",
+      "price": 8,
+      "surface": "floor",
+      "w": 2,
+      "d": 1,
+      "color": "#c9b3cf",
+      "job": "A quiet place to open recall practice",
+      "action": "review"
+    },
+    {
+      "id": "desk",
+      "title": "Maker desk",
+      "kind": "furniture",
+      "price": 8,
+      "surface": "floor",
+      "w": 2,
+      "d": 1,
+      "color": "#c4aa87",
+      "job": "Open the executable code workshop",
+      "action": "lab"
+    },
+    {
+      "id": "shelf",
+      "title": "Book cabinet",
+      "kind": "furniture",
+      "price": 6,
+      "surface": "floor",
+      "w": 1,
+      "d": 1,
+      "color": "#b7c6a1",
+      "job": "Open your imported books",
+      "action": "library"
+    },
+    {
+      "id": "lamp",
+      "title": "Amber desk lamp",
+      "kind": "furniture",
+      "price": 4,
+      "surface": "table",
+      "w": 1,
+      "d": 1,
+      "color": "#e3c581",
+      "job": "Focus timer",
+      "action": "focus"
+    },
+    {
+      "id": "plant",
+      "title": "Tiny fern",
+      "kind": "furniture",
+      "price": 3,
+      "surface": "table",
+      "w": 1,
+      "d": 1,
+      "color": "#9dbb89",
+      "job": "Open your recall queue",
+      "action": "review"
+    },
+    {
+      "id": "frame",
+      "title": "Evidence wall frame",
+      "kind": "furniture",
+      "price": 4,
+      "surface": "wall",
+      "w": 1,
+      "d": 0,
+      "color": "#b7a6c7",
+      "job": "Open your project evidence",
+      "action": "evidence"
+    },
+    {
+      "id": "rug",
+      "title": "Peach reading rug",
+      "kind": "furniture",
+      "price": 4,
+      "surface": "floor",
+      "w": 2,
+      "d": 2,
+      "color": "#ddbcab",
+      "job": "Open your skill path",
+      "action": "skills"
+    }
+  ]
+}

@@ -16,6 +16,14 @@ Help four neighbours with retries, Docker persistence, agent recovery and analyt
 
 Discovery now leads with goal-matched use cases, tradeoffs and a concrete trial. Compare up to three tools and keep a private assess/trial/adopt/hold decision in your journal. Stars remain an interest signal, not verified users or corporate approval.
 
+## The walkable town and your own textbooks
+
+[Enter town](https://frdyli.github.io/little-orbit-house/play/) · [My textbooks](https://frdyli.github.io/little-orbit-house/#library) · [Executable practice](https://frdyli.github.io/little-orbit-house/#labs) · [Town architecture and exact scope](docs/town-and-hands-on-learning.md)
+
+Continuous streets connect a home, shops, library, school, office, cafe and research studio. Clothes are visible on your companion. Buy furniture copies, arrange floor/wall/table items, and expand the home. Import digital PDFs, Markdown or notes privately; organise shelves, annotate page-linked sections, approve source-derived cards and review them with FSRS. CodeMirror workbenches execute JavaScript, Pyodide Python and SQLite with fixture feedback, timeouts and isolated workers. Ten initial missions cover practical SWE, analytics, graph and ML boundaries. Prompt regression cases accept responses you produce in a chosen model, without paid model calls from the app.
+
+Imported text/cards have a separate library backup; original file bytes stay on the importing device. The existing game/journal backup includes code artifacts and home state. All progress is local; the public GitHub refresh never reads it.
+
 ## Run locally
 
 ```sh
@@ -39,7 +47,7 @@ Content packs define 23 prerequisite-linked foundations and 18 world districts. 
 - `scripts/refresh.py`: public ingestion, bounded repository inspection and measured star history. No repository code is executed.
 - `site/data`: public content and generated snapshots. Never put personal notes or API secrets here.
 - `.github/workflows`: checks, scheduled refresh and GitHub Pages publication.
-- [Shipped scope and limitations](docs/v2/IMPLEMENTED.md), [larger product proposal](docs/v2/README.md), [architecture](docs/v2/architecture.md).
+- [Earlier v2 scope](docs/v2/IMPLEMENTED.md), [larger product proposal](docs/v2/README.md), [architecture](docs/v2/architecture.md).
 
 ## Checks
 
@@ -51,6 +59,7 @@ python -m unittest discover -s tests -v
 # after building, with Playwright + Chromium installed:
 python tests/browser_smoke.py
 python tests/learning_browser.py
+python tests/campus_browser.py
 python tests/village_browser.py
 node scripts/standalone-world.mjs
 python tests/world_browser.py

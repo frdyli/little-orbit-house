@@ -1,4 +1,6 @@
 import type { Activity, LearningEntry } from './learning';
+import {emptyTown,normalizeTown,townSpent} from './town.ts';
+import type {TownState} from './town';
 export interface Question {
     question: string;
     options: string[];
@@ -71,6 +73,7 @@ export interface Proof {
     explanation: string;
 }
 export interface VillageState {
+    town: TownState;
     version: 1;
     profile: {
         species: string;
@@ -93,9 +96,10 @@ export const proofKey = (c: Contract) => `${c.id}@${c.revision}`;
 export const coats: Record<string, string> = { oat: '#cfb08d', cream: '#f4dfc6', peach: '#e7b8aa', lavender: '#c7b6df', mint: '#b4d2b8' };
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const strings = (v: unknown): v is Record<string, string> => record(v) && Object.values(v).every(x => typeof x === 'string');
-export const emptyVillage = (): VillageState => ({ version: 1, profile: { species: 'capybara', coat: 'oat', name: 'Mochi', accessory: '' }, proofs: {}, purchases: [], placements: {}, reviews: {} });
+export const emptyVillage = (): VillageState => ({ town:emptyTown(), version: 1, profile: { species: 'capybara', coat: 'oat', name: 'Mochi', accessory: '' }, proofs: {}, purchases: [], placements: {}, reviews: {} });
 export function normalizeVillage(raw: unknown): VillageState {
     const v = emptyVillage();
+    if(raw && typeof raw==='object')v.town=normalizeTown((raw as Record<string,unknown>).town);
     if (!record(raw))
         return v;
     if (record(raw.profile)) {
@@ -175,7 +179,7 @@ export function proofValid(c: Contract, p: Proof): boolean { return p.contractId
 export function balance(v: VillageState, content: VillageContent): number {
     // Award records are immutable local credits: future content revisions do not erase earned furniture.
     const earned = Object.values(v.proofs).filter(p => p.reward === 12).length * 12;
-    return Math.max(0, 24 + earned - content.items.filter(i => v.purchases.includes(i.id)).reduce((n, i) => n + i.price, 0));
+    return Math.max(0, 24 + earned + Object.values(v.town.credits).reduce((n,x)=>n+x,0) - townSpent(v.town) - content.items.filter(i => v.purchases.includes(i.id)).reduce((n, i) => n + i.price, 0));
 }
 export function claim(v: VillageState, c: Contract, p: Omit<Proof, 'contractId' | 'revision' | 'at' | 'reward'>, at = new Date().toISOString()): VillageState {
     const proof = { ...p, config: { ...p.config }, contractId: c.id, revision: c.revision, at, reward: 12 as const };

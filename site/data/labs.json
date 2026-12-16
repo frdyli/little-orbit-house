@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "exercises": [
+    {
+      "id": "dedupe",
+      "revision": "1",
+      "title": "Bakery API: replay-safe order totals",
+      "language": "javascript",
+      "concepts": [
+        "javascript",
+        "api-reliability",
+        "testing"
+      ],
+      "task": "Implement solve(orders). Sum amount once per stable order id. Equal amounts on different orders still count. Preserve no state between calls.",
+      "starter": "function solve(orders) {\n  return orders.reduce((total, order) => total + order.amount, 0);\n}",
+      "solution": "function solve(orders) { const seen = new Set(); return orders.reduce((n,o)=> {if(seen.has(o.id))return n;seen.add(o.id);return n+o.amount},0);}",
+      "cases": [
+        {
+          "name": "Replay",
+          "input": [
+            {
+              "id": "a",
+              "amount": 12
+            },
+            {
+              "id": "a",
+              "amount": 12
+            },
+            {
+              "id": "b",
+              "amount": 8
+            }
+          ],
+          "expected": 20
+        },
+        {
+          "name": "Same price, distinct orders",
+          "input": [
+            {
+              "id": "a",
+              "amount": 12
+            },
+            {
+              "id": "b",
+              "amount": 12
+            }
+          ],
+          "expected": 24
+        },
+        {
+          "name": "Empty",
+          "input": [],
+          "expected": 0
+        }
+      ],
+      "setup": "",
+      "area": "Workplace"
+    },
+    {
+      "id": "temporal",
+      "revision": "1",
+      "title": "Temporal consistency: authorised updates",
+      "language": "javascript",
+      "concepts": [
+        "agents",
+        "systems",
+        "testing"
+      ],
+      "task": "Implement solve({initial,events}). Return the final state. Each event has authorised and patch. Apply only authorised patches in order. Unrelated facts must survive updates.",
+      "starter": "function solve(input) {\n  return input.initial;\n}",
+      "solution": "function solve({initial,events}) { return events.reduce((s,e)=>e.authorised?{...s,...e.patch}:s,{...initial}); }",
+      "cases": [
+        {
+          "name": "Keep stable facts",
+          "input": {
+            "initial": {
+              "name": "Mochi",
+              "city": "SG"
+            },
+            "events": [
+              {
+                "authorised": true,
+                "patch": {
+                  "city": "Tokyo"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "name": "Mochi",
+            "city": "Tokyo"
+          }
+        },
+        {
+          "name": "Reject untrusted instruction",
+          "input": {
+            "initial": {
+              "role": "reader"
+            },
+            "events": [
+              {
+                "authorised": false,
+                "patch": {
+                  "role": "admin"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "role": "reader"
+          }
+        },
+        {
+          "name": "Latest authorised update wins",
+          "input": {
+            "initial": {
+              "x": 1
+            },
+            "events": [
+              {
+                "authorised": true,
+                "patch": {
+                  "x": 2
+                }
+              },
+              {
+                "authorised": false,
+                "patch": {
+                  "x": 9
+                }
+              },
+              {
+                "authorised": true,
+                "patch": {
+                  "x": 3
+                }
+              }
+            ]
+          },
+          "expected": {
+            "x": 3
+          }
+        }
+      ],
+      "setup": "",
+      "area": "Research lab"
+    },
+    {
+      "id": "bfs",
+      "revision": "1",
+      "title": "Park routes: breadth-first search",
+      "language": "javascript",
+      "concepts": [
+        "graphs",
+        "javascript"
+      ],
+      "task": "Implement solve({graph,start,goal}). Return the shortest hop count in an unweighted directed graph, or -1 if unreachable. Avoid cycling forever.",
+      "starter": "function solve({graph, start, goal}) {\n  return -1;\n}",
+      "solution": "function solve({graph,start,goal}){const q=[[start,0]],seen=new Set([start]);for(let i=0;i<q.length;i++){const [n,d]=q[i];if(n===goal)return d;for(const x of graph[n]||[])if(!seen.has(x)){seen.add(x);q.push([x,d+1])}}return -1;}",
+      "cases": [
+        {
+          "name": "Shortest path",
+          "input": {
+            "graph": {
+              "a": [
+                "b",
+                "c"
+              ],
+              "b": [
+                "d"
+              ],
+              "c": [
+                "d"
+              ],
+              "d": []
+            },
+            "start": "a",
+            "goal": "d"
+          },
+          "expected": 2
+        },
+        {
+          "name": "Cycle and unreachable",
+          "input": {
+            "graph": {
+              "a": [
+                "b"
+              ],
+              "b": [
+                "a"
+              ]
+            },
+            "start": "a",
+            "goal": "x"
+          },
+          "expected": -1
+        },
+        {
+          "name": "Already there",
+          "input": {
+            "graph": {},
+            "start": "a",
+            "goal": "a"
+          },
+          "expected": 0
+        }
+      ],
+      "setup": "",
+      "area": "School"
+    },
+    {
+      "id": "pipeline",
+      "revision": "1",
+      "title": "Cafe pipeline: validate and aggregate",
+      "language": "python",
+      "concepts": [
+        "python",
+        "testing",
+        "sql"
+      ],
+      "task": "Implement solve(rows). Each row has category and amount. Ignore negative amounts; return total per category. Empty input returns {}.",
+      "starter": "def solve(rows):\n    return {}\n",
+      "solution": "def solve(rows):\n    result = {}\n    for row in rows:\n        if row[\"amount\"] >= 0:\n            key = row[\"category\"]\n            result[key] = result.get(key, 0) + row[\"amount\"]\n    return result\n",
+      "cases": [
+        {
+          "name": "Reject invalid rows",
+          "input": [
+            {
+              "category": "tea",
+              "amount": 4
+            },
+            {
+              "category": "tea",
+              "amount": -8
+            },
+            {
+              "category": "bun",
+              "amount": 3
+            }
+          ],
+          "expected": {
+            "tea": 4,
+            "bun": 3
+          }
+        },
+        {
+          "name": "Aggregate",
+          "input": [
+            {
+              "category": "tea",
+              "amount": 4
+            },
+            {
+              "category": "tea",
+              "amount": 6
+            }
+          ],
+          "expected": {
+            "tea": 10
+          }
+        },
+        {
+          "name": "Empty",
+          "input": [],
+          "expected": {}
+        }
+      ],
+      "setup": "",
+      "area": "Workplace"
+    },
+    {
+      "id": "gradient",
+      "revision": "1",
+      "title": "ML garden: one gradient step",
+      "language": "python",
+      "concepts": [
+        "python",
+        "ml-baselines"
+      ],
+      "task": "Implement solve({x,y,w,lr}). For prediction w*x and mean squared error, use gradient (2/n)*sum((w*x-y)*x); return the updated weight rounded to 6 decimals. Do not divide by zero for empty data: keep w.",
+      "starter": "def solve(data):\n    return data[\"w\"]\n",
+      "solution": "def solve(data):\n    x,y,w,lr = data[\"x\"],data[\"y\"],data[\"w\"],data[\"lr\"]\n    if not x: return w\n    gradient = 2 * sum((w*a-b)*a for a,b in zip(x,y)) / len(x)\n    return round(w-lr*gradient, 6)\n",
+      "cases": [
+        {
+          "name": "Towards slope two",
+          "input": {
+            "x": [
+              1,
+              2
+            ],
+            "y": [
+              2,
+              4
+            ],
+            "w": 0,
+            "lr": 0.1
+          },
+          "expected": 1
+        },
+        {
+          "name": "Already at optimum",
+          "input": {
+            "x": [
+              1,
+              2
+            ],
+            "y": [
+              2,
+              4
+            ],
+            "w": 2,
+            "lr": 0.1
+          },
+          "expected": 2
+        },
+        {
+          "name": "Empty batch",
+          "input": {
+            "x": [],
+            "y": [],
+            "w": 3,
+            "lr": 0.1
+          },
+          "expected": 3
+        }
+      ],
+      "setup": "",
+      "area": "Research lab"
+    },
+    {
+      "id": "split",
+      "revision": "1",
+      "title": "ML evaluation: prevent time leakage",
+      "language": "python",
+      "concepts": [
+        "python",
+        "ml-baselines"
+      ],
+      "task": "Implement solve({rows,cutoff}). Split timestamped rows into train (time < cutoff) and test (time >= cutoff), returning their ids in original order. Never use random splits for this time-based fixture.",
+      "starter": "def solve(data):\n    return {\"train\": [], \"test\": []}\n",
+      "solution": "def solve(data):\n    return {\"train\":[r[\"id\"] for r in data[\"rows\"] if r[\"time\"]<data[\"cutoff\"]],\"test\":[r[\"id\"] for r in data[\"rows\"] if r[\"time\"]>=data[\"cutoff\"]]}\n",
+      "cases": [
+        {
+          "name": "Boundary",
+          "input": {
+            "rows": [
+              {
+                "id": "a",
+                "time": 1
+              },
+              {
+                "id": "b",
+                "time": 3
+              },
+              {
+                "id": "c",
+                "time": 2
+              }
+            ],
+            "cutoff": 2
+          },
+          "expected": {
+            "train": [
+              "a"
+            ],
+            "test": [
+              "b",
+              "c"
+            ]
+          }
+        },
+        {
+          "name": "Empty",
+          "input": {
+            "rows": [],
+            "cutoff": 2
+          },
+          "expected": {
+            "train": [],
+            "test": []
+          }
+        }
+      ],
+      "setup": "",
+      "area": "Research lab"
+    },
+    {
+      "id": "sql-revenue",
+      "revision": "1",
+      "title": "Market analytics: fix join inflation",
+      "language": "sql",
+      "concepts": [
+        "sql",
+        "testing"
+      ],
+      "task": "Write one SELECT returning a column named revenue. Sum each order once, only if it has a tag. Avoid SUM(DISTINCT amount): different orders can have equal amounts.",
+      "starter": "SELECT SUM(o.amount) AS revenue\nFROM orders o JOIN tags t ON o.id = t.order_id;",
+      "solution": "SELECT SUM(amount) AS revenue FROM orders WHERE EXISTS (SELECT 1 FROM tags WHERE tags.order_id = orders.id);",
+      "cases": [
+        {
+          "name": "Revenue grain",
+          "input": null,
+          "expected": {
+            "columns": [
+              "revenue"
+            ],
+            "values": [
+              [
+                32
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Changed data: equal values and an untagged order",
+          "input": null,
+          "expected": {
+            "columns": [
+              "revenue"
+            ],
+            "values": [
+              [
+                24
+              ]
+            ]
+          },
+          "setup": "CREATE TABLE orders(id INTEGER, customer TEXT, amount INTEGER); INSERT INTO orders VALUES(4,'c',12),(5,'c',12),(6,'d',5); CREATE TABLE tags(order_id INTEGER, label TEXT); INSERT INTO tags VALUES(4,'x'),(4,'y'),(5,'x');"
+        }
+      ],
+      "setup": "CREATE TABLE orders(id INTEGER, customer TEXT, amount INTEGER); INSERT INTO orders VALUES(1,'a',12),(2,'a',8),(3,'b',12); CREATE TABLE tags(order_id INTEGER, label TEXT); INSERT INTO tags VALUES(1,'x'),(1,'y'),(1,'z'),(2,'x'),(3,'x');",
+      "area": "Workplace"
+    },
+    {
+      "id": "sql-customers",
+      "revision": "1",
+      "title": "Cafe analytics: customer spend",
+      "language": "sql",
+      "concepts": [
+        "sql"
+      ],
+      "task": "Return customer and total columns, summed at order grain and ordered by customer. No tag join is needed.",
+      "starter": "SELECT customer, amount AS total FROM orders ORDER BY customer;",
+      "solution": "SELECT customer, SUM(amount) AS total FROM orders GROUP BY customer ORDER BY customer;",
+      "cases": [
+        {
+          "name": "Grouped totals",
+          "input": null,
+          "expected": {
+            "columns": [
+              "customer",
+              "total"
+            ],
+            "values": [
+              [
+                "a",
+                20
+              ],
+              [
+                "b",
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Changed customer groups",
+          "input": null,
+          "expected": {
+            "columns": [
+              "customer",
+              "total"
+            ],
+            "values": [
+              [
+                "c",
+                24
+              ],
+              [
+                "d",
+                5
+              ]
+            ]
+          },
+          "setup": "CREATE TABLE orders(id INTEGER, customer TEXT, amount INTEGER); INSERT INTO orders VALUES(4,'c',12),(5,'c',12),(6,'d',5); CREATE TABLE tags(order_id INTEGER, label TEXT); INSERT INTO tags VALUES(4,'x'),(4,'y'),(5,'x');"
+        }
+      ],
+      "setup": "CREATE TABLE orders(id INTEGER, customer TEXT, amount INTEGER); INSERT INTO orders VALUES(1,'a',12),(2,'a',8),(3,'b',12); CREATE TABLE tags(order_id INTEGER, label TEXT); INSERT INTO tags VALUES(1,'x'),(1,'y'),(1,'z'),(2,'x'),(3,'x');",
+      "area": "School"
+    },
+    {
+      "id": "policy",
+      "revision": "1",
+      "title": "Cloud office: least-privilege policy review",
+      "language": "javascript",
+      "concepts": [
+        "iam",
+        "security",
+        "javascript"
+      ],
+      "task": "Implement solve(policy). Return true only when actions is non-empty, every action is s3:GetObject, and every resource starts with arn:aws:s3:::learning-public/ and has a non-empty suffix. Reject empty lists and wildcard service actions. This checks a teaching policy shape, not full AWS IAM evaluation.",
+      "starter": "function solve(policy) {\n  return true;\n}",
+      "solution": "function solve(p){return Array.isArray(p.actions)&&p.actions.length>0&&p.actions.every(a=>a===\"s3:GetObject\")&&Array.isArray(p.resources)&&p.resources.length>0&&p.resources.every(r=>r.startsWith(\"arn:aws:s3:::learning-public/\")&&r.length>\"arn:aws:s3:::learning-public/\".length)}",
+      "cases": [
+        {
+          "name": "Narrow read",
+          "input": {
+            "actions": [
+              "s3:GetObject"
+            ],
+            "resources": [
+              "arn:aws:s3:::learning-public/chapter.txt"
+            ]
+          },
+          "expected": true
+        },
+        {
+          "name": "Too much authority",
+          "input": {
+            "actions": [
+              "s3:*"
+            ],
+            "resources": [
+              "*"
+            ]
+          },
+          "expected": false
+        },
+        {
+          "name": "Vacuous allow",
+          "input": {
+            "actions": [],
+            "resources": []
+          },
+          "expected": false
+        }
+      ],
+      "setup": "",
+      "area": "Workplace"
+    },
+    {
+      "id": "pr-review",
+      "revision": "1",
+      "title": "PR clinic: repair an off-by-one bug",
+      "language": "javascript",
+      "concepts": [
+        "git",
+        "testing",
+        "javascript"
+      ],
+      "task": "Review this function as if it were a pull request. It should sum the first n non-negative integer counters, from 0 through n-1. Repair the boundary, add an explanation, and inspect the changed-case tests.",
+      "starter": "function solve(n) {\n  let total = 0;\n  for (let i = 0; i <= n; i++) total += i;\n  return total;\n}",
+      "solution": "function solve(n){let total=0;for(let i=0;i<n;i++)total+=i;return total;}",
+      "cases": [
+        {
+          "name": "One counter",
+          "input": 1,
+          "expected": 0
+        },
+        {
+          "name": "Five counters",
+          "input": 5,
+          "expected": 10
+        },
+        {
+          "name": "Empty range",
+          "input": 0,
+          "expected": 0
+        }
+      ],
+      "setup": "",
+      "area": "Workplace"
+    }
+  ]
+}

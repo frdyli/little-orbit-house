@@ -1,4 +1,5 @@
 import * as T from 'three';
+import town from '../content/town.json' with {type:'json'};
 /** Original, procedural companions. No model downloads or licensed character assets. */
 export function companion(parent, initial = {}) {
     const root = new T.Group();
@@ -59,7 +60,7 @@ export function companion(parent, initial = {}) {
         const scarf = box(g, .59, .12, .45, '#8fa98e', 0, .9, -.05);
         scarf.rotation.z = -.06;
         box(g, .13, .3, .06, '#8fa98e', .23, .75, -.28);
-        box(g, .43, .34, .14, '#ac8d70', 0, .65, .4);
+        const defaultBag=box(g, .43, .34, .14, '#ac8d70', 0, .65, .4);
         ball(g, .035, '#f7e3a9', 0, .7, .49);
         const legs = [];
         for (const x of [-.22, .22])
@@ -80,13 +81,20 @@ export function companion(parent, initial = {}) {
             glasses.add(ring);
         }
         box(glasses, .2, .015, .015, '#796c83', 0, .015, -.39);
-        models[species] = { g, body, head, ears, eyes, legs, flower, glasses };
+        const gear={};
+        for(const item of town.items.filter(i=>i.kind==='outfit')){const costume=new T.Group();(item.slot==='hat'?head:g).add(costume);gear[item.id]={group:costume,slot:item.slot};
+          if(item.slot==='top'){if(item.id==='hoodie'){ball(costume,.415,item.color,0,.64,0,[1,1.08,1.08]);ball(costume,.045,'#f6ebd2',-.12,.77,-.43);ball(costume,.045,'#f6ebd2',.12,.77,-.43);}else{box(costume,.58,.48,.1,item.color,0,.61,-.33);for(const sign of [-1,1]){const strap=box(costume,.09,.35,.08,item.color,sign*.17,.85,-.3);strap.rotation.z=-sign*.12;ball(costume,.035,'#f7e3b2',sign*.17,.68,-.4);}if(item.id==='apron')box(costume,.25,.15,.035,'#f3dec6',0,.54,-.4);}}
+          else if(item.slot==='hat'){const cap=ball(costume,item.id==='sunhat'?.39:.32,item.color,0,.39,0,[1,.4,1]);cap.rotation.z=item.id==='beret'?.18:0;if(item.id==='sunhat'){const brim=new T.Mesh(new T.CylinderGeometry(.52,.52,.04,20),mat(item.color));brim.position.set(0,.32,0);costume.add(brim);}else ball(costume,.04,'#93667b',0,.54,0);}
+          else{box(costume,.5,.5,.24,item.color,0,.65,.44);box(costume,.35,.21,.03,'#d5b18b',0,.54,.58);for(const sign of [-1,1])box(costume,.08,.45,.08,item.color,sign*.26,.7,.22);}
+        }
+        models[species] = { g, body, head, ears, eyes, legs, flower, glasses,gear,defaultBag };
     }
     let active = models.capybara;
     function style(v = {}) { const species = v.species in models ? v.species : 'capybara'; for (const [id, m] of Object.entries(models))
         m.g.visible = id === species; active = models[species]; skins.color.set(v.color || '#cfb08d'); for (const m of Object.values(models)) {
         m.flower.visible = v.accessory === 'flower-hat';
         m.glasses.visible = v.accessory === 'round-glasses';
+        m.defaultBag.visible=!v.gear?.bag;for(const [id,item] of Object.entries(m.gear))item.group.visible=v.gear?.[item.slot]===id;
     } root.userData.species = species; }
     function animate(t, speed, reduced) { for (let i = 0; i < active.legs.length; i++)
         active.legs[i].position.y = .18 + (speed && !reduced ? Math.sin(t * 12 + (i % 2) * Math.PI) * .05 : 0); active.body.rotation.z = speed && !reduced ? Math.sin(t * 9) * .025 : 0; active.head.rotation.z = reduced ? 0 : Math.sin(t * 1.7) * .025; const blink = !reduced && t % 4.7 < .13; for (const eye of active.eyes)

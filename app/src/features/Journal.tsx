@@ -4,6 +4,7 @@ import { sourceURL } from '../lib';
 import type { Data,Item } from '../types';
 import type { Store } from '../ui';
 import { Dialog,Empty,Heading } from '../ui';
+import {CodingArtifacts} from './campus/CodingArtifacts';
 import { ToolUseCase } from './ToolNotebook';
 export function Journal({ data, store }: {
   data: Data;
@@ -23,10 +24,11 @@ export function Journal({ data, store }: {
   }
   return <>
     <Heading eyebrow="YOUR PRIVATE LEARNING LOG" title="Keep the work. Revisit the idea.">One home for foundations, new tools and your own learning sources. Turn practice into evidence and a portfolio story.</Heading>
+    <CodingArtifacts store={store}/>
     <div className="stats">
       <div>
         <strong>{entries.length}</strong>
-        <span>learning entries</span>
+        <span>guide & source entries</span>
       </div>
       <div>
         <strong>{due.length}</strong>
@@ -58,7 +60,7 @@ export function Journal({ data, store }: {
       }} />
       </label>
     </div>
-    <p className="muted">Private means browser-local, not a signed-in cloud account. Export a backup to move devices. Import merges entries instead of clearing your existing work.</p>{message && <p className="notice" role="status">{message}</p>}<div className="tabs">
+    <p className="muted">Private means browser-local, not a signed-in cloud account. Export a backup to move devices. Imported textbooks have their own library backup on the My textbooks screen. Import merges entries instead of clearing your existing work.</p>{message && <p className="notice" role="status">{message}</p>}<div className="tabs">
       <button aria-pressed={tab === 'all'} onClick={() => setTab('all')}>All learning entries</button>
       <button aria-pressed={tab === 'due'} onClick={() => setTab('due')}>Recall queue ({due.length})</button>
       <button aria-pressed={tab === 'week'} onClick={() => setTab('week')}>My last 7 days</button>
