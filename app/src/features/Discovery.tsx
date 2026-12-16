@@ -4,6 +4,9 @@ import { selectItems,time } from '../lib';
 import type { Data,Item } from '../types';
 import type { Store } from '../ui';
 import { Dialog,Empty,External,Heading,date,number } from '../ui';
+import { goals,rankUseful,useCaseFor,usefulness } from '../domain/curation';
+import type { Goal } from '../domain/curation';
+import { ToolUseCase,ToolComparison } from './ToolNotebook';
 import { Freshness } from './Home';
 const labels: Record<string, string> = { foryou: 'For you', releases: 'New releases', new: 'New repositories', popular: 'Popular · stars', rising: 'Rising · growth', useful: 'Useful picks', repos: 'All repositories', saved: 'My collection' };
 export function Discovery({ data, store }: {
@@ -12,11 +15,16 @@ export function Discovery({ data, store }: {
 }) {
   const [tab, setTab] = useState('foryou'), [query, setQuery] = useState(''), [topic, setTopic] = useState(''), [limit, setLimit] = useState(24), [selected, setSelected] = useState<Item | null>(null), [ranking, setRanking] = useState(false);
   const { progress, update } = store;
-  const filtered = selectItems(data.items, tab === 'saved' ? 'repos-any' : tab, query, topic, progress.interests).filter(i => tab !== 'saved' || progress.saved.includes(i.id));
+  const [goal,setGoal]=useState<Goal>('workplace'),[compared,setCompared]=useState<string[]>([]);
+  const compare=(url:string)=>setCompared(prior=>prior.includes(url)?prior.filter(x=>x!==url):prior.length<3?[...prior,url]:prior);
+  const candidates = selectItems(data.items, tab === 'saved' ? 'repos-any' : tab, query, topic, progress.interests).filter(i => tab !== 'saved' || progress.saved.includes(i.id));
+  const filtered=['foryou','useful'].includes(tab)?rankUseful(candidates,goal):candidates;
   const topics = [...new Set([...data.learning.categories, ...data.items.map(i => i.category)])].sort();
   function changeTab(t: string) { setTab(t); setLimit(24); }
   return <>
-    <Heading eyebrow="THE DISCOVERY GARDEN" title="A little new. A little useful.">Company releases, open-source tools, and ideas worth trying—with their sources attached.</Heading>
+    <Heading eyebrow="THE DISCOVERY GARDEN" title="A little new. A little useful.">Start with a problem you want to solve. Compare tools, run a small trial and keep your own decision. News and popularity have separate views.</Heading>
+    <section className="goal-selector card"><div><span className="eyebrow">WHAT WOULD HELP YOU THIS WEEK?</span><h2>Useful to you beats simply new.</h2><p>Goal fit and a concrete trial lead the recommendations. Stars are a small interest signal.</p></div><label>My current goal<select aria-label="Discovery goal" value={goal} onChange={e=>{setGoal(e.target.value as Goal);setLimit(24)}}>{Object.entries(goals).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label></section>
+    <ToolComparison items={data.items.filter(i=>compared.includes(i.url))} store={store} remove={compare}/>
     <div className="search-row">
       <label className="search">
         <span>⌕</span>
@@ -39,13 +47,16 @@ export function Discovery({ data, store }: {
         <button className="title-button" onClick={() => setSelected(item)}>{item.title}</button>
       </h3>
       <p className="clamp">{item.description}</p>
+      {useCaseFor(item)&&item.resource_type==='repository'?<div className="usefulness-brief"><small>EDITORIAL USE-CASE BRIEF</small><p>{usefulness(item,goal).reason}</p></div>:<small className="unreviewed">Source metadata · usefulness needs a trial</small>}
+      {progress.toolTrials?.[item.url]&&<span className="pill">My decision: {progress.toolTrials[item.url].decision}</span>}
       <div className="repo-meta">{typeof item.stars === 'number' && <span title={`${item.stars.toLocaleString()} GitHub stars`}>☆ {number(item.stars)}</span>}{item.language && <span>◌ {item.language}</span>}{item.growth_24h && <span className="positive">+{item.growth_24h.stars} / {item.growth_24h.hours.toFixed(1)}h</span>}</div>
       <small className="date">{item.created_at ? `Created ${date(item.created_at)}` : time(item.published_at) ? `Published ${date(item.published_at)}` : 'Publication date unavailable'}{item.checked_at ? ` · checked ${date(item.checked_at)}` : ''}</small>
+      <button className="compare-toggle" aria-pressed={compared.includes(item.url)} disabled={!compared.includes(item.url)&&compared.length>=3} onClick={()=>compare(item.url)}>{compared.includes(item.url)?'✓ In comparison':'＋ Compare this tool'}</button>
       <div className="card-bottom">
         <button className="text-button" onClick={() => setSelected(item)}>{item.resource_type === 'repository' ? 'Look inside the repo' : 'Understand & try it'} →</button>
         <External url={item.url}>Source</External>
       </div>
-    </article>)}</div>}{filtered.length > limit && <button className="secondary load-more" onClick={() => setLimit(limit + 24)}>Show 24 more discoveries ↓</button>}<Freshness data={data} />{selected && <RepoDetail item={selected} close={() => setSelected(null)} />} {ranking && <Dialog title="New, popular, useful: different signals." close={() => setRanking(false)}>
+    </article>)}</div>}{filtered.length > limit && <button className="secondary load-more" onClick={() => setLimit(limit + 24)}>Show 24 more discoveries ↓</button>}<Freshness data={data} />{selected && <RepoDetail key={selected.url} item={selected} store={store} close={() => setSelected(null)} />} {ranking && <Dialog title="New, popular, useful: different signals." close={() => setRanking(false)}>
       <dl className="definitions">
         <dt>New releases</dt>
         <dd>Official feeds, company news pages and watched repository releases. Items without a publication date sort after dated items.</dd>
@@ -56,21 +67,23 @@ export function Discovery({ data, store }: {
         <dt>Rising · growth</dt>
         <dd>Actual star difference across a baseline 18–30 hours old, ordered by observed stars per hour. A 7-day measurement is retained once available.</dd>
         <dt>Useful picks</dt>
-        <dd>Manually seeded projects with a concrete exercise. These are curated learning ideas, not a security audit.</dd>
+        <dd>Editorial projects with a concrete exercise. Goal-matched use cases rank first, then other curated resources. They are learning ideas, not a security audit or corporate approval.</dd>
         <dt>For you</dt>
-        <dd>Filters your locally saved interests and puts curated resources first. It uses no behavioral tracking.</dd>
+        <dd>Filters your locally saved interests, then ranks by goal fit, a written use case, curation and a capped star-interest signal. Old classics can rank ahead of new releases. No behavioral tracking.</dd>
       </dl>
       <p>Private saves do not affect public rankings. Personal interests can be changed at your <a href="#practice" onClick={() => setRanking(false)}>daily desk</a>.</p>
     </Dialog>}</>;
 }
-function RepoDetail({ item, close }: {
+function RepoDetail({ item, store, close }: {
   item: Item;
+  store: Store;
   close: () => void;
 }) {
   const i = item.inspection;
   return <Dialog title={item.title} close={close}>
     <span className="pill">{item.category}</span>
     <p>{item.description}</p>
+    <ToolUseCase item={item} store={store}/>
     <div className="actions">
       <External url={item.url}>Read original source</External>
       <a className="primary" href={"#studio/" + encodeURIComponent(sourceKey(item.url))} onClick={close}>Start a learning quest →</a>

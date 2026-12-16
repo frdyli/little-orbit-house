@@ -15,11 +15,11 @@ export function Home({ data, store }: {
     <section className="hero">
       <div>
         <span className="pill">✧ DISCOVER → UNDERSTAND → BUILD</span>
-        <h2>Small discoveries.<br />Bigger possibilities.</h2>
-        <p>Explore what’s new in tech. Open up how it works. Bring a little of it into something you make.</p>
+        <h2>Small repairs.<br />Skills that stay with you.</h2>
+        <p>Help a neighbour solve an engineering problem. Check your design, keep the evidence, and make a useful little home your own.</p>
         <div className="actions">
-          <a className="primary" href="#discover">Find something interesting ↗</a>
-          <a className="secondary" href="play/">Take a 3D wander ⤴</a>
+          <a className="primary" href="play/?quest=bakery">Help at the 3D bakery ↗</a>
+          <a className="secondary" href="#discover">Find a useful tool ⤴</a>
         </div>
       </div>
       <a className="house-art" href="play/" aria-label="Enter the 3D learning world">

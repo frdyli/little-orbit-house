@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {companion} from './companions.js';
+import {villageScene} from './village-scene.js';
 import {ISLANDS,BRIDGES,EXTRA_DISTRICTS} from './model.js';
 
 export function createScene(canvas){
@@ -56,13 +58,13 @@ else {const ring=mesh(new T.TorusGeometry(.75,.08,8,24),color,0,1.35,-.8,g);ring
 g.userData.spot=d.id;tree(d.x+3,d.z-1,.65);pot(d.x-2.7,d.z+.4,.8);labels.push(label(d.name,d.x,3.5,d.z-.8));
 const portal=mesh(new T.TorusGeometry(.6,.07,8,24),'#c9bdd8',d.x,.16,d.z+3.3);portal.rotation.x=-Math.PI/2;
 }
-// Simple original capybara avatar, with a satchel and a tiny scarf.
-const avatar=group(0,0,3);const body=sphere(.42,'#c3a17e',0,.62,0,avatar,1,1.05,1.25);const head=sphere(.35,'#cfad87',0,1.12,-.22,avatar,1,.88,1.2);sphere(.26,'#d9ba94',0,1.01,-.5,avatar,1,.65,.7);for(const x of [-.23,.23]){sphere(.1,'#b18b6d',x,1.37,-.24,avatar,.8,1,.6);sphere(.034,'#4d5141',x,1.16,-.43,avatar);sphere(.04,'#e3b1a0',x*1.1,1.05,-.45,avatar,1,.5,.5)}sphere(.035,'#766449',0,1.04,-.68,avatar,1.4,.65,.6);const scarf=cyl(.31,.31,.12,'#a5b396',0,.94,-.14,avatar);box(.18,.32,.06,'#a5b396',.2,.8,-.46,avatar);box(.43,.43,.18,'#8b9c78',0,.7,.46,avatar);const legs=[];for(const x of [-.23,.23])for(const z of [-.27,.27])legs.push(sphere(.14,'#b99472',x,.17,z,avatar,.8,1.4,1));sphere(.1,'#b99472',0,.55,.55,avatar);
+const avatar=group(0,0,3),pet=companion(avatar),village=villageScene(scene);
+const legs=[];
 // A few clouds and butterflies keep the space alive without external assets.
 for(let i=0;i<9;i++){const g=group(Math.sin(i*2.4)*28,-5-i%3,Math.cos(i*2.4)*24);for(let j=0;j<3;j++)sphere(1.5,'#edf0e5',j*1.5,0,0,g,1.7,.5,1);clouds.push(g)}
 for(let i=0;i<6;i++){const g=group(2+i*.6,1.2,-1+i*.4);for(const sign of [-1,1]){const wing=sphere(.1,i%2?'#c9aacf':'#e1c48f',sign*.1,0,0,g,1.4,.2,1);wing.userData.sign=sign}butterflies.push(g)}
 const mark=new T.Mesh(new T.RingGeometry(.25,.33,24),new T.MeshBasicMaterial({color:'#fcf4cf',side:T.DoubleSide,transparent:true,opacity:.8}));mark.rotation.x=-Math.PI/2;mark.position.y=.24;mark.visible=false;scene.add(mark);
 function theme(name){const colors={sage:['#e6d5c0','#bac6a4'],peach:['#edd1c2','#d7ab9e'],lavender:['#ddd2e7','#b8a4cc']}[name]||['#e6d5c0','#bac6a4'];for(const w of walls)w.material=mat(colors[0]);for(const a of accents)a.material=mat(colors[1])}
-function animate(t,speed,reduced){for(let i=0;i<legs.length;i++)legs[i].position.y=.17+(speed?Math.sin(t*12+(i%2)*Math.PI)*.055:0);body.rotation.x=speed?Math.sin(t*10)*.025:0;bookHinge.rotation.z=T.MathUtils.lerp(bookHinge.rotation.z,Math.hypot(avatar.position.x+3.7,avatar.position.z+3.5)<2.6?-1.1:0,.06);if(!reduced){for(let i=0;i<butterflies.length;i++){const b=butterflies[i];b.position.y=1.1+Math.sin(t*1.5+i)*.4;b.position.x=3+i*.4+Math.sin(t*.5+i)*1.1;for(const w of b.children)w.rotation.z=Math.sin(t*14)*.7*w.userData.sign}for(let i=0;i<clouds.length;i++)clouds[i].position.x+=Math.sin(t*.1+i)*.0007}}
-return{renderer,scene,camera,avatar,legs,mark,theme,animate,labels,sun};
+function animate(t,speed,reduced){pet.animate(t,speed,reduced);village.animate(t,reduced);bookHinge.rotation.z=T.MathUtils.lerp(bookHinge.rotation.z,Math.hypot(avatar.position.x+3.7,avatar.position.z+3.5)<2.6?-1.1:0,.06);if(!reduced){for(let i=0;i<butterflies.length;i++){const b=butterflies[i];b.position.y=1.1+Math.sin(t*1.5+i)*.4;b.position.x=3+i*.4+Math.sin(t*.5+i)*1.1;for(const w of b.children)w.rotation.z=Math.sin(t*14)*.7*w.userData.sign}for(let i=0;i<clouds.length;i++)clouds[i].position.x+=Math.sin(t*.1+i)*.0007}}
+return{renderer,scene,camera,avatar,legs,mark,theme,animate,labels,sun,avatarStyle:pet.style,village};
 }

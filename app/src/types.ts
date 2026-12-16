@@ -1,4 +1,6 @@
 import type { Curriculum,LearningEntry } from './domain/learning';
+import type { VillageState } from './domain/village';
+import type { ToolTrial } from './domain/curation';
 export interface Growth {
   stars: number;
   hours: number;
@@ -147,6 +149,8 @@ export interface Progress {
   projects: Record<string, string>;
   draft: Record<string, string>;
   interests: string[];
+  village?: VillageState;
+  toolTrials?: Record<string, ToolTrial>;
   lastActivity?: {
     kind: string;
     id: string;

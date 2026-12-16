@@ -60,6 +60,24 @@ def build(root=ROOT):
         feed=json.loads((root/'site/data/feed.json').read_text())
         seeds=json.loads((root/'site/data/catalog.json').read_text())['items']
         update_archive(root,feed.get('items',[])+seeds,[],datetime.now(timezone.utc).isoformat())
+    village=json.loads((root/'content/village.json').read_text())
+    engines={'idempotency','containers','agents','analytics'}
+    contract_ids=[c['id'] for c in village['contracts']]
+    item_ids=[i['id'] for i in village['items']]
+    if len(set(contract_ids))!=len(contract_ids) or len(set(item_ids))!=len(item_ids):raise ValueError('Duplicate village IDs')
+    for c in village['contracts']:
+        if c['engine'] not in engines:raise ValueError('Unknown village engine')
+        if any(k not in {n['id'] for n in curriculum['concepts']} for k in c['concepts']):raise ValueError('Unknown village concept')
+        for q in [c['prediction'],c['transfer']]:
+            if q['answer'] not in q['options']:raise ValueError('Invalid challenge answer')
+        if any(c['defaults'][control['key']] not in [o['value'] for o in control['options']] for control in c['controls']):raise ValueError('Invalid challenge default')
+        for source in c['sources']:
+            from catalogue import canonical
+            canonical(source['url'])
+    if any(i['price']<0 or i['action'] not in {'recall','board','tools','evidence','focus','accessory'} for i in village['items']):raise ValueError('Invalid marketplace item')
+    plots=village['plots']
+    if len({p['id'] for p in plots})!=len(plots) or any(not all(isinstance(p[k],(int,float)) and math.isfinite(p[k]) for k in ['x','z']) for p in plots):raise ValueError('Invalid garden plots')
+    write(root/'site/data/village.json',village)
     print(f'Validated {len(curriculum["concepts"])} concepts, {len(districts)} districts and {len(templates["templates"])} activity templates')
 
 if __name__=='__main__':build()
