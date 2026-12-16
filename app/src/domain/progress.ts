@@ -1,6 +1,7 @@
 import type { Progress } from '../types';
 import type { Activity,LearningEntry } from './learning';
 import { normalizeVillage } from './village.ts';
+import { validRun } from './campus/labs.ts';
 import { validTrial } from './curation.ts';
 export const emptyProgress = (): Progress => ({ schemaVersion: 2, saved: [], steps: {}, lessons: {}, notes: {}, habits: {}, projects: {}, draft: {}, interests: [], journal: {} });
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -55,13 +56,15 @@ export function migrateProgress(value: unknown): Progress {
   result.journal = record(value.journal) ? Object.fromEntries(Object.entries(value.journal).filter(([key, v]) => validEntry(v) && key === v.id)) as Record<string, LearningEntry> : {};
   if(value.village !== undefined) result.village=normalizeVillage(value.village);
   result.toolTrials=record(value.toolTrials)?Object.fromEntries(Object.entries(value.toolTrials).filter(([,v])=>validTrial(v))) as Progress['toolTrials']:{};
+  result.codeRuns=record(value.codeRuns)?Object.fromEntries(Object.entries(value.codeRuns).filter(([,v])=>validRun(v))) as Progress['codeRuns']:{};
+  result.practiceDays=isStrings(value.practiceDays)?value.practiceDays.filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s)):[];
   const last = value.lastActivity;
   if (!record(last) || !['kind', 'id', 'title'].every(k => typeof last[k] === 'string'))
     delete result.lastActivity;
   return result as Progress;
 }
 export function mergeProgress(current: Progress, patch: Partial<Progress>): Progress {
-  const result = { ...current, ...patch }; for (const field of ['steps', 'lessons', 'notes', 'habits', 'projects', 'draft', 'journal', 'toolTrials'] as const)
+  const result = { ...current, ...patch }; for (const field of ['steps', 'lessons', 'notes', 'habits', 'projects', 'draft', 'journal', 'toolTrials', 'codeRuns'] as const)
     if (patch[field])
       result[field] = { ...current[field], ...patch[field] } as never; return result;
 }
@@ -79,11 +82,13 @@ export function importProgress(raw: string, current: Progress): Progress {
   for (const field of ['steps', 'lessons', 'notes', 'habits', 'projects', 'draft'] as const)
     merged[field] = { ...incoming[field], ...current[field] } as never;
   merged.saved = [...new Set([...current.saved, ...incoming.saved])];
+  merged.practiceDays=[...new Set([...(current.practiceDays||[]),...(incoming.practiceDays||[])])];
   merged.interests = [...new Set([...current.interests, ...incoming.interests])];
   if(incoming.village) {
     const a=normalizeVillage(current.village),b=incoming.village;
-    merged.village={...b,...a,profile:current.village?a.profile:b.profile,purchases:[...new Set([...b.purchases,...a.purchases])],placements:{...b.placements,...a.placements},proofs:{...b.proofs,...a.proofs},reviews:{...b.reviews,...a.reviews}};
+    merged.village={...b,...a,profile:current.village?a.profile:b.profile,purchases:[...new Set([...b.purchases,...a.purchases])],placements:{...b.placements,...a.placements},proofs:{...b.proofs,...a.proofs},reviews:{...b.reviews,...a.reviews},town:{...b.town,...a.town,level:Math.max(a.town.level,b.town.level),receipts:{...b.town.receipts,...a.town.receipts},credits:{...b.town.credits,...a.town.credits},layout:{...b.town.layout,...a.town.layout},wardrobe:current.village?a.town.wardrobe:b.town.wardrobe}};
   }
+  for(const [key,value] of Object.entries(current.codeRuns||{})){const other=incoming.codeRuns?.[key];if(!other||Date.parse(value.at)>=Date.parse(other.at))(merged.codeRuns||={})[key]=value;}
   for(const [key,value] of Object.entries(current.toolTrials||{})) {
     const other=incoming.toolTrials?.[key];
     if(!other||Date.parse(value.updatedAt)>=Date.parse(other.updatedAt)) (merged.toolTrials||={})[key]=value;

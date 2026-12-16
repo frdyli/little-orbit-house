@@ -17,6 +17,7 @@ with sync_playwright() as p:
   expect(page.locator('body')).to_have_attribute('data-world','ready',timeout=30000)
   page.get_by_role('button',name='Step into your world').click()
   page.get_by_role('button',name='Decorate',exact=False).click()
+  page.locator('#base-wardrobe').click()
   page.locator('[data-species=bunny]').click()
   page.get_by_role('button',name='mint coat',exact=True).click()
   page.get_by_label('Companion name').fill('Sprout')

@@ -1,3 +1,4 @@
+import {homeEditor} from './town-home.js';
 import content from '../content/village.json' with { type: 'json' };
 import { normalizeVillage, coats, balance, claim, purchase, place, proofKey, proofEntry, runContract, dueReview, recall } from '../app/src/domain/village.ts';
 import { migrateProgress, mergeProgress } from '../app/src/domain/progress.ts';
@@ -6,7 +7,7 @@ import { placedStations } from './model.js';
 const key = 'orbit-house-private-v1', esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), $ = id => document.getElementById(id);
 const date = s => new Date(s).toLocaleString('en-SG', { timeZone: 'Asia/Singapore', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' SGT';
 const options = (choices, value) => choices.map(o => { const v = typeof o === 'string' ? o : o.value, label = typeof o === 'string' ? o : o.label; return `<option value="${esc(v)}" ${value === v ? 'selected' : ''}>${esc(label)}</option>`; }).join('');
-export function createVillage({ world, panel, closePanel, toast, items, decorateTheme }) {
+export function createVillage({ world, panel, closePanel, toast, items, decorateTheme,openWorkspace }) {
     let memory = migrateProgress({}), failed = false, placing = null, rotation = 0, focusEnd = 0, focusTimer = null, lastVisual = '';
     function read() { if (failed)
         return memory; try {
@@ -38,12 +39,13 @@ export function createVillage({ world, panel, closePanel, toast, items, decorate
     function sync() {
         const v = state(), visual = JSON.stringify(v);
         if (visual !== lastVisual) {
-            world.avatarStyle({ ...v.profile, color: coats[v.profile.coat] });
+            world.avatarStyle({ ...v.profile, color: coats[v.profile.coat],gear:v.town.wardrobe });
             world.village.sync(v);
             placedStations(v, content);
             lastVisual = visual;
         }
         document.body.dataset.companion = v.profile.species;
+        $('world').dataset.outfitTop=v.town.wardrobe.top||'';$('world').dataset.homeLevel=String(v.town.level);
         const due = content.contracts.filter(c => { const r = dueReview(v, c); return r && Date.parse(r.due) <= Date.now(); }).length, done = Object.keys(v.proofs).length;
         $('companion-label').textContent = (v.profile.name || 'Your companion') + ' · ' + v.profile.species;
         $('seed-balance').textContent = balance(v, content) + ' seeds';
@@ -52,7 +54,7 @@ export function createVillage({ world, panel, closePanel, toast, items, decorate
         $('world').dataset.seeds = String(balance(v, content));
     }
     const header = (eyebrow, title, body = '') => `<div class="eyebrow">${eyebrow}</div><h2>${title}</h2>${body}<p id="village-message" class="village-message" role="status"></p>`;
-    function nav() { return '<div class="village-nav"><button data-vnav="board">🥐 Village repairs</button><button data-vnav="recall">🌱 Recall garden</button><button data-vnav="market">🌼 Market</button><button data-vnav="wardrobe">🐾 Make it yours</button></div>'; }
+    function nav() { return '<div class="village-nav"><button data-vnav="home">🏡 Home & furnishing shop</button><button data-vnav="board">🥐 Village repairs</button><button data-vnav="recall">🌱 Recall garden</button><button data-vnav="market">🌼 Market</button><button data-vnav="wardrobe">🐾 Make it yours</button></div>'; }
     function bindNav() { document.querySelectorAll('[data-vnav]').forEach(b => b.onclick = () => open(b.dataset.vnav)); document.querySelectorAll('[data-contract]').forEach(b => b.onclick = () => contract(b.dataset.contract)); }
     function board() { const v = state(); panel(header('SMALL REPAIRS / REAL ENGINEERING IDEAS', 'A village that needs your skills.', `<p>Help a neighbour with one concrete problem. Predict first, change the design, inspect the fixture results, then explain the boundary. Each first checked repair earns <b>12 seeds</b> and a private evidence entry.</p>`) + nav() + `<div class="contract-grid">${content.contracts.map(c => { const proof = v.proofs[proofKey(c)]; return `<article class="contract-card"><span class="contract-icon">${c.icon}</span><small>${esc(c.guide)} · ${c.minutes} MIN · ${esc(c.skill)}</small><h3>${esc(c.title)}</h3><p>${esc(c.story)}</p><button class="v-primary" data-contract="${c.id}">${proof ? 'Reopen checked repair' : 'Help ' + esc(c.guide)} →</button>${proof ? '<span class="checked-label">✓ Fixtures passed · explanation kept</span>' : ''}</article>`; }).join('')}</div><p class="scope-note">These are bounded local simulations. Passing checks is evidence for these fixtures, not a claim of job readiness or production correctness. Reading, practice and all essential tools are free.</p>`); bindNav(); }
     function draftFor(c) { const raw = read().draft['village:' + c.id]; try {
@@ -114,7 +116,8 @@ export function createVillage({ world, panel, closePanel, toast, items, decorate
         toast('A little focus, finished. Keep one result or take a break.');
     } }, 1000); toast('Lantern lit. Your timer is running in this tab.'); }); $('stop-focus').onclick = () => { clearInterval(focusTimer); focusEnd = 0; focus(); }; }
     function backup() { const url = URL.createObjectURL(new Blob([JSON.stringify(read(), null, 2)], { type: 'application/json' })), a = document.createElement('a'); a.href = url; a.download = 'orbit-private-progress.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
-    function open(action) { ({ board, market, wardrobe, recall: reviews, evidence, tools, focus }[action] || board)(); }
+    const home=homeEditor({state,commit,balance:v=>balance(v,content),panel,toast,wardrobe,openWorkspace});
+    function open(action) { ({ home,board, market, wardrobe, recall: reviews, evidence, tools, focus }[action] || board)(); }
     $('village-board').onclick = board;
     $('market').onclick = market;
     $('recall-garden').onclick = reviews;
