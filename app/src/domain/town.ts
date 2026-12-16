@@ -95,7 +95,9 @@ export function putFurniture(t: TownState, id: string, x: number, z: number, rot
         throw Error('Wall pieces belong on the back wall row.');
     if (surface === 'table') {
         const base = t.layout[support || ''], baseItem = content.items.find(i => i.id === t.receipts[support || '']?.sku);
-        if (!base || !baseItem || !['desk', 'shelf'].includes(baseItem.id) || x < base.x || x >= base.x + (base.rotation % 180 ? baseItem.d || 1 : baseItem.w || 1) || z !== base.z)
+        const baseWidth = base && baseItem ? (base.rotation % 180 ? baseItem.d || 1 : baseItem.w || 1) : 0;
+        const baseDepth = base && baseItem ? (base.rotation % 180 ? baseItem.w || 1 : baseItem.d || 1) : 0;
+        if (!base || !baseItem || !['desk', 'shelf'].includes(baseItem.id) || x < base.x || x + w > base.x + baseWidth || z < base.z || z + d > base.z + baseDepth)
             throw Error('Choose a desk or cabinet as the support for this item.');
     }
     for (const [other, p] of Object.entries(t.layout)) {
