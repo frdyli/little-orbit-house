@@ -3,13 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:world": "esbuild world/main.js --bundle --format=esm --target=es2022 --minify --outfile=site/play/world.js",
+    "build:world": "esbuild world/main.js --bundle --format=esm --target=es2022 --minify --outfile=site/play/world.js && node scripts/version-world.mjs",
     "test:world": "node --test tests/world-model.test.mjs",
     "dev": "vite --host 0.0.0.0",
     "build:app": "tsc --noEmit && vite build --config vite.config.ts",
     "build": "npm run build:content && npm run build:app && npm run build:world",
     "typecheck": "tsc --noEmit",
-    "test:app": "node --experimental-strip-types --test tests/app-model.test.mjs tests/learning-domain.test.mjs",
+    "test:app": "node --experimental-strip-types --test tests/app-model.test.mjs tests/learning-domain.test.mjs tests/village-domain.test.mjs",
     "build:content": "python scripts/build_content.py"
   },
   "dependencies": {

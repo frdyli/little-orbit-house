@@ -47,6 +47,7 @@ jobs:
         run: |
           python tests/browser_smoke.py
           python tests/learning_browser.py
+          python tests/village_browser.py
       - name: Collect public discoveries
         continue-on-error: true
         env:
@@ -89,6 +90,12 @@ jobs:
                   curriculum=json.load(urllib.request.urlopen(base+'data/curriculum.json?verify='+str(time.time()),timeout=20))
                   archive=json.load(urllib.request.urlopen(base+'data/archive/index.json?verify='+str(time.time()),timeout=20))
                   assert len(curriculum['concepts'])>=20 and archive['total']>0,'Learning content or retained archive missing'
+                  village=json.load(urllib.request.urlopen(base+'data/village.json?verify='+str(time.time()),timeout=20))
+                  assert len(village['contracts'])>=4 and len(village['items'])>=7,'Village content missing'
+                  play=urllib.request.urlopen(base+'play/?verify='+str(time.time()),timeout=20).read().decode()
+                  assert 'id="village-board"' in play and 'id="seed-balance"' in play,'Old world HTML still cached'
+                  world_js=urllib.request.urlopen(base+'play/world.js?verify='+str(time.time()),timeout=20).read().decode()
+                  assert 'Keep evidence + earn 12 seeds' in world_js,'Old world bundle still cached'
                   repos=[x for x in feed['items'] if x.get('resource_type')=='repository']
                   print('LIVE VERIFIED:',base,'| repos:',len(repos),'| last success:',feed.get('last_success'))
                   break

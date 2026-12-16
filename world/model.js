@@ -4,8 +4,10 @@ export const EXTRA_DISTRICTS=DISTRICTS.filter(d=>d.portal).map(d=>({...d,name:d.
 export const DISTRICT_ALIASES=Object.fromEntries(DISTRICTS.filter(d=>d.spot).map(d=>[d.id,d.spot]));
 export const ISLANDS=DISTRICTS.map(d=>({x:d.x,z:d.z,r:d.r}));
 export const BRIDGES=[{ax:9,az:-3,bx:15,bz:-5,width:2.1},{ax:-8,az:5.5,bx:-14,bz:9.5,width:2.1}];
-export const BLOCKERS=[{x:-3,z:-3.8,w:3.4,d:1.5},{x:-5.7,z:-5.6,w:2.3,d:.9},{x:-6,z:-.3,w:1.7,d:2.8},{x:-3,z:-6.7,w:9,d:.4},{x:-7.4,z:-3.5,w:.4,d:6.6},{x:5,z:6,w:3.3,d:3.3},{x:4,z:-6,w:2.5,d:1.5},{x:-6,z:3,w:1.5,d:1.1}];
+export const BLOCKERS=[{x:1,z:1.2,w:1.5,d:.4},{x:7.2,z:1.5,w:2.3,d:1.3},{x:-3,z:-3.8,w:3.4,d:1.5},{x:-5.7,z:-5.6,w:2.3,d:.9},{x:-6,z:-.3,w:1.7,d:2.8},{x:-3,z:-6.7,w:9,d:.4},{x:-7.4,z:-3.5,w:.4,d:6.6},{x:5,z:6,w:3.3,d:3.3},{x:4,z:-6,w:2.5,d:1.5},{x:-6,z:3,w:1.5,d:1.1}];
 export const SPOTS=[
+{id:'village-board',name:'Village repairs',icon:'🥐',x:1,z:1.2,target:{x:0,z:1.2},action:'board',note:'Predict, repair, test and earn useful furniture.'},
+{id:'market',name:'Mochi’s market',icon:'🌼',x:7.2,z:1.5,target:{x:5.65,z:1.5},action:'market',note:'Spend earned seeds on usable stations and accessories.'},
 {id:'library',name:'The little library',icon:'📚',x:-5.4,z:-4.4,target:{x:-5.1,z:-4.3},action:'book',track:'swe',note:'Open a book. Turn a page. Learn something.'},
 {id:'desk',name:'Your learning desk',icon:'📖',x:-3,z:-3.8,target:{x:-2.8,z:-2.2},action:'book',track:'graphs',note:'A notebook of connected ideas.'},
 {id:'mail',name:'Discovery post',icon:'✉',x:3.5,z:3.5,target:{x:2.4,z:3.5},action:'feed',note:'Fresh discoveries from the shared feed.'},
@@ -25,3 +27,10 @@ if(!last)return[];const result=[];while(last.x!==sx||last.z!==sz){result.push({x
 export function nearestSpot(position,max=2.5){return SPOTS.map(s=>({...s,distance:Math.hypot(s.x-position.x,s.z-position.z)})).filter(s=>s.distance<max).sort((a,b)=>a.distance-b.distance)[0]||null}
 
 export function nextWaypoint(position,path){while(path.length&&Math.hypot(path[0].x-position.x,path[0].z-position.z)<.14){const n=path.shift();position.x=n.x;position.z=n.z}return path[0]||null}
+
+export function placedStations(state,content){
+ for(let i=SPOTS.length-1;i>=0;i--)if(SPOTS[i].placed)SPOTS.splice(i,1);
+ for(let i=BLOCKERS.length-1;i>=0;i--)if(BLOCKERS[i].placed)BLOCKERS.splice(i,1);
+ const occupied=new Set();
+ for(const [id,p] of Object.entries(state.placements)){const item=content.items.find(x=>x.id===id),plot=content.plots.find(x=>x.id===p.plotId);if(!item||!plot||occupied.has(plot.id)||!state.purchases.includes(id)||item.action==='accessory')continue;occupied.add(plot.id);SPOTS.push({id:'placed-'+id,name:item.title,icon:item.icon,x:plot.x,z:plot.z,target:{x:plot.x,z:plot.z+1.1},action:'station',station:item.action,placed:true,note:item.description});BLOCKERS.push({x:plot.x,z:plot.z,w:1.1,d:1.1,placed:true});}
+}

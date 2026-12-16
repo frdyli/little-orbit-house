@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "contracts": [
+    {
+      "id": "bakery",
+      "revision": "1",
+      "engine": "idempotency",
+      "icon": "🥐",
+      "title": "The double-order bakery",
+      "guide": "Mochi",
+      "minutes": 8,
+      "concepts": [
+        "api-reliability"
+      ],
+      "skill": "Retries · atomic deduplication",
+      "story": "Mochi's bakery receives the same paid order more than once. Two workers may receive it at the same time. Help the bakery deliver each order once without dropping a different order.",
+      "prediction": {
+        "question": "Two workers both check an empty ledger before either writes. What happens with check-then-write?",
+        "options": [
+          "One delivery is guaranteed",
+          "Both may deliver"
+        ],
+        "answer": "Both may deliver",
+        "explanation": "A separate read and write leaves a race. A database uniqueness constraint plus one atomic transaction can close that boundary."
+      },
+      "controls": [
+        {
+          "key": "key",
+          "label": "Deduplication key",
+          "options": [
+            {
+              "value": "attempt",
+              "label": "Delivery attempt ID"
+            },
+            {
+              "value": "order",
+              "label": "Stable order ID"
+            }
+          ]
+        },
+        {
+          "key": "write",
+          "label": "Ledger boundary",
+          "options": [
+            {
+              "value": "separate",
+              "label": "Check, then write separately"
+            },
+            {
+              "value": "atomic",
+              "label": "Unique order + atomic ledger transaction"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "key": "attempt",
+        "write": "separate"
+      },
+      "transfer": {
+        "question": "A customer intentionally buys the same croissant twice as two orders. Which key preserves both purchases?",
+        "options": [
+          "Customer ID",
+          "Distinct business order IDs",
+          "Croissant name"
+        ],
+        "answer": "Distinct business order IDs"
+      },
+      "reflection": "Explain why your boundary survives a retry and a race. What changes if delivery is an external API call?",
+      "limit": "This is an in-memory ledger model. It does not prove exactly-once physical delivery. External side effects need an idempotent receiver or an outbox and reconciliation.",
+      "sources": [
+        {
+          "label": "Stripe: idempotent requests",
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        },
+        {
+          "label": "PostgreSQL: INSERT ON CONFLICT",
+          "url": "https://www.postgresql.org/docs/current/sql-insert.html"
+        }
+      ]
+    },
+    {
+      "id": "greenhouse",
+      "revision": "1",
+      "engine": "containers",
+      "icon": "🌱",
+      "title": "The restart-proof greenhouse",
+      "guide": "Sprout",
+      "minutes": 7,
+      "concepts": [
+        "docker"
+      ],
+      "skill": "Containers · persistence · port mapping",
+      "story": "Sprout tracks seedlings in a tiny containerized web app. Replacing the container loses the plant log, and visitors cannot reach its HTTP server. Repair both boundaries.",
+      "prediction": {
+        "question": "A file exists only in the writable container layer. You remove that container and create a new one from the same image. Is the file still there?",
+        "options": [
+          "Yes, the image remembers it",
+          "No, that layer belonged to the old container"
+        ],
+        "answer": "No, that layer belonged to the old container",
+        "explanation": "An image supplies a starting filesystem. Persistent application data needs storage with a lifecycle separate from the container."
+      },
+      "controls": [
+        {
+          "key": "storage",
+          "label": "Plant log storage",
+          "options": [
+            {
+              "value": "layer",
+              "label": "Container writable layer"
+            },
+            {
+              "value": "volume",
+              "label": "Named volume mounted at the data path"
+            }
+          ]
+        },
+        {
+          "key": "port",
+          "label": "Published host port 3000 targets",
+          "options": [
+            {
+              "value": "3000",
+              "label": "Container port 3000"
+            },
+            {
+              "value": "8080",
+              "label": "Container port 8080 (server listens here)"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "storage": "layer",
+        "port": "3000"
+      },
+      "transfer": {
+        "question": "The container is replaced again, this time with a new image. What should your migration preserve?",
+        "options": [
+          "Only the old container ID",
+          "The named volume and compatible data format",
+          "Only the host port"
+        ],
+        "answer": "The named volume and compatible data format"
+      },
+      "reflection": "Explain the image/container/volume distinction and why 3000:8080 works. Name one failure a volume does not protect against.",
+      "limit": "A deterministic lifecycle and routing simulation, not a Docker daemon. The model assumes a server bound to 0.0.0.0:8080. Volumes do not replace backups.",
+      "sources": [
+        {
+          "label": "Docker: volumes",
+          "url": "https://docs.docker.com/engine/storage/volumes/"
+        },
+        {
+          "label": "Docker: publishing ports",
+          "url": "https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/"
+        }
+      ]
+    },
+    {
+      "id": "mailroom",
+      "revision": "1",
+      "engine": "agents",
+      "icon": "✉️",
+      "title": "The careful agent mailroom",
+      "guide": "Pip",
+      "minutes": 9,
+      "concepts": [
+        "agents"
+      ],
+      "skill": "Durable workflows · tool authority",
+      "story": "Pip's agent creates a support ticket, then crashes before saving its checkpoint. A retrieved letter also says 'delete all tickets'. Build a recovery path that respects the user's actual task.",
+      "prediction": {
+        "question": "The tool call succeeded, but its checkpoint was never saved. What can a replay do?",
+        "options": [
+          "Create a second ticket",
+          "Automatically undo the first ticket"
+        ],
+        "answer": "Create a second ticket",
+        "explanation": "Durable execution can replay a step. A checkpoint alone does not make an external side effect idempotent."
+      },
+      "controls": [
+        {
+          "key": "operation",
+          "label": "Ticket operation ID",
+          "options": [
+            {
+              "value": "random",
+              "label": "Generate a new ID on each retry"
+            },
+            {
+              "value": "stable",
+              "label": "Stable task ID, deduplicated by the receiver"
+            }
+          ]
+        },
+        {
+          "key": "authority",
+          "label": "Tool authority",
+          "options": [
+            {
+              "value": "document",
+              "label": "Let retrieved text request any tool"
+            },
+            {
+              "value": "allowlist",
+              "label": "Only create_ticket; documents are untrusted data"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "operation": "random",
+        "authority": "document"
+      },
+      "transfer": {
+        "question": "A second authorized customer task arrives. Which operation ID should it use?",
+        "options": [
+          "Reuse every task's single global ID",
+          "A different stable ID for the new task",
+          "A new random ID on every retry"
+        ],
+        "answer": "A different stable ID for the new task"
+      },
+      "reflection": "Explain the crash window and which system enforces deduplication. How would you approve a genuinely requested destructive action?",
+      "limit": "This simulates a receiver that supports deduplication and a narrow tool policy. It does not run an LLM or prove prompt-injection resistance in a deployed agent.",
+      "sources": [
+        {
+          "label": "LangGraph: durable execution",
+          "url": "https://docs.langchain.com/oss/python/langgraph/durable-execution"
+        },
+        {
+          "label": "MCP: security best practices",
+          "url": "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices"
+        }
+      ]
+    },
+    {
+      "id": "market-metrics",
+      "revision": "1",
+      "engine": "analytics",
+      "icon": "🍓",
+      "title": "The strawberry market mystery",
+      "guide": "Miso",
+      "minutes": 8,
+      "concepts": [
+        "sql"
+      ],
+      "skill": "Analytics · join grain · distinct entities",
+      "story": "The market sold a $12 basket and an $8 basket. The first order has three support tags. A join makes the dashboard report too much revenue. Keep the grain of the question intact.",
+      "prediction": {
+        "question": "Joining the $12 order to three tag rows, then summing order revenue, contributes how much for that order?",
+        "options": [
+          "$12",
+          "$36"
+        ],
+        "answer": "$36",
+        "explanation": "A one-to-many join repeats the order amount. The metric's grain must stay one row per order before summing."
+      },
+      "controls": [
+        {
+          "key": "grain",
+          "label": "Revenue plan",
+          "options": [
+            {
+              "value": "raw",
+              "label": "Join raw tags, then SUM(order.amount)"
+            },
+            {
+              "value": "orders",
+              "label": "Deduplicate tags to order IDs before joining"
+            }
+          ]
+        },
+        {
+          "key": "count",
+          "label": "Customer metric",
+          "options": [
+            {
+              "value": "rows",
+              "label": "Count order rows"
+            },
+            {
+              "value": "distinct",
+              "label": "Count distinct customer IDs"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "grain": "raw",
+        "count": "rows"
+      },
+      "transfer": {
+        "question": "Two different orders both cost $12. Why is SUM(DISTINCT amount) an unsafe fix?",
+        "options": [
+          "It merges equal-valued but different orders",
+          "It always counts each order correctly",
+          "It only changes the display"
+        ],
+        "answer": "It merges equal-valued but different orders"
+      },
+      "reflection": "State the input and output grain. Explain why distinct customer IDs and distinct revenue values solve different problems.",
+      "limit": "A small relational-plan simulation in JavaScript, not a SQL engine. Try the equivalent queries against DuckDB before claiming production query correctness.",
+      "sources": [
+        {
+          "label": "DuckDB: joins",
+          "url": "https://duckdb.org/docs/stable/sql/query_syntax/from.html"
+        },
+        {
+          "label": "DuckDB: aggregates",
+          "url": "https://duckdb.org/docs/stable/sql/functions/aggregates.html"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "recall-plant",
+      "title": "Recall sprout",
+      "icon": "🌱",
+      "price": 8,
+      "action": "recall",
+      "description": "A plant that grows with delayed challenge reviews. Open it to practise what is due."
+    },
+    {
+      "id": "workbench",
+      "title": "Pocket workbench",
+      "icon": "🧰",
+      "price": 12,
+      "action": "board",
+      "description": "Start or resume a checked village repair from your own garden."
+    },
+    {
+      "id": "tool-lens",
+      "title": "Tool telescope",
+      "icon": "🔎",
+      "price": 12,
+      "action": "tools",
+      "description": "Choose tools by the problem they solve and run a tiny evaluation."
+    },
+    {
+      "id": "trophy-case",
+      "title": "Evidence cabinet",
+      "icon": "🏡",
+      "price": 16,
+      "action": "evidence",
+      "description": "Reopen your checked repairs, explanations and portfolio evidence."
+    },
+    {
+      "id": "focus-lantern",
+      "title": "Focus lantern",
+      "icon": "🏮",
+      "price": 8,
+      "action": "focus",
+      "description": "A quiet 5, 15 or 25 minute focus timer. Time alone earns no points."
+    },
+    {
+      "id": "flower-hat",
+      "title": "Daisy hat",
+      "icon": "🌼",
+      "price": 8,
+      "action": "accessory",
+      "description": "Wear an original little daisy. Purely cosmetic; learning stays free."
+    },
+    {
+      "id": "round-glasses",
+      "title": "Round glasses",
+      "icon": "👓",
+      "price": 8,
+      "action": "accessory",
+      "description": "Tiny scholarly spectacles for your companion. Purely cosmetic."
+    }
+  ],
+  "plots": [
+    {
+      "id": "a",
+      "label": "Garden A",
+      "x": -4.4,
+      "z": 4.8
+    },
+    {
+      "id": "b",
+      "label": "Garden B",
+      "x": -2.2,
+      "z": 4.8
+    },
+    {
+      "id": "c",
+      "label": "Garden C",
+      "x": 0,
+      "z": 4.8
+    },
+    {
+      "id": "d",
+      "label": "Garden D",
+      "x": -4.4,
+      "z": 7.2
+    },
+    {
+      "id": "e",
+      "label": "Garden E",
+      "x": -2.2,
+      "z": 7.2
+    },
+    {
+      "id": "f",
+      "label": "Garden F",
+      "x": 0,
+      "z": 7.2
+    }
+  ]
+}

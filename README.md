@@ -8,6 +8,14 @@ A React + TypeScript discovery and learning app paired with a Three.js explorati
 
 The public feed is scheduled every 3 hours through GitHub Actions. Actual runs can be delayed. The UI shows collection timestamps and per-source health. Star growth needs a real baseline, so it starts pending. Private progress is local and does not sync between devices.
 
+## A useful little village
+
+[Play the bakery repair](https://frdyli.github.io/little-orbit-house/play/?quest=bakery) · [Design review and inspirations](docs/playful-learning-design.md)
+
+Help four neighbours with retries, Docker persistence, agent recovery and analytics joins. Predict, repair, run deterministic fixtures and keep your explanation in the existing learning log. Earn usable furniture, place and rotate it, and return for delayed recall. Choose an original capybara, bunny or cat. The market uses local earned seeds, with no payments or multiplayer trading.
+
+Discovery now leads with goal-matched use cases, tradeoffs and a concrete trial. Compare up to three tools and keep a private assess/trial/adopt/hold decision in your journal. Stars remain an interest signal, not verified users or corporate approval.
+
 ## Run locally
 
 ```sh
@@ -43,6 +51,7 @@ python -m unittest discover -s tests -v
 # after building, with Playwright + Chromium installed:
 python tests/browser_smoke.py
 python tests/learning_browser.py
+python tests/village_browser.py
 node scripts/standalone-world.mjs
 python tests/world_browser.py
 ```

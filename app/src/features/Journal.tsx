@@ -3,13 +3,15 @@ import { learningLogMarkdown,sourceActivity,startEntry } from '../domain/learnin
 import { sourceURL } from '../lib';
 import type { Data,Item } from '../types';
 import type { Store } from '../ui';
-import { Empty,Heading } from '../ui';
+import { Dialog,Empty,Heading } from '../ui';
+import { ToolUseCase } from './ToolNotebook';
 export function Journal({ data, store }: {
   data: Data;
   store: Store;
 }) {
   const [tab, setTab] = useState('all'), [query, setQuery] = useState(''), [title, setTitle] = useState(''), [url, setUrl] = useState(''), [goal, setGoal] = useState(''), [message, setMessage] = useState('');
   const entries = Object.values(store.progress.journal);
+  const [trialItem,setTrialItem]=useState<Item|null>(null);
   const now = Date.now(), due = entries.filter(e => Date.parse(e.review.due) <= now);
   const visible = entries.filter(e => (tab !== 'due' || Date.parse(e.review.due) <= now) && (tab !== 'week' || Date.parse(e.updatedAt) >= now - 7 * 86400000) && `${e.title} ${e.notes} ${e.evidence}`.toLowerCase().includes(query.toLowerCase())).sort((a, b) => tab === 'due' ? a.review.due.localeCompare(b.review.due) : b.updatedAt.localeCompare(a.updatedAt));
   function add() {
@@ -74,7 +76,10 @@ export function Journal({ data, store }: {
         <a href={'#studio/' + encodeURIComponent(e.id)}>Continue learning →</a>
         <button className="text-button" onClick={() => { store.update({ draft: { title: e.title, problem: 'Learning goal: ' + e.activity.build, design: e.notes, validation: e.evidence, results: 'Self-reported status: ' + e.status + '\nSource revision: ' + e.revision, next: e.activity.recall } }); location.hash = 'portfolio'; }}>Draft a case study ↗</button>
       </div>
-    </article>)}</div>}<section className="card space-top">
+    </article>)}</div>}
+    {Object.keys(store.progress.toolTrials||{}).length>0&&<section className="space-top"><div className="section-title"><div><span className="eyebrow">DECISIONS YOU CAN REVISIT</span><h2>My tool trials</h2></div></div><div className="two-grid">{Object.values(store.progress.toolTrials||{}).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).map(t=><article className="card" key={t.url}><span className="pill">My decision: {t.decision}</span><h3>{t.title}</h3><p>{t.problem}</p><p>{t.result||'Trial evidence is still pending.'}</p><button className="text-button" onClick={()=>setTrialItem(data.items.find(i=>i.url===t.url)||{id:t.url,title:t.title,url:t.url,description:t.problem,category:'My tool trials',stars:t.snapshot.stars,license:t.snapshot.license,checked_at:t.snapshot.checkedAt})}>Revisit my decision →</button></article>)}</div></section>}
+    {trialItem&&<Dialog title={trialItem.title} close={()=>setTrialItem(null)}><ToolUseCase item={trialItem} store={store}/></Dialog>}
+    <section className="card space-top">
       <span className="eyebrow">YOUR CURIOSITY CAN GO BEYOND THIS CATALOGUE</span>
       <h2>Add your own learning source.</h2>
       <p>A programming language, a technical talk or a hobby guide can use the same explain → build → recall loop. This adds a private entry, not a public source.</p>
