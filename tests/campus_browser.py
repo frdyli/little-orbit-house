@@ -18,16 +18,18 @@ with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,args=['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
  page=browser.new_page(viewport={'width':1440,'height':1050});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  try:
-  page.goto(base+'/#library');page.get_by_label('Import textbook').wait_for()
+  page.goto(base+'/#library');expect(page.get_by_label('Import textbook')).to_be_enabled()
   page.get_by_label('Import textbook').set_input_files({'name':'My SWE chapter.md','mimeType':'text/markdown','buffer':b'# Atomic requests\n\nIdempotency ensures repeated delivery applies a business operation only once.\n\n# Containers\n\nPersistence separates useful application data from the lifecycle of a replaceable container.'})
   expect(page.locator('.source-reader')).to_contain_text('Atomic requests')
   page.get_by_label('Book shelf',exact=True).fill('Work / SWE')
   page.get_by_label('My source notes',exact=True).fill('Keep the business key stable across retries.')
   page.get_by_label('Approve source card').first.check()
+  expect(page.locator('.library-save-state')).to_have_text('Saved on this device')
   page.reload();page.get_by_role('button',name='My SWE chapter',exact=False).click()
   expect(page.get_by_label('My source notes',exact=True)).to_have_value('Keep the business key stable across retries.')
+  expect(page.get_by_label('Approve source card').first).to_be_checked()
   with page.expect_download() as d:page.get_by_role('button',name='Export library backup',exact=True).click()
-  backup=Path(d.value.path()).read_text();assert json.loads(backup)['books'][0]['shelf']=='Work / SWE'
+  backup=Path(d.value.path()).read_text();assert json.loads(backup)['books'][0]['shelf']=='Work / SWE';assert json.loads(backup)['books'][0]['cards'][0]['approved'] is True
   page.screenshot(path='test-results/town-private-library.png',full_page=True)
   page.get_by_label('Import textbook').set_input_files({'name':'Own textbook.pdf','mimeType':'application/pdf','buffer':pdf_fixture()})
   expect(page.locator('.source-text')).to_contain_text('Idempotency keeps',timeout=30000)
@@ -36,7 +38,8 @@ with sync_playwright() as p:
   expect(page.get_by_role('status')).to_contain_text('FSRS review saved')
   # A fresh visitor restores private text/cards, without using any public data endpoint.
   other=browser.new_context().new_page();other.goto(base+'/#library');other.get_by_label('Restore library backup').set_input_files({'name':'library.json','mimeType':'application/json','buffer':backup.encode()})
-  expect(other.get_by_role('button',name='My SWE chapter',exact=False)).to_be_visible();other.close()
+  expect(other.get_by_role('button',name='My SWE chapter',exact=False)).to_be_visible();expect(other.locator('.library-save-state')).to_have_text('Saved on this device')
+  other.reload();expect(other.get_by_role('button',name='My SWE chapter',exact=False)).to_be_visible();other.close()
   page.goto(base+'/#labs/dedupe');page.get_by_role('button',name='Run code & tests').click()
   expect(page.locator('.fixture-results .fail').first).to_be_visible(timeout=15000)
   page.get_by_label('Code editor',exact=True).fill(labs['dedupe']['solution']);page.get_by_role('button',name='Run code & tests').click()
