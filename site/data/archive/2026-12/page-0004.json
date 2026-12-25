@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "month": "2026-12",
+  "items": [
+    {
+      "id": "fe10309f11f61b9b4dc6",
+      "title": "Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris",
+      "description": "Amazon Bedrock now offers Claude Haiku 5.5 through India geographic cross-Region inference in the Asia Pacific (Mumbai) and Asia Pacific (Hyderabad) Regions. With India geographic cross-Region inference, inference requests are processed within India, helping customers in regulated industries and the public sector meet data residency requirements. Claude Haiku 5.5 is designed for fast, cost-effective performance in high-volume applications, including customer service, content moderation, data extraction, and multi-agent workflows. To learn more, see the Claude Haiku 5.5 model card and Regional availability by models . To get started, visit the Amazon Bedrock console .",
+      "category": "Infrastructure & cloud",
+      "kind": "Official feed",
+      "published_at": "2026-12-15T08:00:00+00:00",
+      "collected_at": "2026-12-16T07:18:50.346397+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "announcement",
+      "publisher": "AWS What is New",
+      "source_hash": "a15bdeb2cc55ba0a4e22be7f23834bf7104ec4d3fe3f7cb24ca337b470fc56df",
+      "first_observed": "2026-12-16T03:37:24.188400+00:00",
+      "last_observed": "2026-12-16T07:18:31.175248+00:00"
+    },
+    {
+      "id": "ffc6c4f4d609031ec51a",
+      "title": "agnogad/ohmyrust",
+      "url": "https://github.com/agnogad/ohmyrust",
+      "description": "AI coding agent skill & zero-dep CLI toolkit for Rust build caching, fast iteration, strict Clippy lints, GPU GUI (rune), and verified porting.",
+      "category": "Agents & workflows",
+      "kind": "Repository",
+      "published_at": "2026-12-05T20:30:32Z",
+      "collected_at": "2026-12-25T01:18:49.705863+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "repository",
+      "repo": "agnogad/ohmyrust",
+      "stars": 579,
+      "forks": 44,
+      "language": "Rust",
+      "topics": [
+        "agent-skill",
+        "antigravity",
+        "cargo",
+        "claude-code",
+        "clippy",
+        "codex",
+        "cursor",
+        "developer-tools",
+        "rust"
+      ],
+      "created_at": "2026-12-05T20:30:32Z",
+      "pushed_at": "2026-12-18T23:29:04Z",
+      "checked_at": "2026-12-25T01:18:14.500401+00:00",
+      "license": "MIT",
+      "archived": false,
+      "growth_24h": {
+        "stars": 1,
+        "hours": 23.88,
+        "from": "2026-12-24T01:25:24.882379+00:00",
+        "to": "2026-12-25T01:18:14.500401+00:00"
+      },
+      "growth_7d": {
+        "stars": 15,
+        "hours": 168.77,
+        "from": "2026-12-18T00:31:55.046660+00:00",
+        "to": "2026-12-25T01:18:14.500401+00:00"
+      },
+      "review_status": "metadata-only",
+      "default_branch": "main",
+      "source_hash": "ee96823f46ea3f16f10f0ea95780056bdb09001602cabc8e9ed738c7c550f0ee",
+      "first_observed": "2026-12-15T08:46:10.232294+00:00",
+      "last_observed": "2026-12-25T01:18:14.500401+00:00",
+      "inspection": {
+        "repository": "agnogad/ohmyrust",
+        "commit_sha": "78782d4efc517cc932921fc3313a1239f5812d09",
+        "pushed_at": "2026-12-18T23:29:04Z",
+        "checked_at": "2026-12-23T20:39:51.126917+00:00",
+        "status": "source-clues",
+        "files": [
+          {
+            "path": "README.md",
+            "url": "https://github.com/agnogad/ohmyrust/blob/78782d4efc517cc932921fc3313a1239f5812d09/README.md"
+          }
+        ],
+        "dependencies": [],
+        "scripts": {},
+        "entry_points": [],
+        "readme_excerpt": "Not a clippy replacement — a 10ms pre-compile AI-agent guardrail, anti-cheat linter, and TCB receipt layer. Stop coding agents from stacking conflicting wrappers, bloating ./target , cloning around the borrow checker, or shipping .unwrap() in production. Live Docs → · Install · Tool Matrix · CLI Tools · Benchmarks · Invariants · Layout Languages: English · Türkçe · Deutsch · Français · Español · 日本語 · 中文 --- ## Why `ohmyrust`? AI coding agents can write Rust that compiles—yet still burn context and disk on slow rebuilds, conflicting `RUSTC_WRAPPER` configs, `tokio` executor stalls, and brittle",
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+      }
+    }
+  ]
+}
