@@ -3,6 +3,23 @@
   "month": "2026-12",
   "items": [
     {
+      "id": "f823ce0012598399029b",
+      "title": "duckdb/duckdb · DuckDB v2.0.1 Bugfix Release",
+      "url": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1",
+      "description": "This is a bug fix release for various issues discovered after we released v2.0.0. Please also refer to the announcement blog post: https://duckdb.org/2026/11/20/announcing-duckdb-201.html ## What's Changed * Merge Rust extension CI groups by @smvv in https://github.com/duckdb/duckdb/pull/27600 * Print the profiler's trailing blank line through the renderer's print sink by @h4nsmuller in https://github.com/duckdb/duckdb/pull/27604 * Fix StagedUpload.yml by @lnkuiper in https://github.com/duckdb/duckdb/pull/27610 * Fix StagedUpload.yml by @lnkuiper in https://github.com/duckdb/duckdb/pull/27612 * Run more release checks on non-main branch by @smvv in https://github.com/duckdb/duckdb/pull/27548 * Fix appending chunks larger than the vector size that need a cast by @iremcaginyurtturk in https://github.com/duckdb/duckdb/pull/27665 * Backport l",
+      "category": "Data & databases",
+      "kind": "GitHub release",
+      "published_at": "2026-11-20T13:34:16Z",
+      "collected_at": "2026-12-26T09:51:35.479637+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "release",
+      "repo": "duckdb/duckdb",
+      "source_hash": "fb25f6df3b222d480c725b090474bbc5f38a41459829d74c9087a2c5026bacf4",
+      "first_observed": "2026-12-15T08:45:48.933815+00:00",
+      "last_observed": "2026-12-26T09:51:30.261314+00:00"
+    },
+    {
       "id": "fa69651be4e5a50649e7",
       "title": "crispens/fanqiecli",
       "url": "https://github.com/crispens/fanqiecli",
@@ -10,12 +27,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-13T13:25:49Z",
-      "collected_at": "2026-12-26T01:08:57.880842+00:00",
+      "collected_at": "2026-12-26T09:52:09.183236+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "crispens/fanqiecli",
-      "stars": 966,
+      "stars": 967,
       "forks": 108,
       "language": "PowerShell",
       "topics": [
@@ -33,21 +50,21 @@
         "fanqie-cli"
       ],
       "created_at": "2026-12-13T13:25:49Z",
-      "pushed_at": "2026-12-21T03:37:32Z",
-      "checked_at": "2026-12-26T01:08:17.045582+00:00",
+      "pushed_at": "2026-12-26T09:16:07Z",
+      "checked_at": "2026-12-26T09:51:30.261314+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 58,
-        "hours": 23.83,
-        "from": "2026-12-25T01:18:14.500401+00:00",
-        "to": "2026-12-26T01:08:17.045582+00:00"
+        "stars": 19,
+        "hours": 23.43,
+        "from": "2026-12-25T10:25:44.552374+00:00",
+        "to": "2026-12-26T09:51:30.261314+00:00"
       },
       "growth_7d": {
-        "stars": 394,
-        "hours": 133.01,
+        "stars": 395,
+        "hours": 141.73,
         "from": "2026-12-20T12:07:31.045412+00:00",
-        "to": "2026-12-26T01:08:17.045582+00:00"
+        "to": "2026-12-26T09:51:30.261314+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -72,7 +89,7 @@
       },
       "source_hash": "d20e69d8576d846bc0a962f24abefe208832e55d7463fe382a491c00a47d0b91",
       "first_observed": "2026-12-20T12:07:31.045412+00:00",
-      "last_observed": "2026-12-26T01:08:17.045582+00:00"
+      "last_observed": "2026-12-26T09:51:30.261314+00:00"
     },
     {
       "id": "faaee551eed15c842eb8",
@@ -99,14 +116,14 @@
       "category": "RL & decision-making",
       "kind": "GitHub release",
       "published_at": "2026-10-05T11:01:32Z",
-      "collected_at": "2026-12-26T01:08:23.790653+00:00",
+      "collected_at": "2026-12-26T09:51:37.008903+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "Farama-Foundation/Gymnasium",
       "source_hash": "40e3f0f98cccf77cb5a1ddf464421db144540dc1d09f799ff00da436b11af966",
       "first_observed": "2026-12-15T08:45:50.233583+00:00",
-      "last_observed": "2026-12-26T01:08:17.045582+00:00"
+      "last_observed": "2026-12-26T09:51:30.261314+00:00"
     },
     {
       "id": "fc18b20fd2f4d30fbfdd",
@@ -116,13 +133,13 @@
       "category": "Coding & devtools",
       "kind": "Repository",
       "published_at": "2013-01-18T18:10:57Z",
-      "collected_at": "2026-12-26T01:08:57.888744+00:00",
+      "collected_at": "2026-12-26T09:52:09.191084+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "moby/moby",
-      "stars": 72495,
-      "forks": 19193,
+      "stars": 72504,
+      "forks": 19192,
       "language": "Go",
       "topics": [
         "containers",
@@ -132,26 +149,26 @@
       ],
       "created_at": "2013-01-18T18:10:57Z",
       "pushed_at": "2026-12-25T22:03:05Z",
-      "checked_at": "2026-12-26T01:08:17.045582+00:00",
+      "checked_at": "2026-12-26T09:51:30.261314+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": {
         "stars": 15,
-        "hours": 23.83,
-        "from": "2026-12-25T01:18:14.500401+00:00",
-        "to": "2026-12-26T01:08:17.045582+00:00"
+        "hours": 23.43,
+        "from": "2026-12-25T10:25:44.552374+00:00",
+        "to": "2026-12-26T09:51:30.261314+00:00"
       },
       "growth_7d": {
-        "stars": 92,
-        "hours": 171.21,
-        "from": "2026-12-18T21:55:56.564721+00:00",
-        "to": "2026-12-26T01:08:17.045582+00:00"
+        "stars": 98,
+        "hours": 165.88,
+        "from": "2026-12-19T11:58:28.339910+00:00",
+        "to": "2026-12-26T09:51:30.261314+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "master",
       "source_hash": "e255dadb09191736752e35d3b67627f10fad2b3ece9cfe668eb9090bd52898ba",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-26T01:08:17.045582+00:00",
+      "last_observed": "2026-12-26T09:51:30.261314+00:00",
       "inspection": {
         "repository": "moby/moby",
         "commit_sha": "a59bf47e8f118800c6bb0b71b5e7872f64f5da6b",
@@ -214,13 +231,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2023-05-23T15:04:08Z",
-      "collected_at": "2026-12-26T01:08:57.888440+00:00",
+      "collected_at": "2026-12-26T09:52:09.190775+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "vercel/ai",
       "stars": 28732,
-      "forks": 6053,
+      "forks": 6058,
       "language": "TypeScript",
       "topics": [
         "anthropic",
@@ -238,26 +255,26 @@
       ],
       "created_at": "2023-05-23T15:04:08Z",
       "pushed_at": "2026-12-25T16:26:44Z",
-      "checked_at": "2026-12-26T01:08:17.045582+00:00",
+      "checked_at": "2026-12-26T09:51:30.261314+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 9,
-        "hours": 23.83,
-        "from": "2026-12-25T01:18:14.500401+00:00",
-        "to": "2026-12-26T01:08:17.045582+00:00"
+        "stars": 4,
+        "hours": 23.43,
+        "from": "2026-12-25T10:25:44.552374+00:00",
+        "to": "2026-12-26T09:51:30.261314+00:00"
       },
       "growth_7d": {
-        "stars": 91,
-        "hours": 171.21,
-        "from": "2026-12-18T21:55:56.564721+00:00",
-        "to": "2026-12-26T01:08:17.045582+00:00"
+        "stars": 89,
+        "hours": 165.88,
+        "from": "2026-12-19T11:58:28.339910+00:00",
+        "to": "2026-12-26T09:51:30.261314+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "b02c8aff599f25a2b1fe55b6bbe5a7a5b8b9212c15e2a710d1c0e9639e8cf7d6",
       "first_observed": "2026-12-15T08:46:10.235843+00:00",
-      "last_observed": "2026-12-26T01:08:17.045582+00:00",
+      "last_observed": "2026-12-26T09:51:30.261314+00:00",
       "inspection": {
         "repository": "vercel/ai",
         "commit_sha": "a6c12c72f1161199639cee30df28d2ded9941fe2",
@@ -312,7 +329,7 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-05T20:30:32Z",
-      "collected_at": "2026-12-26T01:08:57.882532+00:00",
+      "collected_at": "2026-12-26T09:52:09.184814+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
@@ -333,26 +350,26 @@
       ],
       "created_at": "2026-12-05T20:30:32Z",
       "pushed_at": "2026-12-18T23:29:04Z",
-      "checked_at": "2026-12-26T01:08:17.045582+00:00",
+      "checked_at": "2026-12-26T09:51:30.261314+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 0,
-        "hours": 23.83,
-        "from": "2026-12-25T01:18:14.500401+00:00",
-        "to": "2026-12-26T01:08:17.045582+00:00"
+        "stars": -1,
+        "hours": 23.43,
+        "from": "2026-12-25T10:25:44.552374+00:00",
+        "to": "2026-12-26T09:51:30.261314+00:00"
       },
       "growth_7d": {
-        "stars": 12,
-        "hours": 171.21,
-        "from": "2026-12-18T21:55:56.564721+00:00",
-        "to": "2026-12-26T01:08:17.045582+00:00"
+        "stars": 10,
+        "hours": 165.88,
+        "from": "2026-12-19T11:58:28.339910+00:00",
+        "to": "2026-12-26T09:51:30.261314+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "ee96823f46ea3f16f10f0ea95780056bdb09001602cabc8e9ed738c7c550f0ee",
       "first_observed": "2026-12-15T08:46:10.232294+00:00",
-      "last_observed": "2026-12-26T01:08:17.045582+00:00",
+      "last_observed": "2026-12-26T09:51:30.261314+00:00",
       "inspection": {
         "repository": "agnogad/ohmyrust",
         "commit_sha": "78782d4efc517cc932921fc3313a1239f5812d09",
