@@ -3,6 +3,40 @@
   "month": "2026-12",
   "items": [
     {
+      "id": "f6ededc1f32da3900b7b",
+      "title": "GitHub availability report: November 2026",
+      "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026",
+      "description": "In November, we experienced five incidents that resulted in degraded performance across GitHub services. The post GitHub availability report: November 2026 appeared first on The GitHub Blog .",
+      "category": "Coding & devtools",
+      "kind": "Official feed",
+      "published_at": "2026-12-10T01:36:41+00:00",
+      "collected_at": "2026-12-27T13:09:26.378580+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "announcement",
+      "publisher": "GitHub engineering",
+      "source_hash": "95b30b35d122df857015267904e8da61b7d6f658820024065c5279a39fd5580b",
+      "first_observed": "2026-12-15T08:45:55.101856+00:00",
+      "last_observed": "2026-12-27T13:09:13.080346+00:00"
+    },
+    {
+      "id": "f70619603c0a936bf4a4",
+      "title": "12 years of the GitHub Security Bug Bounty program",
+      "url": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program",
+      "description": "2026 was a year of change for our bug bounty program. From our highest bounty ever to a restructured program built around the researchers we work with most, here's a look back at what we accomplished together. The post 12 years of the GitHub Security Bug Bounty program appeared first on The GitHub Blog .",
+      "category": "Coding & devtools",
+      "kind": "Official feed",
+      "published_at": "2026-12-09T17:01:50+00:00",
+      "collected_at": "2026-12-22T06:41:05.593827+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "announcement",
+      "publisher": "GitHub engineering",
+      "source_hash": "5333305466509515b11742d8c906503cac51e8acfd509564c0c6183e5d7a2aed",
+      "first_observed": "2026-12-15T08:45:55.101971+00:00",
+      "last_observed": "2026-12-22T06:40:52.846478+00:00"
+    },
+    {
       "id": "f72d1d40936600152823",
       "title": "3 Gemini holiday trends — and prompts to try",
       "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026",
@@ -27,12 +61,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-02-24T22:01:00Z",
-      "collected_at": "2026-12-27T05:39:49.158582+00:00",
+      "collected_at": "2026-12-27T13:09:49.277343+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "DeusData/codebase-memory-mcp",
-      "stars": 50396,
+      "stars": 50404,
       "forks": 4194,
       "language": "C",
       "topics": [
@@ -51,20 +85,20 @@
       ],
       "created_at": "2026-02-24T22:01:00Z",
       "pushed_at": "2026-12-26T05:43:31Z",
-      "checked_at": "2026-12-27T05:39:10.737444+00:00",
+      "checked_at": "2026-12-27T13:09:13.080346+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 11,
-        "hours": 19.79,
+        "stars": 19,
+        "hours": 27.3,
         "from": "2026-12-26T09:51:30.261314+00:00",
-        "to": "2026-12-27T05:39:10.737444+00:00"
+        "to": "2026-12-27T13:09:13.080346+00:00"
       },
       "growth_7d": {
         "stars": 215,
-        "hours": 168.73,
-        "from": "2026-12-20T04:55:27.622715+00:00",
-        "to": "2026-12-27T05:39:10.737444+00:00"
+        "hours": 169.03,
+        "from": "2026-12-20T12:07:31.045412+00:00",
+        "to": "2026-12-27T13:09:13.080346+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -84,7 +118,7 @@
       },
       "source_hash": "c78bfd8d96ad378cde003c79a4c668b31d2abcf88cb89d7a4029a7f798cad2d4",
       "first_observed": "2026-12-19T05:05:07.459925+00:00",
-      "last_observed": "2026-12-27T05:39:10.737444+00:00"
+      "last_observed": "2026-12-27T13:09:13.080346+00:00"
     },
     {
       "id": "f77a7c3fdf9ceeb9a8ce",
@@ -111,14 +145,14 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-08T14:00:00+00:00",
-      "collected_at": "2026-12-27T05:39:26.974600+00:00",
+      "collected_at": "2026-12-27T13:09:27.182616+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Docker blog",
       "source_hash": "e19bcc4e825de31aa1ed08edf68e24be95c567dc1e3870710d33ae0d65e49613",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-27T05:39:10.737444+00:00"
+      "last_observed": "2026-12-27T13:09:13.080346+00:00"
     },
     {
       "id": "f7fb7d70e0ff6a4e7a73",
@@ -128,13 +162,13 @@
       "category": "Skills & MCP",
       "kind": "Repository",
       "published_at": "2024-09-24T20:45:31Z",
-      "collected_at": "2026-12-27T05:39:49.166260+00:00",
+      "collected_at": "2026-12-27T13:09:49.284254+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "modelcontextprotocol/typescript-sdk",
-      "stars": 13999,
-      "forks": 2566,
+      "stars": 14002,
+      "forks": 2567,
       "language": "TypeScript",
       "topics": [
         "mcp",
@@ -144,26 +178,26 @@
       ],
       "created_at": "2024-09-24T20:45:31Z",
       "pushed_at": "2026-12-24T16:11:01Z",
-      "checked_at": "2026-12-27T05:39:10.737444+00:00",
+      "checked_at": "2026-12-27T13:09:13.080346+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 5,
-        "hours": 19.79,
+        "stars": 8,
+        "hours": 27.3,
         "from": "2026-12-26T09:51:30.261314+00:00",
-        "to": "2026-12-27T05:39:10.737444+00:00"
+        "to": "2026-12-27T13:09:13.080346+00:00"
       },
       "growth_7d": {
         "stars": 51,
-        "hours": 168.73,
-        "from": "2026-12-20T04:55:27.622715+00:00",
-        "to": "2026-12-27T05:39:10.737444+00:00"
+        "hours": 169.03,
+        "from": "2026-12-20T12:07:31.045412+00:00",
+        "to": "2026-12-27T13:09:13.080346+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "e0a6e7519f0ffdc11af2a1d27b1e9afcac3ce9d2e95cbbf5f5e0468e2aca6ee6",
       "first_observed": "2026-12-15T08:46:10.235879+00:00",
-      "last_observed": "2026-12-27T05:39:10.737444+00:00",
+      "last_observed": "2026-12-27T13:09:13.080346+00:00",
       "inspection": {
         "repository": "modelcontextprotocol/typescript-sdk",
         "commit_sha": "be37b5cdb5842d3ba256162956489f1fdc06ab3a",
@@ -205,14 +239,14 @@
       "category": "Data & databases",
       "kind": "GitHub release",
       "published_at": "2026-11-20T13:34:16Z",
-      "collected_at": "2026-12-27T05:39:15.259328+00:00",
+      "collected_at": "2026-12-27T13:09:16.914396+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "duckdb/duckdb",
       "source_hash": "fb25f6df3b222d480c725b090474bbc5f38a41459829d74c9087a2c5026bacf4",
       "first_observed": "2026-12-15T08:45:48.933815+00:00",
-      "last_observed": "2026-12-27T05:39:10.737444+00:00"
+      "last_observed": "2026-12-27T13:09:13.080346+00:00"
     },
     {
       "id": "fa69651be4e5a50649e7",
@@ -222,13 +256,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-13T13:25:49Z",
-      "collected_at": "2026-12-27T05:39:49.155129+00:00",
+      "collected_at": "2026-12-27T13:09:49.274244+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "crispens/fanqiecli",
-      "stars": 971,
-      "forks": 108,
+      "stars": 974,
+      "forks": 109,
       "language": "PowerShell",
       "topics": [
         "agent-skill",
@@ -246,20 +280,20 @@
       ],
       "created_at": "2026-12-13T13:25:49Z",
       "pushed_at": "2026-12-26T14:27:07Z",
-      "checked_at": "2026-12-27T05:39:10.737444+00:00",
+      "checked_at": "2026-12-27T13:09:13.080346+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 4,
-        "hours": 19.79,
+        "stars": 7,
+        "hours": 27.3,
         "from": "2026-12-26T09:51:30.261314+00:00",
-        "to": "2026-12-27T05:39:10.737444+00:00"
+        "to": "2026-12-27T13:09:13.080346+00:00"
       },
       "growth_7d": {
-        "stars": 399,
-        "hours": 161.53,
+        "stars": 402,
+        "hours": 169.03,
         "from": "2026-12-20T12:07:31.045412+00:00",
-        "to": "2026-12-27T05:39:10.737444+00:00"
+        "to": "2026-12-27T13:09:13.080346+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -283,7 +317,7 @@
       },
       "source_hash": "d20e69d8576d846bc0a962f24abefe208832e55d7463fe382a491c00a47d0b91",
       "first_observed": "2026-12-20T12:07:31.045412+00:00",
-      "last_observed": "2026-12-27T05:39:10.737444+00:00"
+      "last_observed": "2026-12-27T13:09:13.080346+00:00"
     },
     {
       "id": "faaee551eed15c842eb8",
@@ -310,14 +344,14 @@
       "category": "RL & decision-making",
       "kind": "GitHub release",
       "published_at": "2026-10-05T11:01:32Z",
-      "collected_at": "2026-12-27T05:39:16.915506+00:00",
+      "collected_at": "2026-12-27T13:09:18.262951+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "Farama-Foundation/Gymnasium",
       "source_hash": "40e3f0f98cccf77cb5a1ddf464421db144540dc1d09f799ff00da436b11af966",
       "first_observed": "2026-12-15T08:45:50.233583+00:00",
-      "last_observed": "2026-12-27T05:39:10.737444+00:00"
+      "last_observed": "2026-12-27T13:09:13.080346+00:00"
     },
     {
       "id": "fc18b20fd2f4d30fbfdd",
@@ -327,13 +361,13 @@
       "category": "Coding & devtools",
       "kind": "Repository",
       "published_at": "2013-01-18T18:10:57Z",
-      "collected_at": "2026-12-27T05:39:49.166609+00:00",
+      "collected_at": "2026-12-27T13:09:49.284555+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "moby/moby",
-      "stars": 72520,
-      "forks": 19192,
+      "stars": 72523,
+      "forks": 19190,
       "language": "Go",
       "topics": [
         "containers",
@@ -343,26 +377,26 @@
       ],
       "created_at": "2013-01-18T18:10:57Z",
       "pushed_at": "2026-12-27T00:29:22Z",
-      "checked_at": "2026-12-27T05:39:10.737444+00:00",
+      "checked_at": "2026-12-27T13:09:13.080346+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": {
-        "stars": 16,
-        "hours": 19.79,
+        "stars": 19,
+        "hours": 27.3,
         "from": "2026-12-26T09:51:30.261314+00:00",
-        "to": "2026-12-27T05:39:10.737444+00:00"
+        "to": "2026-12-27T13:09:13.080346+00:00"
       },
       "growth_7d": {
-        "stars": 107,
-        "hours": 168.73,
-        "from": "2026-12-20T04:55:27.622715+00:00",
-        "to": "2026-12-27T05:39:10.737444+00:00"
+        "stars": 104,
+        "hours": 169.03,
+        "from": "2026-12-20T12:07:31.045412+00:00",
+        "to": "2026-12-27T13:09:13.080346+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "master",
       "source_hash": "e255dadb09191736752e35d3b67627f10fad2b3ece9cfe668eb9090bd52898ba",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-27T05:39:10.737444+00:00",
+      "last_observed": "2026-12-27T13:09:13.080346+00:00",
       "inspection": {
         "repository": "moby/moby",
         "commit_sha": "a59bf47e8f118800c6bb0b71b5e7872f64f5da6b",
@@ -425,13 +459,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2023-05-23T15:04:08Z",
-      "collected_at": "2026-12-27T05:39:49.166146+00:00",
+      "collected_at": "2026-12-27T13:09:49.284155+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "vercel/ai",
-      "stars": 28738,
-      "forks": 6071,
+      "stars": 28747,
+      "forks": 6076,
       "language": "TypeScript",
       "topics": [
         "anthropic",
@@ -448,27 +482,27 @@
         "svelte"
       ],
       "created_at": "2023-05-23T15:04:08Z",
-      "pushed_at": "2026-12-27T03:29:17Z",
-      "checked_at": "2026-12-27T05:39:10.737444+00:00",
+      "pushed_at": "2026-12-27T08:46:12Z",
+      "checked_at": "2026-12-27T13:09:13.080346+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 6,
-        "hours": 19.79,
+        "stars": 15,
+        "hours": 27.3,
         "from": "2026-12-26T09:51:30.261314+00:00",
-        "to": "2026-12-27T05:39:10.737444+00:00"
+        "to": "2026-12-27T13:09:13.080346+00:00"
       },
       "growth_7d": {
-        "stars": 83,
-        "hours": 168.73,
-        "from": "2026-12-20T04:55:27.622715+00:00",
-        "to": "2026-12-27T05:39:10.737444+00:00"
+        "stars": 90,
+        "hours": 169.03,
+        "from": "2026-12-20T12:07:31.045412+00:00",
+        "to": "2026-12-27T13:09:13.080346+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "b02c8aff599f25a2b1fe55b6bbe5a7a5b8b9212c15e2a710d1c0e9639e8cf7d6",
       "first_observed": "2026-12-15T08:46:10.235843+00:00",
-      "last_observed": "2026-12-27T05:39:10.737444+00:00",
+      "last_observed": "2026-12-27T13:09:13.080346+00:00",
       "inspection": {
         "repository": "vercel/ai",
         "commit_sha": "a6c12c72f1161199639cee30df28d2ded9941fe2",
