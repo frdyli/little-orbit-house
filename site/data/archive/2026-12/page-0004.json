@@ -3,6 +3,57 @@
   "month": "2026-12",
   "items": [
     {
+      "id": "f5256055691563a9b26a",
+      "title": "vercel/ai · ai@7.1.14",
+      "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.14",
+      "description": "### Patch Changes - 808ed47: refactor(ai): deduplicate provider and tool metadata handling in `toUIMessageChunk` - d4d07c1: perf(ai): decouple runtime schema validation from JSON Schema converters and drop `zodSchema()` wrapper on internal UI Mini validators, reducing `DefaultChatTransport` / `WebSocketChatTransport` browser bundles by ~38 KiB - 85e5691: fix(ai): avoid re-entrant `pipeTo` abort during early `fullStream` cancellation on Node.js 26.15.1+ - 94e47c0: fix(ai): prevent a circular import when loading `DefaultChatTransport` in webpack development builds and preserve asynchronous validation with classic Zod errors for UI messages and stream chunks - 74b142e: perf(ai): lazily initialize internal Zod Mini schemas, remove leaked Zod imports from `.d.ts`, and harden `uiMessageChunkSchema` with single-pass `normalizeJsonValue` - 81bdf5",
+      "category": "Coding & devtools",
+      "kind": "GitHub release",
+      "published_at": "2026-12-17T22:59:03Z",
+      "collected_at": "2026-12-18T09:30:26.509188+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "release",
+      "repo": "vercel/ai",
+      "source_hash": "d8df17dbe80a5eb3375bcd4f007db04661a52187058a852afea1b3b0d8096867",
+      "first_observed": "2026-12-18T00:31:55.046660+00:00",
+      "last_observed": "2026-12-18T09:30:15.670175+00:00"
+    },
+    {
+      "id": "f58d010746dbdb644e0b",
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
+      "description": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index. The post Copilot Fusion: #1 among coding agents, at one-third the cost appeared first on The GitHub Blog .",
+      "category": "Coding & devtools",
+      "kind": "Official feed",
+      "published_at": "2026-12-07T16:54:29+00:00",
+      "collected_at": "2026-12-21T15:06:55.480249+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "announcement",
+      "publisher": "GitHub engineering",
+      "source_hash": "441632c5b0597c62fc616821494d4fc68094a070ed1f303fa0793e7d1b425569",
+      "first_observed": "2026-12-15T08:45:55.102075+00:00",
+      "last_observed": "2026-12-21T15:06:43.192515+00:00"
+    },
+    {
+      "id": "f59e414e77972f253c2c",
+      "title": "Farama-Foundation/Gymnasium · v1.3.0",
+      "url": "https://github.com/Farama-Foundation/Gymnasium/releases/tag/v1.3.0",
+      "description": "# Gymnasium v1.3.0 This release brings a new Taxi environment version, a new `RepeatAction` wrapper, and a range of bug fixes across vector environments and wrappers. ## Core Changes * The `Taxi` environment has been updated to `v4` to correct the `is_rainy` implementation, which previously did not behave as documented by @pseudo-rnd-thoughts (https://github.com/Farama-Foundation/Gymnasium/pull/1561) * `pygame` has been replaced with [`pygame-ce`](https://pyga.me/), unlocking Python 3.14 compatibility. The drop-in replacement preserves the existing rendering behaviour by @mwydmuch (https://github.com/Farama-Foundation/Gymnasium/pull/1512) * Added `RepeatAction` wrapper that repeats a given action for a fixed number of steps, useful for frame-skipping and coarser control loops by @Lidang-Jiang (https://github.com/Farama-Foundation/Gymnasiu",
+      "category": "RL & decision-making",
+      "kind": "GitHub release",
+      "published_at": "2026-04-22T13:46:23Z",
+      "collected_at": "2026-12-27T19:42:56.273582+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "release",
+      "repo": "Farama-Foundation/Gymnasium",
+      "source_hash": "b10d970f87046377e975b89f7fd0c1bee0bb91673a22b460c689708091e5b30f",
+      "first_observed": "2026-12-15T08:45:50.233699+00:00",
+      "last_observed": "2026-12-27T19:42:50.601976+00:00"
+    },
+    {
       "id": "f6ededc1f32da3900b7b",
       "title": "GitHub availability report: November 2026",
       "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026",
@@ -10,14 +61,14 @@
       "category": "Coding & devtools",
       "kind": "Official feed",
       "published_at": "2026-12-10T01:36:41+00:00",
-      "collected_at": "2026-12-27T13:09:26.378580+00:00",
+      "collected_at": "2026-12-27T19:43:04.717460+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "GitHub engineering",
       "source_hash": "95b30b35d122df857015267904e8da61b7d6f658820024065c5279a39fd5580b",
       "first_observed": "2026-12-15T08:45:55.101856+00:00",
-      "last_observed": "2026-12-27T13:09:13.080346+00:00"
+      "last_observed": "2026-12-27T19:42:50.601976+00:00"
     },
     {
       "id": "f70619603c0a936bf4a4",
@@ -61,13 +112,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-02-24T22:01:00Z",
-      "collected_at": "2026-12-27T13:09:49.277343+00:00",
+      "collected_at": "2026-12-27T19:43:26.839016+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "DeusData/codebase-memory-mcp",
-      "stars": 50404,
-      "forks": 4194,
+      "stars": 50408,
+      "forks": 4197,
       "language": "C",
       "topics": [
         "aider",
@@ -84,21 +135,21 @@
         "kilocode"
       ],
       "created_at": "2026-02-24T22:01:00Z",
-      "pushed_at": "2026-12-26T05:43:31Z",
-      "checked_at": "2026-12-27T13:09:13.080346+00:00",
+      "pushed_at": "2026-12-27T14:14:26Z",
+      "checked_at": "2026-12-27T19:42:50.601976+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 19,
-        "hours": 27.3,
-        "from": "2026-12-26T09:51:30.261314+00:00",
-        "to": "2026-12-27T13:09:13.080346+00:00"
+        "stars": 18,
+        "hours": 21.95,
+        "from": "2026-12-26T21:45:57.659590+00:00",
+        "to": "2026-12-27T19:42:50.601976+00:00"
       },
       "growth_7d": {
-        "stars": 215,
-        "hours": 169.03,
-        "from": "2026-12-20T12:07:31.045412+00:00",
-        "to": "2026-12-27T13:09:13.080346+00:00"
+        "stars": 203,
+        "hours": 166.16,
+        "from": "2026-12-20T21:33:25.646649+00:00",
+        "to": "2026-12-27T19:42:50.601976+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -118,7 +169,7 @@
       },
       "source_hash": "c78bfd8d96ad378cde003c79a4c668b31d2abcf88cb89d7a4029a7f798cad2d4",
       "first_observed": "2026-12-19T05:05:07.459925+00:00",
-      "last_observed": "2026-12-27T13:09:13.080346+00:00"
+      "last_observed": "2026-12-27T19:42:50.601976+00:00"
     },
     {
       "id": "f77a7c3fdf9ceeb9a8ce",
@@ -145,14 +196,14 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-08T14:00:00+00:00",
-      "collected_at": "2026-12-27T13:09:27.182616+00:00",
+      "collected_at": "2026-12-27T19:43:05.202659+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Docker blog",
       "source_hash": "e19bcc4e825de31aa1ed08edf68e24be95c567dc1e3870710d33ae0d65e49613",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-27T13:09:13.080346+00:00"
+      "last_observed": "2026-12-27T19:42:50.601976+00:00"
     },
     {
       "id": "f7fb7d70e0ff6a4e7a73",
@@ -162,12 +213,12 @@
       "category": "Skills & MCP",
       "kind": "Repository",
       "published_at": "2024-09-24T20:45:31Z",
-      "collected_at": "2026-12-27T13:09:49.284254+00:00",
+      "collected_at": "2026-12-27T19:43:26.849352+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "modelcontextprotocol/typescript-sdk",
-      "stars": 14002,
+      "stars": 14008,
       "forks": 2567,
       "language": "TypeScript",
       "topics": [
@@ -178,26 +229,26 @@
       ],
       "created_at": "2024-09-24T20:45:31Z",
       "pushed_at": "2026-12-24T16:11:01Z",
-      "checked_at": "2026-12-27T13:09:13.080346+00:00",
+      "checked_at": "2026-12-27T19:42:50.601976+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 8,
-        "hours": 27.3,
-        "from": "2026-12-26T09:51:30.261314+00:00",
-        "to": "2026-12-27T13:09:13.080346+00:00"
+        "stars": 12,
+        "hours": 21.95,
+        "from": "2026-12-26T21:45:57.659590+00:00",
+        "to": "2026-12-27T19:42:50.601976+00:00"
       },
       "growth_7d": {
-        "stars": 51,
-        "hours": 169.03,
-        "from": "2026-12-20T12:07:31.045412+00:00",
-        "to": "2026-12-27T13:09:13.080346+00:00"
+        "stars": 54,
+        "hours": 166.16,
+        "from": "2026-12-20T21:33:25.646649+00:00",
+        "to": "2026-12-27T19:42:50.601976+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "e0a6e7519f0ffdc11af2a1d27b1e9afcac3ce9d2e95cbbf5f5e0468e2aca6ee6",
       "first_observed": "2026-12-15T08:46:10.235879+00:00",
-      "last_observed": "2026-12-27T13:09:13.080346+00:00",
+      "last_observed": "2026-12-27T19:42:50.601976+00:00",
       "inspection": {
         "repository": "modelcontextprotocol/typescript-sdk",
         "commit_sha": "be37b5cdb5842d3ba256162956489f1fdc06ab3a",
@@ -239,14 +290,14 @@
       "category": "Data & databases",
       "kind": "GitHub release",
       "published_at": "2026-11-20T13:34:16Z",
-      "collected_at": "2026-12-27T13:09:16.914396+00:00",
+      "collected_at": "2026-12-27T19:42:54.936252+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "duckdb/duckdb",
       "source_hash": "fb25f6df3b222d480c725b090474bbc5f38a41459829d74c9087a2c5026bacf4",
       "first_observed": "2026-12-15T08:45:48.933815+00:00",
-      "last_observed": "2026-12-27T13:09:13.080346+00:00"
+      "last_observed": "2026-12-27T19:42:50.601976+00:00"
     },
     {
       "id": "fa69651be4e5a50649e7",
@@ -256,12 +307,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-13T13:25:49Z",
-      "collected_at": "2026-12-27T13:09:49.274244+00:00",
+      "collected_at": "2026-12-27T19:43:26.834456+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "crispens/fanqiecli",
-      "stars": 974,
+      "stars": 976,
       "forks": 109,
       "language": "PowerShell",
       "topics": [
@@ -280,20 +331,20 @@
       ],
       "created_at": "2026-12-13T13:25:49Z",
       "pushed_at": "2026-12-26T14:27:07Z",
-      "checked_at": "2026-12-27T13:09:13.080346+00:00",
+      "checked_at": "2026-12-27T19:42:50.601976+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 7,
-        "hours": 27.3,
-        "from": "2026-12-26T09:51:30.261314+00:00",
-        "to": "2026-12-27T13:09:13.080346+00:00"
+        "stars": 6,
+        "hours": 21.95,
+        "from": "2026-12-26T21:45:57.659590+00:00",
+        "to": "2026-12-27T19:42:50.601976+00:00"
       },
       "growth_7d": {
-        "stars": 402,
-        "hours": 169.03,
-        "from": "2026-12-20T12:07:31.045412+00:00",
-        "to": "2026-12-27T13:09:13.080346+00:00"
+        "stars": 393,
+        "hours": 166.16,
+        "from": "2026-12-20T21:33:25.646649+00:00",
+        "to": "2026-12-27T19:42:50.601976+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -317,7 +368,7 @@
       },
       "source_hash": "d20e69d8576d846bc0a962f24abefe208832e55d7463fe382a491c00a47d0b91",
       "first_observed": "2026-12-20T12:07:31.045412+00:00",
-      "last_observed": "2026-12-27T13:09:13.080346+00:00"
+      "last_observed": "2026-12-27T19:42:50.601976+00:00"
     },
     {
       "id": "faaee551eed15c842eb8",
@@ -344,14 +395,14 @@
       "category": "RL & decision-making",
       "kind": "GitHub release",
       "published_at": "2026-10-05T11:01:32Z",
-      "collected_at": "2026-12-27T13:09:18.262951+00:00",
+      "collected_at": "2026-12-27T19:42:56.273442+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "Farama-Foundation/Gymnasium",
       "source_hash": "40e3f0f98cccf77cb5a1ddf464421db144540dc1d09f799ff00da436b11af966",
       "first_observed": "2026-12-15T08:45:50.233583+00:00",
-      "last_observed": "2026-12-27T13:09:13.080346+00:00"
+      "last_observed": "2026-12-27T19:42:50.601976+00:00"
     },
     {
       "id": "fc18b20fd2f4d30fbfdd",
@@ -361,13 +412,13 @@
       "category": "Coding & devtools",
       "kind": "Repository",
       "published_at": "2013-01-18T18:10:57Z",
-      "collected_at": "2026-12-27T13:09:49.284555+00:00",
+      "collected_at": "2026-12-27T19:43:26.849817+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "moby/moby",
-      "stars": 72523,
-      "forks": 19190,
+      "stars": 72526,
+      "forks": 19191,
       "language": "Go",
       "topics": [
         "containers",
@@ -377,26 +428,26 @@
       ],
       "created_at": "2013-01-18T18:10:57Z",
       "pushed_at": "2026-12-27T00:29:22Z",
-      "checked_at": "2026-12-27T13:09:13.080346+00:00",
+      "checked_at": "2026-12-27T19:42:50.601976+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": {
-        "stars": 19,
-        "hours": 27.3,
-        "from": "2026-12-26T09:51:30.261314+00:00",
-        "to": "2026-12-27T13:09:13.080346+00:00"
+        "stars": 6,
+        "hours": 21.95,
+        "from": "2026-12-26T21:45:57.659590+00:00",
+        "to": "2026-12-27T19:42:50.601976+00:00"
       },
       "growth_7d": {
         "stars": 104,
-        "hours": 169.03,
-        "from": "2026-12-20T12:07:31.045412+00:00",
-        "to": "2026-12-27T13:09:13.080346+00:00"
+        "hours": 166.16,
+        "from": "2026-12-20T21:33:25.646649+00:00",
+        "to": "2026-12-27T19:42:50.601976+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "master",
       "source_hash": "e255dadb09191736752e35d3b67627f10fad2b3ece9cfe668eb9090bd52898ba",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-27T13:09:13.080346+00:00",
+      "last_observed": "2026-12-27T19:42:50.601976+00:00",
       "inspection": {
         "repository": "moby/moby",
         "commit_sha": "a59bf47e8f118800c6bb0b71b5e7872f64f5da6b",
@@ -459,13 +510,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2023-05-23T15:04:08Z",
-      "collected_at": "2026-12-27T13:09:49.284155+00:00",
+      "collected_at": "2026-12-27T19:43:26.849204+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "vercel/ai",
-      "stars": 28747,
-      "forks": 6076,
+      "stars": 28751,
+      "forks": 6082,
       "language": "TypeScript",
       "topics": [
         "anthropic",
@@ -482,27 +533,27 @@
         "svelte"
       ],
       "created_at": "2023-05-23T15:04:08Z",
-      "pushed_at": "2026-12-27T08:46:12Z",
-      "checked_at": "2026-12-27T13:09:13.080346+00:00",
+      "pushed_at": "2026-12-27T16:54:16Z",
+      "checked_at": "2026-12-27T19:42:50.601976+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
         "stars": 15,
-        "hours": 27.3,
-        "from": "2026-12-26T09:51:30.261314+00:00",
-        "to": "2026-12-27T13:09:13.080346+00:00"
+        "hours": 21.95,
+        "from": "2026-12-26T21:45:57.659590+00:00",
+        "to": "2026-12-27T19:42:50.601976+00:00"
       },
       "growth_7d": {
-        "stars": 90,
-        "hours": 169.03,
-        "from": "2026-12-20T12:07:31.045412+00:00",
-        "to": "2026-12-27T13:09:13.080346+00:00"
+        "stars": 88,
+        "hours": 166.16,
+        "from": "2026-12-20T21:33:25.646649+00:00",
+        "to": "2026-12-27T19:42:50.601976+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "b02c8aff599f25a2b1fe55b6bbe5a7a5b8b9212c15e2a710d1c0e9639e8cf7d6",
       "first_observed": "2026-12-15T08:46:10.235843+00:00",
-      "last_observed": "2026-12-27T13:09:13.080346+00:00",
+      "last_observed": "2026-12-27T19:42:50.601976+00:00",
       "inspection": {
         "repository": "vercel/ai",
         "commit_sha": "a6c12c72f1161199639cee30df28d2ded9941fe2",
