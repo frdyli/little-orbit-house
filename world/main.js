@@ -41,7 +41,14 @@ function collection(spot){panel(`<div class="eyebrow">ORBIT WORKS / REFERENCE CO
 $('interact').onclick=()=>interact();
 $('help').onclick=()=>panel(`<div class="eyebrow">A FEW LITTLE POINTERS</div><h2>Make yourself at home.</h2><p><b>WASD or arrow keys:</b> walk. <b>Shift:</b> run. <b>Space:</b> hop. <b>E:</b> interact with the closest object.</p><p>Drag on the world to turn the camera. Scroll to zoom. Click the ground to walk there, or click an object to approach it. The Places menu can guide you around obstacles and across the bridges.</p><p>On touch screens, use the arrow pad to move and drag the scene to look around. Books have previous/next controls and a reading-list alternative.</p><p>This is a single-player learning town with streets, a home, shops, school, library, office and research studio. ${DISTRICTS.length} older reference collections remain available at Orbit Works. Characters, layouts, earned items and checked repairs are browser-local and included in your private backup. Book and repair evidence share the dashboard learning log. There are no multiplayer accounts yet.</p><a href="../">Switch to the organized dashboard ↗</a>`);
 function workspace(mode='lab',area='',id=''){const route=['portfolio','journal','discover','library'].includes(mode)?mode:mode==='lab'?'labs'+(id?'/'+id:''):'campus/'+mode;panel(`<div class="eyebrow">YOUR TOWN / ${esc(mode.toUpperCase())}</div><iframe class="workspace-frame" title="Town learning workspace" src="../?embedded=1&area=${encodeURIComponent(area)}#${route}"></iframe>`);}
-function resize(){if(!world)return;world.camera.aspect=innerWidth/innerHeight;world.camera.updateProjectionMatrix();world.renderer.setSize(innerWidth,innerHeight)}
+function resize() {
+  if (!world) return;
+  const width = canvas.clientWidth || innerWidth;
+  const height = canvas.clientHeight || innerHeight;
+  world.camera.aspect = width / height;
+  world.camera.updateProjectionMatrix();
+  world.renderer.setSize(width, height, false);
+}
 addEventListener('resize',resize);addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{if(document.hidden)keys.clear()});
 addEventListener('keydown',e=>{if(!entered||$('panel').open||e.target.matches('input,textarea,select,button,a'))return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();keys.add(e.code);path=[];pendingSpot=null}if(e.code==='Space'&&!e.repeat&&jumpY===0)jumpV=4.7;if(e.code==='KeyE'&&!e.repeat)interact()});addEventListener('keyup',e=>keys.delete(e.code));
 document.querySelectorAll('[data-dir]').forEach(b=>{const code={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD'}[b.dataset.dir];b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);path=[];pendingSpot=null;keys.add(code)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(code)});

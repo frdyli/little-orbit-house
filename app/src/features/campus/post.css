@@ -1,6 +1,9 @@
 .post-welcome,.post-shortcuts,.post-heading,.post-kicker,.post-tally {
   display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
 }
+@media(max-width:960px) {
+  .parcel-map:after {display:none}
+}
 .post-welcome {margin-bottom:25px}
 .post-welcome .page-heading {margin:0}
 .post-welcome .eyebrow, .post-heading .eyebrow {color:#637750}

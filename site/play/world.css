@@ -14,3 +14,23 @@
 @media(max-width:650px){.outfit-grid{grid-template-columns:1fr}.house-upgrade{display:block}.room-grid{gap:3px;padding:6px}.room-grid button{font-size:10px;padding:1px}.workspace-frame{height:calc(85dvh - 80px)}}
 
 body[data-playing=true] .world-title{opacity:0}.world-title{transition:opacity .6s}
+
+/* The canvas follows the viewport even between WebGL frames. */
+#world {position:fixed; inset:0; width:100%; height:100dvh}
+@media (max-width:650px) {
+  .topbar {inset:12px 12px auto; gap:6px; flex-wrap:wrap; align-items:center}
+  .topbar .brand {font-size:17px; white-space:nowrap}
+  .topbar .brand span {display:none}
+  .top-actions {gap:4px; margin-left:auto}
+  .top-actions button, .top-actions .dashboard {
+    white-space:nowrap; font-size:10px; padding:10px 8px; min-height:38px;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .location {top:64px; left:14px}
+  .quest-card {width:min(185px, calc(100vw - 172px)); overflow:auto}
+}
+@media (max-width:360px) {
+  .topbar {justify-content:center}
+  .top-actions {margin:0 auto}
+  .location {top:94px}
+}

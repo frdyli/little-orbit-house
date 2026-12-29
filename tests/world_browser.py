@@ -52,9 +52,11 @@ with sync_playwright() as p:
         assert page.evaluate("JSON.parse(localStorage.getItem('orbit-world-v1')).theme")=='lavender'
         page.get_by_role('button',name='Step into your world').click()
         page.set_viewport_size({'width':390,'height':844})
-        page.wait_for_timeout(500)
         expect(page.locator('#touch-pad')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert page.locator('#world').evaluate('canvas => canvas.clientWidth === innerWidth')
+        assert page.locator('.topbar').evaluate('bar => bar.getBoundingClientRect().bottom <= document.querySelector(".location").getBoundingClientRect().top')
+        assert page.locator('.top-actions').evaluate('row => row.scrollWidth <= row.clientWidth')
         page.screenshot(path='test-results/world-mobile.png')
         page.set_viewport_size({'width':1440,'height':1000})
         page.get_by_role('button',name='Places',exact=False).click()
