@@ -11,7 +11,7 @@ export function Home({ data, store, id }: { data: Data; store: Store; id?: strin
   const [selected, setSelected] = useState<Item | null>(null);
   const previous = store.progress.codeRuns?.dispatch?.route;
   const shared = id?.startsWith('dispatch-');
-  const route = shared ? routeNumber(id.slice(9)) : previous ? nextRoute(previous) : 1;
+  const route = shared ? routeNumber(id?.slice(9)) : previous ? nextRoute(previous) : 1;
   const puzzle = <OrbitPost key={route} route={route}/>;
   return <>
     <div className="post-welcome">
