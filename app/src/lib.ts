@@ -24,19 +24,26 @@ export function mergeItems(seeds: Item[], live: Item[]): Item[] {
   }
   return [...byURL.values()];
 }
+export function freshGrowth(item: Item, now = Date.now()) {
+  const g = item.growth_24h;
+  if (!g || !(g.stars > 0) || g.hours < 18 || g.hours > 30) return null;
+  const age = now - time(g.to);
+  return age >= 0 && age <= 36 * 3600000 ? g : null;
+}
 export function selectItems(items: Item[], tab: string, query: string, topic: string, interests: string[], now = Date.now()): Item[] {
   const q = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let result = items.filter(x => (!topic || x.category === topic) && q.every(t => `${x.title} ${x.description} ${x.category} ${(x.topics || []).join(' ')} ${x.inspection?.dependencies.join(' ') || ''}`.toLowerCase().includes(t)));
   if (tab === 'releases')
     result = result.filter(x => ['release', 'announcement'].includes(x.resource_type || '') || /release|feed|announcement/i.test(x.kind || ''));
+  if (tab === 'papers') result = result.filter(x => x.resource_type === 'paper');
   if (tab === 'repos')
     result = result.filter(x => x.resource_type === 'repository');
   if (tab === 'popular')
     result = result.filter(x => typeof x.stars === 'number').sort((a, b) => (b.stars || 0) - (a.stars || 0));
   else if (tab === 'rising')
-    result = result.filter(x => x.growth_24h && x.growth_24h.stars > 0).sort((a, b) => (b.growth_24h!.stars / b.growth_24h!.hours) - (a.growth_24h!.stars / a.growth_24h!.hours));
+    result = result.filter(x => freshGrowth(x, now)).sort((a, b) => (b.growth_24h!.stars / b.growth_24h!.hours) - (a.growth_24h!.stars / a.growth_24h!.hours));
   else if (tab === 'new')
-    result = result.filter(x => x.resource_type === 'repository' && time(x.created_at) >= now - 30 * 86400000).sort((a, b) => time(b.created_at) - time(a.created_at));
+    result = result.filter(x => x.resource_type === 'repository' && time(x.created_at) <= now && time(x.created_at) >= now - 30 * 86400000).sort((a, b) => time(b.created_at) - time(a.created_at));
   else if (tab === 'useful')
     result = result.filter(x => x.curated);
   else if (tab === 'foryou')

@@ -108,7 +108,7 @@ export function DispatchReplay({ route, results }: { route: number; results: Res
         <p>Copy the synthetic inputs to a model of your choice. Paste its reply below. The prompt excludes your code and notes. No API calls are made by Orbit.</p>
         <textarea ref={prompt} readOnly rows={4} aria-label="Parcel evaluation prompt" value={modelPrompt(cases)} onFocus={e => e.target.select()}/>
         <button onClick={copyPrompt}>{copied ? 'Prompt copied ✓' : 'Copy test prompt'}</button>
-        <label className="field">Model reply<textarea rows={3} value={raw} onChange={e => { setRaw(e.target.value); setModel([]); setError(''); }} placeholder='["Library", …]'/></label>
+        <label className="field">Model reply<textarea aria-label="Model reply" rows={3} value={raw} onChange={e => { setRaw(e.target.value); setModel([]); setError(''); }} placeholder='["Library", …]'/></label>
         <button className="primary" onClick={compare}>Compare on map</button>
         {error && <p role="alert">{error}</p>}
         {model.length > 0 && <p aria-live="polite">Model matched {model.filter(t => t.pass).length}/{model.length}. Switch rules above to compare with your code. This grades one reply by exact stop name.</p>}

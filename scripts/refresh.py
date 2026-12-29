@@ -44,8 +44,10 @@ def identity(url):
     return hashlib.sha256(canonical(url).encode()).hexdigest()[:20]
 
 
-def get(url, github=False):
+def get(url, github=False, *, json_feed=False):
     headers = {'User-Agent': USER_AGENT, 'Accept': 'application/vnd.github+json' if github else 'application/rss+xml,application/atom+xml,application/xml,text/xml'}
+    if json_feed:
+        headers['Accept'] = 'application/json'
     if github and os.getenv('GITHUB_TOKEN'):
         headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
     request = urllib.request.Request(url, headers=headers)
@@ -53,7 +55,7 @@ def get(url, github=False):
         body = response.read(3_000_001)
         if len(body) > 3_000_000:
             raise ValueError('Source response exceeded size limit')
-        return json.loads(body) if github else body
+        return json.loads(body) if github or json_feed else body
 
 
 def entry(title, url, description, category, kind, published_at=None):
@@ -75,6 +77,8 @@ def parse_rss(body, category):
             link = next((x.get('href') for x in node.findall('a:link', ns) if x.get('rel', 'alternate') == 'alternate'), None)
         if not title or not link:
             continue
+        if link.startswith('http://arxiv.org/abs/'):
+            link = 'https' + link[4:]
         date = node.findtext('pubDate') or node.findtext('a:published', namespaces=ns) or node.findtext('a:updated', namespaces=ns)
         try:
             date = parsedate_to_datetime(date).isoformat() if date and ',' in date else date
@@ -85,6 +89,35 @@ def parse_rss(body, category):
             result.append(entry(title, link, desc, category, 'Official feed', date))
         except ValueError:
             continue
+    return result
+
+
+def research_entries(source):
+    """Index a small sample, keeping publication dates separate from votes and collection."""
+    if source['format'] == 'daily-papers':
+        rows = get(source['url'], json_feed=True)
+        if not isinstance(rows, list):
+            raise ValueError('Invalid paper feed')
+        result = []
+        for row in rows:
+            paper = row.get('paper') if isinstance(row, dict) else None
+            if not isinstance(paper, dict) or not re.fullmatch(r'\d{4}\.\d{4,5}(?:v\d+)?', str(paper.get('id'))):
+                continue
+            if not isinstance(paper.get('title'), str) or not paper['title'].strip():
+                continue
+            url = 'https://arxiv.org/abs/' + paper['id']
+            published = paper.get('publishedAt')
+            result.append(entry(paper['title'], url, paper.get('summary') or paper['title'],
+                                source['category'], 'Preprint', published if timestamp(published) else None))
+            if len(result) >= 12:
+                break
+    else:
+        result = parse_rss(get(source['url']), source['category'])
+        # arXiv RSS records announcements, which can be later than first submission.
+        for paper in result:
+            paper['date_note'] = 'Feed announcement date when present. Check arXiv for the original submission and revisions.'
+    for paper in result:
+        paper.update({'kind': 'Preprint', 'resource_type': 'paper', 'publisher': source['name']})
     return result
 
 
@@ -101,7 +134,11 @@ def merge(old, new):
             x = {**x, 'description': prior['description'], 'summary_origin': prior['summary_origin']}
         items[k] = {**x, 'id': k}
     ordered = sorted(items.values(), key=lambda x: timestamp(x.get('published_at') or x.get('created_at') or x.get('collected_at')), reverse=True)
-    return [x for x in ordered if x.get('resource_type') == 'repository'][:200] + [x for x in ordered if x.get('resource_type') != 'repository'][:300]
+    # Recently observed long-lived projects must compete on observation time here.
+    # Sorting the entire window by creation date evicts maintained foundations.
+    repos = [x for x in ordered if x.get('resource_type') == 'repository']
+    repos.sort(key=lambda x: timestamp(x.get('checked_at')), reverse=True)
+    return repos[:200] + [x for x in ordered if x.get('resource_type') != 'repository'][:300]
 
 
 def summarize(items, old):
@@ -166,7 +203,11 @@ def star_growth(samples, current_time, hours):
 
 def repo_category(repo):
     text = ' '.join([repo.get('name', ''), repo.get('description') or '', ' '.join(repo.get('topics') or [])]).lower()
-    rules = [('agent', 'Agents & workflows'), ('mcp', 'Skills & MCP'), ('3d', 'Design & 3D'),
+    rules = [('backtest', 'Quant research'), ('quantitative-finance', 'Quant research'),
+             ('quantitative finance', 'Quant research'), ('quantlib', 'Quant research'),
+             ('quantconnect', 'Quant research'), ('quant research', 'Quant research'),
+             ('llm-evaluation', 'ML & evaluation'), ('deep-learning', 'ML & evaluation'),
+             ('agent', 'Agents & workflows'), ('mcp', 'Skills & MCP'), ('3d', 'Design & 3D'),
              ('reinforcement', 'RL & decision-making'), ('graph', 'Graphs & networks'),
              ('database', 'Data & databases'), ('inference', 'Latency & performance'),
              ('image', 'Creative & hobbies'), ('video', 'Creative & hobbies'), ('llm', 'Models & local AI'),
@@ -315,6 +356,8 @@ def refresh():
                 x['publisher'] = source['name']
             return batch
         collect(source['name'], feed_items)
+    for source in config.get('research', []):
+        collect(source['name'], lambda source=source: research_entries(source))
     for source in config.get('company_news', []):
         collect(source['name'], lambda source=source: company_news(source))
     created_cutoff = (datetime.now(timezone.utc) - timedelta(days=30)).date().isoformat()
@@ -340,7 +383,9 @@ def refresh():
             return []
         collect('Metadata: ' + repo, metadata)
     for repo in repositories.values():
-        items.append(repo_entry(repo, histories, checked))
+        item = repo_entry(repo, histories, checked)
+        item['category'] = categories.get(item['repo'], item['category'])
+        items.append(item)
     repo_items = [x for x in items if x.get('resource_type') == 'repository']
     repo_items.sort(key=lambda x: (bool(old_repos.get(x['repo'], {}).get('inspection')), timestamp((old_repos.get(x['repo'], {}).get('inspection') or {}).get('checked_at'))))
     inspection_count = 0

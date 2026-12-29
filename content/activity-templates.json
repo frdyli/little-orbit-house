@@ -10,6 +10,19 @@
   ],
   "templates": [
     {
+      "id": "paper",
+      "label": "Reproduce a research claim",
+      "kinds": ["paper"],
+      "prompt": "Pick one measurable claim in {title}. Find the exact table, evaluation split and strongest baseline in the original paper.",
+      "build": "For {title}, recreate one metric with a tiny synthetic dataset. Change a single assumption and keep the two outcomes side by side.",
+      "recall": "What evidence would reverse your conclusion? Which detail of the evaluation made the largest difference?",
+      "checks": [
+        "Link the paper version and table or figure.",
+        "Record the baseline, data split, metric and possible leakage.",
+        "Separate author claims from your own reproduction."
+      ]
+    },
+    {
       "id": "repository",
       "label": "Repository field study",
       "kinds": [

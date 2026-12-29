@@ -39,7 +39,16 @@
     "microsoft/TypeScript",
     "golang/go",
     "rust-lang/rust",
-    "kubernetes/kubernetes"
+    "kubernetes/kubernetes",
+    "microsoft/qlib",
+    "lballabio/QuantLib",
+    "scikit-learn/scikit-learn",
+    "pytorch/pytorch",
+    "statsmodels/statsmodels",
+    "pandas-dev/pandas",
+    "scipy/scipy",
+    "EleutherAI/lm-evaluation-harness",
+    "ray-project/ray"
   ],
   "feeds": [
     {
@@ -131,6 +140,36 @@
       "query": "topic:typescript created:>{created_cutoff} stars:>20 archived:false fork:false",
       "sort": "stars",
       "limit": 12
+    },
+    {
+      "name": "Quant research",
+      "query": "topic:quantitative-finance pushed:>{pushed_cutoff} stars:>50 archived:false fork:false",
+      "sort": "stars",
+      "limit": 8
+    },
+    {
+      "name": "Backtesting",
+      "query": "topic:backtesting pushed:>{pushed_cutoff} stars:>50 archived:false fork:false",
+      "sort": "stars",
+      "limit": 8
+    },
+    {
+      "name": "ML research",
+      "query": "topic:deep-learning pushed:>{pushed_cutoff} stars:>50 archived:false fork:false",
+      "sort": "stars",
+      "limit": 8
+    },
+    {
+      "name": "Model evaluation",
+      "query": "topic:llm-evaluation pushed:>{pushed_cutoff} stars:>50 archived:false fork:false",
+      "sort": "stars",
+      "limit": 8
+    },
+    {
+      "name": "Reinforcement learning",
+      "query": "topic:reinforcement-learning pushed:>{pushed_cutoff} stars:>50 archived:false fork:false",
+      "sort": "stars",
+      "limit": 8
     }
   ],
   "metadata_repos": [
@@ -143,6 +182,20 @@
     {
       "name": "Anthropic news",
       "url": "https://www.anthropic.com/news"
+    }
+  ],
+  "research": [
+    {
+      "name": "Hugging Face Daily Papers",
+      "format": "daily-papers",
+      "url": "https://huggingface.co/api/daily_papers",
+      "category": "ML research"
+    },
+    {
+      "name": "arXiv q-fin",
+      "format": "rss",
+      "url": "https://rss.arxiv.org/rss/q-fin",
+      "category": "Quant research"
     }
   ]
 }

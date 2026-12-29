@@ -36,13 +36,14 @@
 .parcel-map {align-self:stretch; overflow:hidden; display:grid; align-items:center; position:relative;
   background:linear-gradient(#bce4ec 0%,#bce4ec 48%,#acd28c 50%,#acd28c 100%); isolation:isolate}
 .parcel-map svg {display:block; width:100%; grid-area:1/1}
-.parcel-map:after {content:''; display:block; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to bottom,#bce4ec 0,transparent 12%,transparent 88%,#acd28c 100%); z-index:0}
+.parcel-map:after {content:''; display:block; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to bottom,#bce4ec 0,transparent 12%,transparent 83%,#acd28c 95%); z-index:0}
 .map-pin {
   grid-area:1/1; position:relative; justify-self:start; align-self:center; transform:translate(-50%,-50%);
   font:700 clamp(12px,1vw,15px)/1 'DM Sans',system-ui,sans-serif; display:block; z-index:1;
   padding:10px 16px; color:#214f48; background:#fffdf4;
   border:2px solid #fff; box-shadow:0 3px 0 #235b5440,0 3px 10px #47665619; border-radius:30px;
 }
+.parcel-map .map-pin {z-index:2}
 .map-pin:after {content:''; position:absolute; width:10px; height:10px; bottom:-6px; left:calc(50% - 5px);
   background:inherit; transform:rotate(45deg); box-shadow:2px 2px 0 #235b5426}
 .pin-Bakery {left:17.74%; top:-14%}

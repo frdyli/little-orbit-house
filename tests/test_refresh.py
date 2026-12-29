@@ -11,6 +11,29 @@ spec.loader.exec_module(r)
 
 
 class FeedTests(unittest.TestCase):
+    def test_papers_link_to_original_and_use_publication_date(self):
+        config = {'format': 'daily-papers', 'url': 'https://example.org', 'category': 'ML research', 'name': 'Daily'}
+        row = {'paper': {'id': '2612.12345', 'title': 'New paper', 'summary': 'Abstract',
+                         'publishedAt': '2026-12-23T12:00:00Z'}, 'publishedAt': '2026-12-25T00:00:00Z'}
+        with patch.object(r, 'get', return_value=[{}, row, {'paper': {'id': '../fake'}}]):
+            [paper] = r.research_entries(config)
+        self.assertEqual(paper['url'], 'https://arxiv.org/abs/2612.12345')
+        self.assertEqual(paper['published_at'], row['paper']['publishedAt'])
+        self.assertEqual(paper['resource_type'], 'paper')
+        rss = b'<rss><channel><item><title>Quant</title><link>http://arxiv.org/abs/2612.00001</link></item></channel></rss>'
+        with patch.object(r, 'get', return_value=rss):
+            [entry] = r.research_entries({**config, 'format': 'rss'})
+        self.assertIsNone(entry['published_at'])
+        self.assertIn('announcement', entry['date_note'])
+
+    def test_maintained_classic_stays_in_current_window(self):
+        items = [{'url': 'https://example.org/' + str(i), 'resource_type': 'repository',
+                  'checked_at': '2026-12-01', 'created_at': '2026-11-01'} for i in range(200)]
+        classic = {'url': 'https://example.org/classic', 'resource_type': 'repository',
+                   'checked_at': '2026-12-29', 'created_at': '2010-01-01'}
+        self.assertEqual(r.merge(items, [classic])[0]['url'], classic['url'])
+        self.assertEqual(r.repo_category({'name': 'backtesting'}), 'Quant research')
+
     def test_canonical_deduplication(self):
         old = r.entry('old', 'https://example.com/release/?utm_source=mail', 'old', 'Models', 'Release')
         new = r.entry('new', 'https://example.com/release#section', 'new', 'Models', 'Release')
