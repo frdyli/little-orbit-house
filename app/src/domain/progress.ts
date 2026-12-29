@@ -1,3 +1,4 @@
+import { compactItem, isSavedSource, readFocus } from './briefing.ts';
 import type { Progress } from '../types';
 import type { Activity,LearningEntry } from './learning';
 import { normalizeVillage } from './village.ts';
@@ -53,6 +54,13 @@ export function migrateProgress(value: unknown): Progress {
   result.habits = record(value.habits) ? Object.fromEntries(Object.entries(value.habits).filter(([, day]) => record(day)).map(([key, day]) => [key, Object.fromEntries(Object.entries(day as Record<string, unknown>).filter(([, v]) => typeof v === 'boolean'))])) as Progress['habits'] : {};
   for (const key of ['saved', 'interests'] as const)
     result[key] = isStrings(value[key]) ? value[key] : [];
+  result.briefingFocus = readFocus(value.briefingFocus);
+  result.savedSources = {};
+  if (record(value.savedSources)) {
+    for (const [id, source] of Object.entries(value.savedSources)) {
+      if (isSavedSource(source) && source.id === id && result.saved.includes(id)) result.savedSources[id] = compactItem(source);
+    }
+  }
   result.journal = record(value.journal) ? Object.fromEntries(Object.entries(value.journal).filter(([key, v]) => validEntry(v) && key === v.id)) as Record<string, LearningEntry> : {};
   if(value.village !== undefined) result.village=normalizeVillage(value.village);
   result.toolTrials=record(value.toolTrials)?Object.fromEntries(Object.entries(value.toolTrials).filter(([,v])=>validTrial(v))) as Progress['toolTrials']:{};
@@ -82,6 +90,8 @@ export function importProgress(raw: string, current: Progress): Progress {
   for (const field of ['steps', 'lessons', 'notes', 'habits', 'projects', 'draft'] as const)
     merged[field] = { ...incoming[field], ...current[field] } as never;
   merged.saved = [...new Set([...current.saved, ...incoming.saved])];
+  merged.savedSources = { ...incoming.savedSources, ...current.savedSources };
+  merged.briefingFocus = current.briefingFocus ?? incoming.briefingFocus;
   merged.practiceDays=[...new Set([...(current.practiceDays||[]),...(incoming.practiceDays||[])])];
   merged.interests = [...new Set([...current.interests, ...incoming.interests])];
   if(incoming.village) {

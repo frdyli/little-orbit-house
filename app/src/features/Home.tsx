@@ -1,93 +1,35 @@
+import { useState } from 'react';
+import type { Data, Item } from '../types';
+import type { Store } from '../ui';
+import { Heading, checkedTime } from '../ui';
+import { time } from '../lib';
+import { Briefing, RepoDetail } from './FieldGuide';
 import { OrbitPost } from './campus/OrbitPost';
 import { nextRoute, routeNumber } from '../domain/campus/dispatch';
-import {townContent} from '../domain/town';
-import { selectItems,time } from '../lib';
-import type { Data } from '../types';
-import type { Store } from '../ui';
-import { External,Heading,checkedTime } from '../ui';
-export function Home({ data, store, id }: {
-  data: Data;
-  store: Store;
-  id?: string;
-}) {
-  const { progress } = store;
-  const previous = progress.codeRuns?.dispatch?.route;
-  const route = id?.startsWith('dispatch-') ? routeNumber(id.slice(9)) : previous ? nextRoute(previous) : 1;
-  const completed = Object.values(progress.lessons).filter(Boolean).length;
-  const latest = selectItems(data.items, 'releases', '', '', progress.interests);
-  const picks = (latest.length ? latest : selectItems(data.items, 'foryou', '', '', progress.interests)).slice(0, 3);
+
+export function Home({ data, store, id }: { data: Data; store: Store; id?: string }) {
+  const [selected, setSelected] = useState<Item | null>(null);
+  const previous = store.progress.codeRuns?.dispatch?.route;
+  const shared = id?.startsWith('dispatch-');
+  const route = shared ? routeNumber(id.slice(9)) : previous ? nextRoute(previous) : 1;
+  const puzzle = <OrbitPost key={route} route={route}/>;
   return <>
     <div className="post-welcome">
-      <Heading eyebrow="LITTLE ORBIT / TOWN SQUARE" title="Hello, curious human.">Play a quick puzzle, repair the code, then keep a story you can show.</Heading>
+      <Heading eyebrow="LITTLE ORBIT / TOWN SQUARE" title="Hello, curious human.">
+        {shared ? 'Help Mochi deliver a parcel, then test the code behind the route.' : 'Find a useful tool, understand the idea behind it and try it yourself.'}
+      </Heading>
       <a className="primary" href="play/">Walk into your 3D town ↗</a>
     </div>
-    <OrbitPost key={route} route={route}/>
+    {shared && puzzle}
+    <Briefing data={data} store={store} open={setSelected}/>
+    {!shared && puzzle}
     <div className="post-shortcuts">
-      <a href="#studio">Open learning quests →</a>
+      <a href="#studio">Learning quests →</a>
       <a href="#library">Bring my own textbook ⤴</a>
       <a href="#journal">My recall queue ↗</a>
+      <a href="#portfolio">Portfolio evidence →</a>
     </div>
-    <div className="stats">
-      <div>
-        <strong>{data.items.length}</strong>
-        <span>things to discover</span>
-      </div>
-      <div>
-        <strong>{data.lessons.length}</strong>
-        <span>worked lessons</span>
-      </div>
-      <div>
-        <strong>{townContent.buildings.length+2}</strong>
-        <span>places around town</span>
-      </div>
-      <div>
-        <strong>{completed}</strong>
-        <span>lessons you tried</span>
-      </div>
-    </div>
-    <div className="section-title">
-      <div>
-        <span className="eyebrow">KEEP THE MOMENTUM, GENTLY</span>
-        <h2>Your next little step</h2>
-      </div>
-      <a href="#roadmap">See your roadmap ↗</a>
-    </div>
-    <div className="three-grid">
-      <a className="card path-card" href={progress.lastActivity ? `#${progress.lastActivity.kind}/${progress.lastActivity.id}` : '#learn/replay-safe-api'}>
-        <span className="tile sage">▤</span>
-        <small>LEARN SOMETHING USEFUL</small>
-        <h3>{progress.lastActivity?.title || 'Build an API that survives a retry'}</h3>
-        <p>A worked example, a failure to spot, and a little experiment.</p>
-        <b>{progress.lastActivity ? 'Continue exploring' : 'Open your first lesson'} →</b>
-      </a>
-      <a className="card path-card" href="#labs/workflow">
-        <span className="tile lilac">⌘</span>
-        <small>TRY AN IDEA, SEE IT HAPPEN</small>
-        <h3>Can your agent survive a crash?</h3>
-        <p>Replay a tool action and see what happens to its side effects.</p>
-        <b>Open the playground →</b>
-      </a>
-      <a className="card path-card" href="#portfolio">
-        <span className="tile peach">▧</span>
-        <small>TURN CURIOSITY INTO EVIDENCE</small>
-        <h3>Build your portfolio, bit by bit</h3>
-        <p>Capture a decision, an experiment, and what you learned.</p>
-        <b>Visit your project shelf →</b>
-      </a>
-    </div>
-    <div className="section-title">
-      <div>
-        <span className="eyebrow">FRESH FROM THE GARDEN</span>
-        <h2>A few things to wonder about</h2>
-      </div>
-      <a href="#discover">Browse the garden ↗</a>
-    </div>
-    <div className="three-grid">{picks.map(item => <article className="card" key={item.url}>
-      <span className="pill">{item.category}</span>
-      <h3>{item.title}</h3>
-      <p className="clamp">{item.description}</p>
-      <External url={item.url}>Explore source</External>
-    </article>)}</div>
+    {selected && <RepoDetail key={selected.url} item={selected} data={data} store={store} close={() => setSelected(null)}/>}
     <Freshness data={data} />
   </>;
 }
