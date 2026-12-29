@@ -1,0 +1,71 @@
+.briefing {margin:22px 0 28px; color:#254b42}
+.brief-bar,.brief-byline,.brief-nav,.brief-topics,.guide-controls {display:flex; flex-wrap:wrap; align-items:center; gap:9px 16px}
+.brief-bar {justify-content:space-between}
+.brief-bar h2 {margin:0; font-size:31px}
+.brief-bar>span {color:#5b7060; font-size:12px}
+.brief-bar>span:before {content:''; display:inline-block; background:#569472; border-radius:50%; width:8px; height:8px; margin-right:7px}
+.brief-bar>span.feed-late:before {background:#c9793f}
+.brief-topics {gap:7px; margin:15px 0}
+.brief-topics button {border-radius:99px; background:#fffffd; border-color:#dbe1d7; padding:8px 15px; font-size:13px; color:#405845; font-weight:600; overflow-wrap:anywhere}
+.brief-topics button:hover {background:#e5ecdf}
+.brief-topics button[aria-pressed=true] {background:#285e53; color:white; border-color:#285e53}
+.brief-columns {display:grid; grid-template-columns:minmax(0,1.9fr) minmax(242px,1fr); gap:16px; align-items:stretch}
+.brief-list {border:1px solid #e2e1d5; background:#fffefa; border-radius:19px; padding:0 20px; min-width:0}
+.brief-list>p {margin:26px 0}
+.brief-row {width:100%; text-align:left; padding:13px 25px 14px 0; border:0; border-radius:0; background:none; border-bottom:1px solid #e8e8dc; display:block; position:relative}
+.brief-row:hover {background:none}
+.brief-row:hover b,.brief-row:focus-visible b {text-decoration:underline; text-underline-offset:3px}
+.brief-row b,.brief-snippet,.note-excerpt {display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; overflow-wrap:anywhere; -webkit-line-clamp:2}
+.brief-row b {font-size:16px; line-height:1.35; margin:6px 0 3px; font-weight:600}
+.brief-snippet {font-size:13px; color:#616e65; line-height:1.45; -webkit-line-clamp:1}
+.brief-arrow {position:absolute; right:1px; top:calc(50% - 14px); font-size:19px; color:#6c856a}
+.brief-byline {font-size:11px; color:#616f5e; gap:8px; font-weight:500}
+.brief-byline strong {color:#345d65; background:#dff0f3; padding:2px 8px; border-radius:6px; font-size:10px; text-transform:uppercase; letter-spacing:1px}
+.brief-byline [data-kind="Rising"] {background:#ffead6; color:#8b4b2c}
+.brief-byline [data-kind="Paper"] {background:#f0e3f8; color:#634778}
+.brief-byline [data-kind="Practical"] {background:#e7efd7; color:#3e6137}
+.brief-nav {padding:13px 0; font-size:13px; font-weight:600}
+.brief-nav a,.study-source a:not(.primary) {color:#36664f}
+.brief-method {margin:9px 0; font-size:12px; color:#617163}
+.brief-method p {margin:9px 0; max-width:800px;color:#52635a}
+.brief-practice {background:#e6eedc; border:1px solid #d7e2cb; color:#244c3f; border-radius:19px; padding:clamp(19px,2vw,33px); position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:flex-start; justify-content:center}
+.brief-practice:after {content:"✳"; position:absolute; color:#6a925128; font-size:115px; line-height:1; top:-20px; right:-22px; transform:rotate(14deg); pointer-events:none}
+.brief-label {font-weight:700; font-size:10px; letter-spacing:1.6px; color:#4b6846}
+.brief-practice h3 {font:400 clamp(25px,2.1vw,33px)/1.1 'DM Serif Display',Georgia,serif; letter-spacing:-.02em; margin:16px 0 12px; text-wrap:balance}
+.brief-practice p {color:#445b4a; font-size:14px; line-height:1.55}
+.brief-practice .primary,.study-trial .primary {background:#285e53; padding:10px 15px; font-size:13px; font-weight:600; border-radius:11px}
+.brief-resume {display:block; margin-top:18px; color:#406644; font-size:13px; overflow-wrap:anywhere}
+.guide-controls {margin:15px 0}
+.guide-controls label {font-size:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.guide-controls select {border:1px solid #dfe2d7; border-radius:9px; padding:9px; background:#fffefa; font-weight:600}
+.note-excerpt {margin:9px 0; color:#47574a; padding:8px 10px; background:#f3f6ea; border-radius:4px}
+.study-source {overflow-wrap:anywhere}
+.study-source .brief-byline {margin:10px 0}
+.study-source .brief-nav {padding-top:0}
+.study-source p {color:#47584c}
+.study-source textarea {width:100%; resize:vertical}
+.study-trial {padding:16px; border:1px solid #dbe5cf; background:#f3f6ed; border-radius:15px; margin:15px 0}
+.study-trial h3 {font-size:15px; margin:6px 0}
+.study-trial p {margin:8px 0 12px}
+.study-trial .actions {margin-top:13px; font-size:13px}
+.study-trial details {margin:8px 0}
+.study-trial summary {cursor:pointer; font-weight:600; color:#355d46}
+@media(max-width:950px) {
+  .brief-columns {grid-template-columns:minmax(0,1fr)}
+  .brief-practice {padding:18px 21px}
+  .brief-practice h3 {margin:8px 0}
+}
+@media(max-width:560px) {
+  .brief-list {padding:0 14px}
+  .brief-bar h2 {font-size:26px}
+  .brief-bar {gap:3px}
+  .brief-topics {gap:6px; margin:12px 0}
+  .brief-topics button {font-size:12px; padding:7px 11px}
+  .brief-row {padding-right:13px}
+  .brief-row b {font-size:15px}
+  .brief-arrow {font-size:15px; right:-4px}
+  .brief-nav {gap:9px 12px; font-size:12px}
+  .guide-controls label {width:100%; justify-content:space-between}
+  .guide-controls select {min-width:0; max-width:100%}
+  .study-source textarea {font-size:16px}
+}

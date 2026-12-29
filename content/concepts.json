@@ -1182,6 +1182,72 @@
       },
       "reviewed_on": "2026-12-15",
       "status": "editorial-practice-guide"
+    },
+    {
+      "id": "time-series",
+      "title": "Time series and honest backtests",
+      "group": "Explore further",
+      "prerequisites": [
+        "python",
+        "ml-baselines"
+      ],
+      "summary": "A forecast must use only information available at prediction time. Each test window comes after its training window. If a feature arrives late or a label spans several days, move the training boundary back to leave a gap.",
+      "example": "from sklearn.model_selection import TimeSeriesSplit\n\n# Six equally spaced observations, two one-step tests.\nfor train, test in TimeSeriesSplit(n_splits=2, test_size=1, gap=1).split(range(6)):\n    print(train.tolist(), test.tolist())\n# [0, 1, 2] [4]\n# [0, 1, 2, 3] [5]",
+      "build": "Use six made-up daily prices. Compare a last-value forecast and a three-day average at two cutoffs. Give each model identical observations. Measure mean absolute error and repeat with a delayed feature.",
+      "recall": "A report describes Monday but was published on Wednesday. Can a Tuesday prediction use it? How would you represent both dates?",
+      "checks": [
+        "Label observation time, publication time and forecast time.",
+        "Fit preprocessing only on each training window. Keep a final test period untouched.",
+        "Report per-window errors, a simple baseline and one reason a real system could behave differently."
+      ],
+      "resources": [
+        {
+          "label": "scikit-learn · TimeSeriesSplit with a gap",
+          "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+        },
+        {
+          "label": "QuantConnect · how time slices work",
+          "url": "https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/time-modeling/timeslices"
+        }
+      ],
+      "terms": [
+        "quant",
+        "quantconnect",
+        "qlib",
+        "quantlib",
+        "quantitative finance",
+        "backtesting",
+        "backtest",
+        "time series",
+        "time-series",
+        "forecasting",
+        "lookahead",
+        "q-fin",
+        "quant research"
+      ],
+      "recipe": {
+        "kind": "flow",
+        "steps": [
+          {
+            "label": "Observe",
+            "detail": "Record when a value was available to the decision maker."
+          },
+          {
+            "label": "Split",
+            "detail": "Sort by time. Train on the past, leave a gap and test on later rows."
+          },
+          {
+            "label": "Predict",
+            "detail": "Fit on train only. Freeze the model before revealing the next outcome."
+          },
+          {
+            "label": "Compare",
+            "detail": "Score the model and a naive baseline on the same dates. Move the cutoff forward and repeat."
+          }
+        ]
+      },
+      "reviewed_on": "2026-12-29",
+      "status": "editorial-practice-guide"
     }
   ],
   "trackLessons": {

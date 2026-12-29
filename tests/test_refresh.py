@@ -11,6 +11,40 @@ spec.loader.exec_module(r)
 
 
 class FeedTests(unittest.TestCase):
+    def test_papers_link_to_original_and_use_publication_date(self):
+        config = {'format': 'daily-papers', 'url': 'https://example.org', 'category': 'ML research', 'name': 'Daily'}
+        row = {'paper': {'id': '2612.12345', 'title': 'New paper', 'summary': 'Abstract',
+                         'publishedAt': '2026-12-23T12:00:00Z'}, 'publishedAt': '2026-12-25T00:00:00Z'}
+        with patch.object(r, 'get', return_value=[{}, row, {'paper': {'id': '../fake'}}]):
+            [paper] = r.research_entries(config)
+        self.assertEqual(paper['url'], 'https://arxiv.org/abs/2612.12345')
+        self.assertEqual(paper['published_at'], row['paper']['publishedAt'])
+        self.assertEqual(paper['resource_type'], 'paper')
+        rss = b'<rss><channel><item><title>Quant</title><link>http://arxiv.org/abs/2612.00001</link></item></channel></rss>'
+        with patch.object(r, 'get', return_value=rss):
+            [entry] = r.research_entries({**config, 'format': 'rss'})
+        self.assertIsNone(entry['published_at'])
+        self.assertIn('announcement', entry['date_note'])
+
+    def test_empty_daily_feed_uses_recent_listing_without_inventing_publication_time(self):
+        config = {'format': 'rss', 'category': 'Quant research', 'name': 'arXiv q-fin',
+                  'url': 'https://rss.arxiv.org/rss/q-fin', 'recent': 'https://arxiv.org/list/q-fin/recent'}
+        page = b'<h3>Fri, 25 Dec 2026 (12)</h3><a href="/abs/2612.12345">1</a><div class="list-title mathjax"><span>Title:</span> Testing &amp; time</div>'
+        with patch.object(r, 'get', side_effect=[b'<rss><channel/></rss>',page]):
+            [entry] = r.research_entries(config)
+        self.assertEqual(entry['title'], 'Testing & time')
+        self.assertEqual(entry['published_at'], '2026-12-25T00:00:00+00:00')
+        self.assertEqual(entry['url'], 'https://arxiv.org/abs/2612.12345')
+        self.assertIn('announcement',entry['date_note'])
+
+    def test_maintained_classic_stays_in_current_window(self):
+        items = [{'url': 'https://example.org/' + str(i), 'resource_type': 'repository',
+                  'checked_at': '2026-12-01', 'created_at': '2026-11-01'} for i in range(200)]
+        classic = {'url': 'https://example.org/classic', 'resource_type': 'repository',
+                   'checked_at': '2026-12-29', 'created_at': '2010-01-01'}
+        self.assertEqual(r.merge(items, [classic])[0]['url'], classic['url'])
+        self.assertEqual(r.repo_category({'name': 'backtesting'}), 'Quant research')
+
     def test_canonical_deduplication(self):
         old = r.entry('old', 'https://example.com/release/?utm_source=mail', 'old', 'Models', 'Release')
         new = r.entry('new', 'https://example.com/release#section', 'new', 'Models', 'Release')

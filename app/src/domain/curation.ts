@@ -1,5 +1,5 @@
 import type { Item } from '../types';
-export const goals = { workplace: 'Ship reliable apps', analytics: 'Analyse data', agents: 'Build careful agents', creative: 'Make playful experiences' };
+export const goals = { workplace: 'Ship reliable apps', analytics: 'Analyse data', agents: 'Build careful agents', creative: 'Make playful experiences', ml: 'Evaluate ML models', quant: 'Research time series' };
 export type Goal = keyof typeof goals;
 export interface UseCase {
     repo: string;
@@ -12,6 +12,30 @@ export interface UseCase {
 }
 /** Editorial hypotheses to test, never inferred corporate adoption or product endorsements. */
 export const useCases: UseCase[] = [
+    {
+        repo: 'scikit-learn/scikit-learn', goals: ['ml','quant','analytics'],
+        problem: 'Build a reproducible baseline and check for data leakage before adding a more complex model.',
+        skip: 'A random split can give misleading results when later observations depend on earlier ones.',
+        trial: 'Take six ordered observations. Use two one-row test windows with a one-row gap. Write down which rows the scaler can see at each step.',
+        checks: ['Fit preprocessing on each training window only.', 'Compare both windows with the same simple baseline.'],
+        source: 'https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html',
+    },
+    {
+        repo: 'QuantConnect/Lean', goals: ['quant'],
+        problem: 'Walk through an event-driven simulation to study when observations become available.',
+        skip: 'A familiar historical pattern alone cannot establish that a forecast will generalize.',
+        trial: 'Draw three synthetic bars and mark their start and end times. Decide the first time the algorithm could have known each close.',
+        checks: ['Test a late observation.', 'State the assumed time zone and the cost of a simulated transaction.'],
+        source: 'https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/time-modeling/timeslices',
+    },
+    {
+        repo: 'EleutherAI/lm-evaluation-harness', goals: ['ml','agents'],
+        problem: 'Make an LLM comparison reproducible across model and prompt changes.',
+        skip: 'A single aggregate score can hide failures on a particular kind of update.',
+        trial: 'Pick one task definition. Record the model revision, few-shot count and metric. For a temporal task, report past-state and current-state errors separately.',
+        checks: ['Freeze the prompts and decoding settings.', 'Inspect a disagreement at the individual example level.'],
+        source: 'https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/interface.md',
+    },
     { repo: 'microsoft/playwright', goals: ['workplace', 'creative'], problem: 'Catch a broken user journey before deploying an app, then inspect the failure with a trace.', skip: 'A pure calculation usually needs a fast unit test first; browser tests have a higher maintenance cost.', trial: 'Test save → reload → reopen in your own app. Break the save call and inspect the trace.', checks: ['Does the test fail when save is broken?', 'Can the trace explain the failure?', 'Does it pass on a narrow viewport?'], source: 'https://playwright.dev/docs/trace-viewer' },
     { repo: 'duckdb/duckdb', goals: ['analytics', 'workplace'], problem: 'Explore CSV or Parquet with analytical SQL without operating a database server.', skip: 'Do not assume an embedded analytics engine replaces your high-concurrency transaction service.', trial: 'Compare order totals before and after a one-to-many join. Keep the input, query and expected total.', checks: ['Is the result grain correct?', 'Does it agree with a hand-calculated fixture?', 'What are time and memory on your actual file?'], source: 'https://duckdb.org/overview/' },
     { repo: 'astral-sh/uv', goals: ['workplace', 'analytics', 'agents'], problem: 'Keep a Python project environment and lockfile aligned across a laptop and CI.', skip: 'A faster package manager will not fix incompatible dependency requirements or unsupported system libraries.', trial: 'Recreate one small project from its lockfile in a clean environment; compare resolved versions.', checks: ['Can a clean checkout reproduce the environment?', 'Are Python and platform constraints explicit?', 'Does CI reject an out-of-date lockfile?'], source: 'https://docs.astral.sh/uv/concepts/projects/sync/' },

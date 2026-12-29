@@ -1,10 +1,12 @@
+import { EngineeringCase } from './campus/EngineeringCase';
 import { useState } from 'react';
 import type { Data } from '../types';
 import type { Store } from '../ui';
 import { External,Heading } from '../ui';
-export function Portfolio({ data, store }: {
+export function Portfolio({ data, store, id }: {
   data: Data;
   store: Store;
+  id?: string;
 }) {
   const { draft } = store.progress;
   const [saved, setSaved] = useState(false);
@@ -12,6 +14,7 @@ export function Portfolio({ data, store }: {
   function exportDraft() { const text = '# ' + (draft.title || 'My project') + '\n\n' + fields.slice(1).map(([key, label]) => '## ' + label + '\n\n' + (draft[key] || 'Add your evidence here.')).join('\n\n'); store.download('my-project-case-study.md', text, 'text/markdown'); }
   return <>
     <Heading eyebrow="THE PORTFOLIO SHELF" title="Show what you can explain.">A working demo matters. So do your design choices, your tests and what you learned when things failed.</Heading>
+    <EngineeringCase key={id} store={store} initial={id}/>
     <section className="card case-study">
       <span className="eyebrow">CASE STUDY / THIS VERY PROJECT</span>
       <h2>Little Orbit: a discovery-to-learning world</h2>

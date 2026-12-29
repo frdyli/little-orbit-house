@@ -28,6 +28,9 @@ export interface Result {
 export interface CodeRun {
     id: string;
     exerciseId: string;
+    route?: number;
+    tradeoff?: string;
+    usedReference?: boolean;
     revision: string;
     title: string;
     language: Language;
@@ -38,7 +41,10 @@ export interface CodeRun {
     results: Result[];
 }
 export function validRun(v: unknown): v is CodeRun { if (!v || typeof v !== 'object')
-    return false; const r = v as CodeRun; return ['id', 'exerciseId', 'revision', 'title', 'code', 'explanation', 'at'].every(k => typeof (r as unknown as Record<string, unknown>)[k] === 'string') && Number.isFinite(Date.parse(r.at)) && ['javascript', 'python', 'sql'].includes(r.language) && Array.isArray(r.concepts) && r.concepts.every(c => typeof c === 'string') && Array.isArray(r.results) && r.results.length > 0 && r.results.every(x => typeof x.name === 'string' && typeof x.pass === 'boolean'); }
+    return false; const r = v as CodeRun; if (r.route !== undefined && (!Number.isSafeInteger(r.route) || r.route < 1)) return false;
+    if (r.tradeoff !== undefined && typeof r.tradeoff !== 'string') return false;
+    if (r.usedReference !== undefined && typeof r.usedReference !== 'boolean') return false;
+    return ['id', 'exerciseId', 'revision', 'title', 'code', 'explanation', 'at'].every(k => typeof (r as unknown as Record<string, unknown>)[k] === 'string') && Number.isFinite(Date.parse(r.at)) && ['javascript', 'python', 'sql'].includes(r.language) && Array.isArray(r.concepts) && r.concepts.every(c => typeof c === 'string') && Array.isArray(r.results) && r.results.length > 0 && r.results.every(x => typeof x.name === 'string' && typeof x.pass === 'boolean'); }
 export const passed = (r: CodeRun) => r.results.length > 0 && r.results.every(t => t.pass);
 export function completedConcepts(runs: Record<string, CodeRun>): Set<string> { return new Set(Object.values(runs).filter(passed).flatMap(r => r.concepts)); }
 export function sgtDay(at = new Date()): string { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Singapore', year: 'numeric', month: '2-digit', day: '2-digit' }).format(at); }

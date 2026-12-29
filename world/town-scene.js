@@ -6,7 +6,11 @@ import { pathTo, walkable, SPOTS, setHomeLayout } from './model.js';
 export function createScene(canvas) {
     const renderer = new T.WebGLRenderer({ canvas, antialias: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-    renderer.setSize(innerWidth, innerHeight);
+    // CSS owns layout. Resize only the drawing buffer, since a slow GPU can
+    // delay the resize event after the mobile viewport has already changed.
+    const width = canvas.clientWidth || innerWidth;
+    const height = canvas.clientHeight || innerHeight;
+    renderer.setSize(width, height, false);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     renderer.outputColorSpace = T.SRGBColorSpace;
@@ -15,7 +19,7 @@ export function createScene(canvas) {
     const scene = new T.Scene();
     scene.background = new T.Color('#dde8dc');
     scene.fog = new T.Fog('#dde8dc', 34, 85);
-    const camera = new T.PerspectiveCamera(43, innerWidth / innerHeight, .1, 140);
+    const camera = new T.PerspectiveCamera(43, width / height, .1, 140);
     camera.position.set(-5, 18, 24);
     const hemi = new T.HemisphereLight('#fff6df', '#8da490', 2.6), sun = new T.DirectionalLight('#fff0d5', 3);
     sun.position.set(-14, 25, 14);

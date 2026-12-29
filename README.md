@@ -8,6 +8,20 @@ A React + TypeScript discovery and learning app paired with a Three.js explorati
 
 The public feed is scheduled every 3 hours through GitHub Actions. Actual runs can be delayed. The UI shows collection timestamps and per-source health. Star growth needs a real baseline, so it starts pending. Private progress is local and does not sync between devices.
 
+## From discovery to practice
+
+[Tech briefing](https://frdyli.github.io/little-orbit-house/) · [Research papers](https://frdyli.github.io/little-orbit-house/#discover/papers) · [Saved sources and private notes](https://frdyli.github.io/little-orbit-house/#discover/saved) · [Time-series lab](https://frdyli.github.io/little-orbit-house/#studio/time-series)
+
+Pick a field in the briefing. The first three slots favor a dated change, recent measured GitHub growth and a research paper. A guided trial or a young repository can fill an empty slot. The ranking uses source metadata and explicit rules in [briefing.ts](app/src/domain/briefing.ts). It does not estimate user counts. A selected field also suggests a foundation to revisit.
+
+Open a source to find its original link, a suggested experiment and related practice. Type a note with a tag such as `#time-series` to make it searchable in the collection. Each note uses the same source key as a learning quest, so revisions, recall and Markdown export stay together. Bookmarks retain a small local excerpt when a source rotates out of the live feed. Export a private backup before clearing browser storage or changing devices.
+
+[Play Orbit Post](https://frdyli.github.io/little-orbit-house/#home/dispatch-1) · [Open the code](https://frdyli.github.io/little-orbit-house/#labs/dispatch-1)
+
+Follow a delayed address change through a delivery system. The map, isolated JavaScript worker and optional pasted model reply all use the same eight inputs. The reference computes the highest eligible version. The exercise tests a single-pass implementation against that reference. It assumes a source-assigned version per parcel, and does not simulate a particular provider's event format.
+
+Puzzle links carry a deterministic route number. Passing runs, explanations and trade-offs are private. The engineering case export includes code and test results, so review it before sharing. A saved run that matches the supplied reference is labelled accordingly.
+
 ## A useful little village
 
 [Play the bakery repair](https://frdyli.github.io/little-orbit-house/play/?quest=bakery) · [Design review and inspirations](docs/playful-learning-design.md)
@@ -38,7 +52,7 @@ python -m http.server 8080 --directory site
 
 [Architecture review, audit, tradeoffs and expansion guide](docs/architecture-review.md)
 
-Content packs define 23 prerequisite-linked foundations and 18 world districts. Source-derived practice activities use reusable templates and renderers. The current feed is bounded; retained monthly archive pages and weekly boards preserve discoveries. Learner entries pin activity revisions and keep evidence, recall answers and review dates privately. Backups can be merged into another browser.
+Content packs define 24 prerequisite-linked foundations and 18 world districts. Source-derived practice activities use reusable templates and renderers. The current feed is bounded; retained monthly archive pages and weekly boards preserve discoveries. Learner entries pin activity revisions and keep evidence, recall answers and review dates privately. Backups can be merged into another browser.
 
 
 - `content`: versioned concept graph, practice templates and world expansion packs.

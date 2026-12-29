@@ -14,10 +14,70 @@ def pdf_fixture():
  out=b'%PDF-1.4\n';offsets=[]
  for i,obj in enumerate(objects,1):offsets.append(len(out));out+=f'{i} 0 obj\n'.encode()+obj+b'\nendobj\n'
  xref=len(out);out+=b'xref\n0 6\n0000000000 65535 f \n'+b''.join(f'{n:010d} 00000 n \n'.encode() for n in offsets)+f'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF'.encode();return out
+def check_orbit_post(browser):
+  context = browser.new_context(viewport={'width': 1400, 'height': 980})
+  page = context.new_page()
+  errors = []
+  page.on('pageerror', lambda error: errors.append(str(error)))
+  page.goto(base + '/?source=private#home/dispatch-1')
+  page.locator('.pin-Garden').click()
+  expect(page.locator('.post-hint')).to_contain_text('newer')
+  page.locator('.pin-Bakery').click()
+  expect(page.locator('.post-hint')).to_contain_text('pending')
+  page.locator('.pin-Library').click()
+  expect(page.locator('.post-hint')).to_contain_text('Delivered')
+  page.locator('.post-card').screenshot(path='test-results/orbit-post.png')
+  page.get_by_role('link', name='Fix the delivery code').click()
+  expect(page.locator('.post-outcome')).to_contain_text('Bakery')
+  page.get_by_role('button', name='Highest approved version').click()
+  expect(page.locator('.post-outcome')).to_contain_text('Library')
+  page.get_by_label('Trace case').select_option('4')
+  expect(page.locator('.post-outcome')).to_contain_text('Garden')
+  page.locator('.post-comparison summary').click()
+  page.get_by_label('Model reply', exact=True).fill('[]')
+  page.get_by_role('button', name='Compare on map').click()
+  expect(page.locator('.post-comparison [role=alert]')).to_contain_text('exactly 8')
+  page.get_by_label('Model reply', exact=True).fill(json.dumps(['Library']*4+['Garden','Garden','Library','Garden']))
+  page.get_by_role('button', name='Compare on map').click()
+  expect(page.locator('.post-comparison')).to_contain_text('Model matched 8/8')
+  page.locator('.post-comparison summary').click()
+  page.get_by_role('button',name='Run code & tests').click()
+  expect(page.locator('.fixture-results .fail')).to_have_count(6)
+  expect(page.locator('.post-methods [aria-pressed=true]')).to_contain_text('Your code')
+  page.locator('.post-lab').screenshot(path='test-results/orbit-replay.png')
+  page.get_by_text('Compare with a reference',exact=False).click()
+  page.get_by_role('button',name='Try reference implementation').click()
+  page.get_by_role('button',name='Run code & tests').click()
+  expect(page.locator('.fixture-results .pass')).to_have_count(8)
+  page.get_by_label('Explain your code fix').fill('The delayed first update undid the second. Keep the highest approved version.')
+  page.get_by_label('Design trade-off').fill('For earlier states I need to retain an event log.')
+  page.get_by_role('button',name='Keep coding evidence').click()
+  expect(page.get_by_role('status').last).to_contain_text('+6 seeds')
+  page.get_by_role('button',name='Keep coding evidence').click()
+  expect(page.get_by_role('status').last).to_contain_text('already claimed')
+  page.get_by_role('button',name='Reset starter').click()
+  expect(page.get_by_role('button',name='Keep coding evidence')).to_be_disabled()
+  page.get_by_text('Preview my engineering case study').click()
+  expect(page.locator('.post-score')).to_contain_text('8/8')
+  with page.expect_download() as saved:
+    page.get_by_role('button', name='Export engineering case').click()
+  body = saved.value.path().read_text()
+  assert 'event log' in body and '#home/dispatch-1' in body and '?source' not in body
+  expect(page.get_by_label('Project title',exact=True)).to_have_value('')
+  page.set_viewport_size({'width':390,'height':844})
+  for route,selector in [('home/dispatch-1','.post-card'), ('labs/dispatch-1','.post-replay'), ('portfolio','.post-brief')]:
+    page.goto(base + '/#' + route)
+    expect(page.locator(selector)).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),route
+    page.locator(selector).screenshot(path='test-results/parcel-mobile-'+route.split('/')[0]+'.png')
+  assert not errors, errors
+  context.close()
+
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,args=['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
  page=browser.new_page(viewport={'width':1440,'height':1050});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  try:
+  check_orbit_post(browser)
   page.goto(base+'/#library');expect(page.get_by_label('Import textbook')).to_be_enabled()
   page.get_by_label('Import textbook').set_input_files({'name':'My SWE chapter.md','mimeType':'text/markdown','buffer':b'# Atomic requests\n\nIdempotency ensures repeated delivery applies a business operation only once.\n\n# Containers\n\nPersistence separates useful application data from the lifecycle of a replaceable container.'})
   expect(page.locator('.source-reader')).to_contain_text('Atomic requests')

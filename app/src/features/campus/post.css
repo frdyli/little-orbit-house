@@ -1,0 +1,134 @@
+.post-welcome,.post-shortcuts,.post-heading,.post-kicker,.post-tally {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+}
+@media(max-width:960px) {
+  .parcel-map:after {display:none}
+}
+.post-welcome {margin-bottom:25px}
+.post-welcome .page-heading {margin:0}
+.post-welcome .eyebrow, .post-heading .eyebrow {color:#637750}
+.post-welcome .primary,.post-card .primary,.post-heading .primary,.post-brief .primary {
+  background:#265d54; font-size:13px; font-weight:600; padding:11px 17px; border-radius:12px;
+}
+.post-welcome .primary:hover,.post-card .primary:hover,.post-heading .primary:hover {background:#1c493f}
+.post-shortcuts {justify-content:flex-start; gap:12px 28px; padding:19px 0; border-bottom:1px solid var(--line); font-size:13px; font-weight:600}
+.post-card,.post-replay {
+  background:#fffcf3; color:#254c41; border:1px solid #dcded0; border-radius:24px;
+  overflow:hidden; box-shadow:0 6px 0 #334b3b08; display:grid;
+  grid-template-columns:minmax(334px, .9fr) minmax(0,1.25fr);
+}
+.post-desk {padding:clamp(22px,2.1vw,36px); align-self:center; min-width:0}
+.post-kicker {font-size:10px; text-transform:uppercase; letter-spacing:1.4px; color:#7d6453; font-weight:700}
+.post-kicker span {background:#fbe1cf; color:#8d422f; font-size:11px; padding:4px 10px; border-radius:7px}
+.post-desk h2 {margin:15px 0 10px; font-size:clamp(31px,2.6vw,43px); text-wrap:balance}
+.post-desk p,.post-brief p,.post-replay p,.post-comparison p {color:#506254; line-height:1.55}
+.post-desk .actions {gap:10px 18px; font-size:13px; font-weight:600}
+.post-events {list-style:none; padding:0; margin:12px 0}
+.post-events li {display:flex; align-items:center; gap:13px; padding:7px 0; border-bottom:1px dashed #dbdaca; margin:0}
+.post-events small {color:#727266; font-size:12px}
+.post-events code {color:#665078; background:#f0e8f4; border-radius:5px; font-weight:bold; padding:1px 6px}
+.post-events span {font-size:12px; margin-left:auto; font-weight:600; color:#37714f}
+.post-events .pending {color:#965326}
+.post-hint {font-size:13px; font-weight:500; min-height:42px; margin:14px 0 10px; line-height:1.45}
+.post-hint.right {color:#186447}
+.post-hint.retry {color:#99462d}
+.post-share {max-width:100%; min-width:0}
+.post-share button {display:inline-flex; align-items:center; gap:6px; font-weight:600; background:none; font-size:12px; padding:9px 0; border:none; color:#355b52}
+.post-share button:hover {text-decoration:underline}
+.post-share input {max-width:180px; display:block}
+.parcel-map {align-self:stretch; overflow:hidden; display:grid; align-items:center; position:relative;
+  background:linear-gradient(#bce4ec 0%,#bce4ec 48%,#acd28c 50%,#acd28c 100%); isolation:isolate}
+.parcel-map svg {display:block; width:100%; grid-area:1/1}
+.parcel-map:after {content:''; display:block; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to bottom,#bce4ec 0,transparent 12%,transparent 83%,#acd28c 95%); z-index:0}
+.map-pin {
+  grid-area:1/1; position:relative; justify-self:start; align-self:center; transform:translate(-50%,-50%);
+  font:700 clamp(12px,1vw,15px)/1 'DM Sans',system-ui,sans-serif; display:block; z-index:1;
+  padding:10px 16px; color:#214f48; background:#fffdf4;
+  border:2px solid #fff; box-shadow:0 3px 0 #235b5440,0 3px 10px #47665619; border-radius:30px;
+}
+.parcel-map .map-pin {z-index:2}
+.map-pin:after {content:''; position:absolute; width:10px; height:10px; bottom:-6px; left:calc(50% - 5px);
+  background:inherit; transform:rotate(45deg); box-shadow:2px 2px 0 #235b5426}
+.pin-Bakery {left:17.74%; top:-14%}
+.pin-Library {left:50%; top:-31%}
+.pin-Garden {left:82.2%; top:-17%}
+button.map-pin:hover,.map-pin.is-here {background:#275a50; color:white; border-color:#275a50}
+.map-pin.is-here {outline:3px solid #ffe49e}
+@media(prefers-reduced-motion:no-preference) {
+  .parcel-trail {animation:post-travel 1s linear 2}
+  .postie {animation:post-bob 3.4s ease-in-out infinite}
+  button.map-pin {transition:background .2s,translate .2s}
+  button.map-pin:hover {translate:0 -3px}
+}
+@keyframes post-travel {to {stroke-dashoffset:-30}}
+@keyframes post-bob {50% {transform:translateY(-5px)}}
+@media(max-width:1120px) {
+  .post-card,.post-replay {grid-template-columns:minmax(303px, .95fr) minmax(0,1.15fr)}
+  .post-desk {padding:22px}
+  .post-desk h2 {font-size:30px}
+  .post-desk .primary {padding:10px 12px;font-size:12px}
+  .post-desk .actions {gap:8px}
+  .map-pin {padding:9px 11px}
+}
+@media(max-width:960px) {
+  .post-card,.post-replay {grid-template-columns:1fr}
+  .post-card .parcel-map,.post-replay .parcel-map {grid-row:1}
+  .parcel-map {aspect-ratio:620/390; width:100%}
+  .post-hint {min-height:0}
+}
+@media(max-width:560px) {
+  .post-welcome .primary {padding:7px 11px; font-size:12px}
+  .post-welcome {margin-bottom:16px}
+  .post-welcome .page-heading h1 {font-size:32px; margin-bottom:6px}
+  .post-welcome .page-heading p {font-size:13px}
+  .post-card,.post-replay {border-radius:17px}
+  .post-desk {padding:17px}
+  .post-desk h2 {font-size:27px;margin:10px 0}
+  .post-desk p {font-size:13px}
+  .post-events li {gap:9px; padding:5px 0}
+  .post-shortcuts {gap:8px 16px;font-size:12px}
+  .map-pin {font-size:12px; padding:8px 10px}
+  .pin-Library {top:-32%}
+  .pin-Garden {top:-19%}
+}
+.embedded .post-replay {grid-template-columns:1fr}
+.embedded .post-replay .parcel-map {width:100%;max-width:520px;aspect-ratio:620/390;justify-self:center}
+.post-lab {margin-bottom:24px}
+.post-lab > p {color:#556b61; margin:5px 0 15px}
+.post-heading h2,.post-brief h2 {margin:12px 0 4px; color:#244a42}
+.post-methods {display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+.post-methods button {font-size:13px; padding:8px 12px; border-radius:12px; color:#30584c}
+.post-methods button[aria-pressed=true] {background:#275a50; border-color:#275a50; color:white}
+.post-methods strong {padding:2px 5px; border-radius:6px; background:#a1bb952f; margin-left:4px}
+.post-step {display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:7px; align-items:center}
+.post-step button {padding:8px 12px}
+.post-step :disabled {cursor:default}
+.post-step select,.post-brief select {padding:9px; border-radius:10px; background:white; max-width:100%; min-width:0; font-size:13px}
+.post-tally {font-size:13px; margin-top:14px}
+.post-outcome {padding:11px 14px; font-size:13px; border-radius:12px; margin-bottom:12px; color:#365943; background:#e4efdf}
+.post-outcome.fail {color:#7b3b27; background:#fce6d9}
+.post-outcome strong {display:block; margin:0 0 4px}
+.post-extras {display:grid; gap:15px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:18px; align-items:start}
+.post-extras details {border:1px solid #dae4d7; padding:14px 17px; background:#fffefa; border-radius:14px}
+.post-extras p {color:#435d4f}
+.post-extras summary,.post-brief summary {color:#325b4d; cursor:pointer; font-weight:600}
+.post-extras details[open] summary {margin-bottom:10px}
+.post-extras textarea {font-size:13px; width:100%; max-width:100%; display:block; margin:8px 0; resize:vertical; padding:10px}
+.post-extras .field {margin-top:10px}
+.post-brief {background:#f1f5e9; border:1px solid #d6e0cf; border-radius:18px; padding:26px; margin-bottom:26px; overflow-wrap:anywhere}
+.post-brief p {max-width:700px; margin:11px 0}
+.post-brief .eyebrow {color:#526448}
+.post-score {padding:7px 12px; display:inline-block; border-radius:9px; background:#fffcf2; color:#31574a; margin:10px 0 6px}
+.post-score b {font-variant-numeric:tabular-nums}
+.workbench-grid > .card {min-width:0; overflow-wrap:anywhere}
+.fixture-results details {padding:8px 10px; border-radius:8px; margin:4px 0; font-size:13px}
+.fixture-results details.pass {color:#365943; background:#edf4e9}
+.fixture-results details.fail {color:#7b3b27; background:#fce6d9}
+.fixture-results details summary {cursor:pointer}
+@media(max-width:700px) {
+  .post-extras {grid-template-columns:1fr}
+  .post-brief {padding:18px}
+  .post-methods button {padding:8px 10px; font-size:12px}
+  .lab-toolbar .field,.lab-toolbar select {min-width:0; max-width:100%}
+  .workbench-grid {grid-template-columns:minmax(0,1fr)}
+}

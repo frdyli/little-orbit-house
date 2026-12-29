@@ -1,4 +1,4 @@
-import { lazy,Suspense,useEffect,useState } from 'react';
+import { lazy,Suspense,useEffect,useRef,useState } from 'react';
 import { loadData } from './data';
 import { Archive } from './features/Archive';
 import { Atlas } from './features/Atlas';
@@ -19,7 +19,11 @@ const nav = [['home', '⌂', 'Home'], ['discover', '✧', 'Discovery garden'], [
 export function App() {
   const [data, setData] = useState<Data | null>(null), [loading, setLoading] = useState(false), [route, setRoute] = useState(location.hash.slice(1) || 'home');
   const store = useProgress();
+  const checking = useRef(false);
+  const checked = useRef(0);
   async function refresh() {
+    if (checking.current) return;
+    checking.current = true;
     setLoading(true);
     try {
       const next = await loadData();
@@ -37,6 +41,8 @@ export function App() {
       });
     }
     finally {
+      checking.current = false;
+      checked.current = Date.now();
       setLoading(false);
     }
   }
@@ -44,11 +50,16 @@ export function App() {
     void refresh();
     const fn = () => setRoute(location.hash.slice(1) || 'home');
     addEventListener('hashchange', fn);
-    const timer = setInterval(() => {
-      if (!document.hidden)
-        void refresh();
-    }, 300000);
-    return () => { removeEventListener('hashchange', fn); clearInterval(timer); };
+    const resume = () => {
+      if (!document.hidden && Date.now() - checked.current >= 300000) void refresh();
+    };
+    const timer = setInterval(() => { if (!document.hidden) void refresh(); }, 300000);
+    document.addEventListener('visibilitychange', resume);
+    return () => {
+      removeEventListener('hashchange', fn);
+      document.removeEventListener('visibilitychange', resume);
+      clearInterval(timer);
+    };
   }, []);
   const [page, id] = route.split('/');
   useEffect(() => { window.scrollTo(0, 0); }, [page]);
@@ -79,7 +90,7 @@ export function App() {
           <span className={'status-dot ' + (data?.feed.last_success ? 'ok' : '')} />
           <button onClick={() => void refresh()} disabled={loading}>{loading ? 'Checking…' : 'Refresh snapshot'}</button>
         </div>
-      </div>{store.error && <p role="alert" className="notice">{store.error}</p>}{data?.errors.length ? <p className="notice" role="status">Some collections could not load: {data.errors.join(', ')}. Available collections are shown below.</p> : null}{!data ? <Empty>Opening your little corner of the internet…</Empty> : <Suspense fallback={<Empty>Opening your learning workspace…</Empty>}>{page==='library'?<Campus data={data} store={store} mode="library"/>:page==='campus'?<Campus data={data} store={store} mode={id}/>:page === 'studio' ? <Studio data={data} store={store} id={id} /> : page === 'archive' ? <Archive data={data} store={store} /> : page === 'journal' ? <Journal data={data} store={store} /> : page === 'home' ? <Home data={data} store={store} /> : page === 'discover' ? <Discovery data={data} store={store} /> : page === 'learn' ? <Learning data={data} store={store} id={id} /> : page === 'labs' ? (['workflow','webhooks','latency'].includes(id)?<Labs store={store} initial={id}/>:<Campus data={data} store={store} id={id}/>) : page === 'roadmap' ? <Roadmap data={data} store={store} /> : page === 'atlas' ? <Atlas data={data} /> : page === 'practice' ? <Practice data={data} store={store} /> : page === 'portfolio' || page === 'build' ? <Portfolio data={data} store={store} /> : <Empty>This path is still growing. <a href="#home">Return home</a>
+      </div>{store.error && <p role="alert" className="notice">{store.error}</p>}{data?.errors.length ? <p className="notice" role="status">Some collections could not load: {data.errors.join(', ')}. Available collections are shown below.</p> : null}{!data ? <Empty>Opening your little corner of the internet…</Empty> : <Suspense fallback={<Empty>Opening your learning workspace…</Empty>}>{page==='library'?<Campus data={data} store={store} mode="library"/>:page==='campus'?<Campus data={data} store={store} mode={id}/>:page === 'studio' ? <Studio data={data} store={store} id={id} /> : page === 'archive' ? <Archive data={data} store={store} /> : page === 'journal' ? <Journal data={data} store={store} /> : page === 'home' ? <Home data={data} store={store} id={id} /> : page === 'discover' ? <Discovery key={id} data={data} store={store} id={id} /> : page === 'learn' ? <Learning data={data} store={store} id={id} /> : page === 'labs' ? (['workflow','webhooks','latency'].includes(id)?<Labs store={store} initial={id}/>:<Campus data={data} store={store} id={id}/>) : page === 'roadmap' ? <Roadmap data={data} store={store} /> : page === 'atlas' ? <Atlas data={data} /> : page === 'practice' ? <Practice data={data} store={store} /> : page === 'portfolio' || page === 'build' ? <Portfolio data={data} store={store} id={id} /> : <Empty>This path is still growing. <a href="#home">Return home</a>
       </Empty>}</Suspense>}<footer>Made for curious minds, one small discovery at a time. <External url="https://github.com/frdyli/little-orbit-house">See how this home is built</External> · <a href="third-party-notices.txt">Library licences</a>
       </footer>
     </main>

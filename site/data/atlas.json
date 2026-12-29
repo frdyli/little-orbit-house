@@ -368,10 +368,13 @@
       ],
       "learnerOutput": "An educational time-aware experiment with limitations",
       "expansionWave": 4,
-      "route": "roadmap",
+      "route": "studio/time-series",
       "visual": "quant",
       "icon": "⌁",
-      "concepts": [],
+      "concepts": [
+        "time-series",
+        "ml-baselines"
+      ],
       "x": -16,
       "z": 11,
       "r": 4.5,

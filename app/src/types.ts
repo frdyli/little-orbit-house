@@ -143,6 +143,8 @@ export interface Progress {
   schemaVersion: number;
   journal: Record<string, LearningEntry>;
   saved: string[];
+  savedSources?: Record<string, Item>;
+  briefingFocus?: string;
   steps: Record<string, boolean>;
   lessons: Record<string, boolean>;
   notes: Record<string, string>;
