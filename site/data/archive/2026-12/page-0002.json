@@ -3,6 +3,313 @@
   "month": "2026-12",
   "items": [
     {
+      "id": "4c9d6d2184905ad630a7",
+      "title": "valvo2999/claude-jailbreak",
+      "url": "https://github.com/valvo2999/claude-jailbreak",
+      "description": "A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.",
+      "category": "Agents & workflows",
+      "kind": "Repository",
+      "published_at": "2026-12-22T18:53:35Z",
+      "collected_at": "2026-12-29T17:14:18.213330+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "repository",
+      "repo": "valvo2999/claude-jailbreak",
+      "stars": 148,
+      "forks": 12,
+      "language": null,
+      "topics": [
+        "adversarial-ai",
+        "ai-jailbreak",
+        "ai-jailbreaks",
+        "ai-red-teaming",
+        "ai-safety",
+        "anthropic",
+        "claude",
+        "claude-ai",
+        "claude-jailbreak",
+        "claude-uncensored",
+        "claude-uncensored-2026",
+        "claude-uncensored-prompts"
+      ],
+      "created_at": "2026-12-22T18:53:35Z",
+      "pushed_at": "2026-12-22T18:53:57Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
+      "license": "MIT",
+      "archived": false,
+      "growth_24h": {
+        "stars": 0,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
+      },
+      "growth_7d": null,
+      "review_status": "metadata-only",
+      "default_branch": "main",
+      "inspection": {
+        "repository": "valvo2999/claude-jailbreak",
+        "commit_sha": "22a1ec44fd8f31d539509a542b600a9cc7298f1e",
+        "pushed_at": "2026-12-22T18:53:57Z",
+        "checked_at": "2026-12-25T01:18:53.022445+00:00",
+        "status": "source-clues",
+        "files": [
+          {
+            "path": "README.md",
+            "url": "https://github.com/valvo2999/claude-jailbreak/blob/22a1ec44fd8f31d539509a542b600a9cc7298f1e/README.md"
+          }
+        ],
+        "dependencies": [],
+        "scripts": {},
+        "entry_points": [],
+        "readme_excerpt": "**A responsible, accessible guide to Claude jailbreaks, prompt injection, LLM security, and safer AI use.** [![Live Website](https://img.shields.io/badge/LIVE_WEBSITE-claude--jailbreak.space-D97757?style=for-the-badge)](https://claude-jailbreak.space) [![Educational Project](https://img.shields.io/badge/PURPOSE-EDUCATION-557766?style=for-the-badge)](#responsible-use) [![Independent Project](https://img.shields.io/badge/STATUS-INDEPENDENT-1e1d1a?style=for-the-badge)](#disclaimer) ## What is an AI jailbreak? An AI jailbreak is an attempt to make a language model bypass or work around its usual s",
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+      },
+      "source_hash": "2949c42b865f0e6051232979db5be2604f0aebf27f6a7d5117162e5acef13f95",
+      "first_observed": "2026-12-25T01:18:14.500401+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
+      "id": "4d213f8ee929cc6d28f2",
+      "title": "From Black Box to Glass Box: Explaining and Verifying Policy Effects in a Computable General Equilibrium Model of Korea",
+      "url": "https://arxiv.org/abs/2612.42219",
+      "description": "arXiv:2612.42219v1 Announce Type: new Abstract: Computable general equilibrium (CGE) models are widely used in policy analysis but are often called \"black boxes.\" Prices, output, and income are determined jointly. This makes it difficult to see how data and assumptions shape policy effects. We propose a method that links the model's equations in the order of calculation. We then trace policy results back through this computation chain to coefficients and source data. Using Korean data for 2020, we build a social accounting matrix and a static national CGE model. In our simulation, the central government transfers 10 trillion won to households in the lowest income quintile without additional financing. Real investment in domestically produced goods falls by 8.755 trillion won. Both the central government and the recipient households save l",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2026-12-29T00:00:00-05:00",
+      "collected_at": "2026-12-29T17:13:53.128033+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "a429a806256d54d0a2a3adf80b2744acf126e9c35cb33581381894a7097654c0",
+      "first_observed": "2026-12-29T17:13:34.167084+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
+      "id": "4dc1b7a8c0508de0bbda",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography We're publishing a joint statement with OpenAI on recent advances in cryptography, ",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "description": "Official company news. Open the original announcement for exact changes and availability.",
+      "category": "Models & local AI",
+      "kind": "Company announcement",
+      "published_at": null,
+      "collected_at": "2026-12-29T17:13:53.271627+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "announcement",
+      "date_note": "Publication date not extracted; ordered by collection only.",
+      "source_hash": "bf20d3faee78f912c98f2518d8b05c876116ac58dc2563ecfd9c200175d2f071",
+      "first_observed": "2026-12-15T08:45:55.269670+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
+      "id": "4de6340f33d3a43b0f4e",
+      "title": "oy-ai/konyok",
+      "url": "https://github.com/oy-ai/konyok",
+      "description": "Local LLM inference engine in Rust for Macs with Apple silicon. More than 2x llama.cpp at 64 parallel requests. OpenAI-compatible server, GGUF, continuous batching, MTP.",
+      "category": "Latency & performance",
+      "kind": "Repository",
+      "published_at": "2026-12-22T11:17:45Z",
+      "collected_at": "2026-12-29T17:14:18.209380+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "repository",
+      "repo": "oy-ai/konyok",
+      "stars": 800,
+      "forks": 9,
+      "language": "Rust",
+      "topics": [
+        "ai",
+        "apple-silicon",
+        "continuous-batching",
+        "cubecl",
+        "gguf",
+        "gpu",
+        "inference-engine",
+        "llama-cpp",
+        "llm",
+        "llm-inference",
+        "local-llm",
+        "machine-learning"
+      ],
+      "created_at": "2026-12-22T11:17:45Z",
+      "pushed_at": "2026-12-28T18:17:19Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
+      "license": "Apache-2.0",
+      "archived": false,
+      "growth_24h": {
+        "stars": 85,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
+      },
+      "growth_7d": null,
+      "review_status": "metadata-only",
+      "default_branch": "main",
+      "inspection": {
+        "repository": "oy-ai/konyok",
+        "commit_sha": "6288ed518260fb454c5c471f65362d48bcd8ab66",
+        "pushed_at": "2026-12-27T21:21:07Z",
+        "checked_at": "2026-12-28T01:02:49.587305+00:00",
+        "status": "source-clues",
+        "files": [
+          {
+            "path": "README.md",
+            "url": "https://github.com/oy-ai/konyok/blob/6288ed518260fb454c5c471f65362d48bcd8ab66/README.md"
+          }
+        ],
+        "dependencies": [],
+        "scripts": {},
+        "entry_points": [],
+        "readme_excerpt": "# konyok English · [Русский](README.ru.md) · [简体中文](README.zh.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Čeština](README.cs.md) A local LLM engine in Rust. Built for Macs. **[Download for Mac](https://github.com/oy-ai/konyok/releases/latest)** (or [the file itself](https://github.com/oy-ai/konyok/releases/latest/download/konyok-macos-arm64.tar.gz)) **More than 2x llama.cpp 1.2.0 at 64 requests at once. 1,036 tokens per second against 492, on one Mac Studio.** Generation only, prompt time left out: 1,535 against 624. That is all 64 requests together. O",
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified.",
+        "stale": true
+      },
+      "source_hash": "b52c78a6ea7db60e909e97ce15710c4da5253d61118971b4fab11f3c350714fe",
+      "first_observed": "2026-12-28T01:02:14.128032+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
+      "id": "4defbdddee9096f0c340",
+      "title": "Amazon WorkSpaces Applications adds storage connector re-authentication",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/appstream-2-0-storage-re-authentication",
+      "description": "Amazon WorkSpaces Applications now supports re-authentication for external storage connectors, allowing customers to require users to re-authenticate their Google Drive and Microsoft OneDrive credentials at the start of each streaming session. Previously, users who connected via the same streaming URL retained their storage authentication across multiple sessions, which could pose security risks in shared workstation scenarios or environments with strict compliance requirements. With the new StorageConnectorAuthentication setting, customers can now control authentication behavior through the WorkSpaces Applications APIs or Console. This feature helps organizations maintain tighter control over access to external cloud storage resources and reduces the risk of unauthorized access. Development teams that regularly access design files stored",
+      "category": "Infrastructure & cloud",
+      "kind": "Official feed",
+      "published_at": "2026-12-17T16:00:00+00:00",
+      "collected_at": "2026-12-18T00:32:07.685077+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "announcement",
+      "publisher": "AWS What is New",
+      "source_hash": "e659ef5a8bdfa5404b101e23f6aca54b32e05f2e636a70517f18f6e3c6ae5b08",
+      "first_observed": "2026-12-17T19:43:34.037868+00:00",
+      "last_observed": "2026-12-18T00:31:55.046660+00:00"
+    },
+    {
+      "id": "4e15380ee7ce05b52ce0",
+      "title": "The judgement bubble",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "description": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+      "category": "Models & local AI",
+      "kind": "Official feed",
+      "published_at": "2026-12-15T18:00:00+00:00",
+      "collected_at": "2026-12-18T21:56:06.371913+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "announcement",
+      "publisher": "OpenAI news",
+      "source_hash": "044749fc3d6d96c330090bdfaa229dc3f00fad2edb7078d6fc1a4e91003f40b2",
+      "first_observed": "2026-12-16T03:37:24.188400+00:00",
+      "last_observed": "2026-12-18T21:55:56.564721+00:00"
+    },
+    {
+      "id": "4e5d16acea5a305682cd",
+      "title": "RMvdesi/obsidian-prism",
+      "url": "https://github.com/RMvdesi/obsidian-prism",
+      "description": "Optical UI, damped-spring choreography, 512K shallow-water vial, pixel mascots & dual-mode thought suite for Antigravity (GPL-3.0)",
+      "category": "Graphs & networks",
+      "kind": "Repository",
+      "published_at": "2026-11-17T02:50:21Z",
+      "collected_at": "2026-12-16T17:11:11.044526+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "repository",
+      "repo": "RMvdesi/obsidian-prism",
+      "stars": 5765,
+      "forks": 274,
+      "language": "JavaScript",
+      "topics": [
+        "antigravity",
+        "desktop-customization",
+        "developer-tools",
+        "gplv3",
+        "optical-ui",
+        "spring-animation",
+        "theme",
+        "ui-theme",
+        "webgl2"
+      ],
+      "created_at": "2026-11-17T02:50:21Z",
+      "pushed_at": "2026-12-15T11:09:41Z",
+      "checked_at": "2026-12-16T17:10:35.272781+00:00",
+      "license": "GPL-3.0",
+      "archived": false,
+      "growth_24h": null,
+      "growth_7d": null,
+      "review_status": "metadata-only",
+      "default_branch": "main",
+      "source_hash": "9fd4f3c4c67641358e1075f74e5fd667ead84ec9f9f39ebf7a50cd4237844c6a",
+      "first_observed": "2026-12-15T08:46:10.231991+00:00",
+      "last_observed": "2026-12-16T17:10:35.272781+00:00",
+      "inspection": {
+        "repository": "RMvdesi/obsidian-prism",
+        "commit_sha": "41c40706f41fc8d17abb132ff6c3e167800d33c9",
+        "pushed_at": "2026-12-15T11:09:41Z",
+        "checked_at": "2026-12-16T07:19:21.737867+00:00",
+        "status": "source-clues",
+        "files": [
+          {
+            "path": "package.json",
+            "url": "https://github.com/RMvdesi/obsidian-prism/blob/41c40706f41fc8d17abb132ff6c3e167800d33c9/package.json"
+          },
+          {
+            "path": "README.md",
+            "url": "https://github.com/RMvdesi/obsidian-prism/blob/41c40706f41fc8d17abb132ff6c3e167800d33c9/README.md"
+          }
+        ],
+        "dependencies": [],
+        "scripts": {
+          "test": "node --test --test-concurrency=4 test/*.test.mjs test/gates/*.test.mjs",
+          "test:gates": "node scripts/run-tests.mjs --gates",
+          "test:fast": "node scripts/run-tests.mjs --fast",
+          "version:check": "node scripts/bump-version.mjs --check",
+          "compat:probe": "node scripts/probe-host-compat.mjs",
+          "workbench": "node workbench/server.cjs",
+          "inject": "node inject.js",
+          "watch": "node inject.js --watch"
+        },
+        "entry_points": [],
+        "readme_excerpt": "# Obsidian Prism **A native optical UI suite for Google Antigravity** **English (Current)** | [简体中文](./docs/README.zh-CN.md) Four dark & daylight themes · Right-hand Prism Dock · 2D Flat Periodic Model Picker (default) & Optional 3D DLC · 512K context vial · Reasoning effort slider · Pixel companions · Static / Live Video & Scene Wallpaper · Optional Chat Mode [**Roadmap & Channel Registry**](./docs/ROADMAP.md) · [**Host Compatibility Matrix**](./docs/host-compat/matrix.md) · [**Changelog**](./CHANGELOG.md) · [**Releases**](https://github.com/RMvdesi/obsidian-prism/releases) · [**Discussions**",
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+      }
+    },
+    {
+      "id": "4e7a0194f643cd3eaf96",
+      "title": "Amazon S3 server access logs now support field selection through Amazon CloudWatch",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch",
+      "description": "Amazon S3 server access logs delivered through Amazon CloudWatch Logs let you choose which logging fields to include. Leave out the fields you don't need to reduce the size of your logs and the cost of storing and ingesting them. Keep only the details that matter for security, auditing, or cost analysis. Field selection for S3 server access logs through Amazon CloudWatch is rolling out to all AWS Regions over the next few weeks. To learn more, visit the server access logging section of the Amazon S3 User Guide .",
+      "category": "Infrastructure & cloud",
+      "kind": "Official feed",
+      "published_at": "2026-12-17T17:00:00+00:00",
+      "collected_at": "2026-12-18T17:42:17.429341+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "announcement",
+      "publisher": "AWS What is New",
+      "source_hash": "0b7a93b336afafd272def623190d5689cb43c4db3211eb6eb075ea1de924a65e",
+      "first_observed": "2026-12-18T00:31:55.046660+00:00",
+      "last_observed": "2026-12-18T17:42:02.251196+00:00"
+    },
+    {
+      "id": "4e8d7ac29fe69b03c9dc",
+      "title": "How Meesho lets AI clear low-risk pull requests",
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "description": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.",
+      "category": "Models & local AI",
+      "kind": "Official feed",
+      "published_at": "2026-12-15T08:00:00+00:00",
+      "collected_at": "2026-12-18T21:56:06.371957+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "announcement",
+      "publisher": "OpenAI news",
+      "source_hash": "4f7b0e945a1e3c6fbc4037c81e05666f6a061aec3165e6570cbfd4fd93514dea",
+      "first_observed": "2026-12-16T03:37:24.188400+00:00",
+      "last_observed": "2026-12-18T21:55:56.564721+00:00"
+    },
+    {
       "id": "4ea92d815d5bbfea709a",
       "title": "wilsonfreitas/awesome-quant",
       "url": "https://github.com/wilsonfreitas/awesome-quant",
@@ -10,13 +317,13 @@
       "category": "Quant research",
       "kind": "Repository",
       "published_at": "2015-09-30T09:53:49Z",
-      "collected_at": "2026-12-29T07:01:07.489123+00:00",
+      "collected_at": "2026-12-29T17:14:18.215110+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "wilsonfreitas/awesome-quant",
-      "stars": 31906,
-      "forks": 4736,
+      "stars": 31915,
+      "forks": 4747,
       "language": "Python",
       "topics": [
         "algorithmic-trading-engine",
@@ -34,7 +341,7 @@
       ],
       "created_at": "2015-09-30T09:53:49Z",
       "pushed_at": "2026-12-29T01:06:58Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": null,
       "archived": false,
       "growth_24h": null,
@@ -65,7 +372,7 @@
       },
       "source_hash": "ddd6818dc11a4c1c152d40a2971f00db879030ba353f6330aff8d23e22bce65e",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "4ec0235d92f4c691b563",
@@ -109,14 +416,14 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-18T16:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.573128+00:00",
+      "collected_at": "2026-12-29T17:13:52.223841+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Google AI",
       "source_hash": "c0db67a330b59471f0a1da7f9e378ebfeaabfdb9dfcfd5bb05f390eb164b7720",
       "first_observed": "2026-12-18T21:55:56.564721+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "4fab33da78714cc20d4d",
@@ -126,14 +433,14 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-23T00:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.407200+00:00",
+      "collected_at": "2026-12-29T17:13:51.904821+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "OpenAI news",
       "source_hash": "b69a200bdc28ce38088d1a35840106981d7a22e60c43123282d16a7f90982b83",
       "first_observed": "2026-12-24T10:16:10.569273+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "50b5fa59055176e12703",
@@ -196,6 +503,24 @@
       "last_observed": "2026-12-17T12:57:49.526947+00:00"
     },
     {
+      "id": "517ef88b45b83219761c",
+      "title": "State-Conditional Trading Behavior Across Onchain Execution Identities",
+      "url": "https://arxiv.org/abs/2612.41768",
+      "description": "arXiv:2612.41768v1 Announce Type: new Abstract: Uniswap v3 swaps are signed by addresses whose trades can be followed over time. If addresses respond differently to market conditions, modeling this should improve order-flow forecasts. Two models give each address its own propensity to buy; one shares the response to the lagged market state, the other varies it by latent class. The class model improves held-out log score by 0.108 nats per swap in the development pool and passes a pre-specified test in three of four overlapping pools. Responses differ across addresses, although an exploratory rule based on past trading recovers most of the gain in three pools.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2026-12-29T00:00:00-05:00",
+      "collected_at": "2026-12-29T17:13:53.127910+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "65e08ce44ae4920c5fbcd64a5790c73d619604cc1b23f7fc5e59418222fad996",
+      "first_observed": "2026-12-29T17:13:34.167084+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
       "id": "519ef35cf2b9811cc8ec",
       "title": "Announcing TypeScript 7.0 RC",
       "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-rc",
@@ -203,14 +528,14 @@
       "category": "Languages & runtimes",
       "kind": "Official feed",
       "published_at": "2026-06-18T14:31:17+00:00",
-      "collected_at": "2026-12-29T07:00:45.927558+00:00",
+      "collected_at": "2026-12-29T17:13:52.597183+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "TypeScript team",
       "source_hash": "388576437dab035810ed46db412db53b29699a7dfcaecfb87322d3dda54e00b0",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "5232e4b68b587092bc7d",
@@ -280,14 +605,14 @@
       "category": "ML & evaluation",
       "kind": "Official feed",
       "published_at": "2026-12-21T17:08:49+00:00",
-      "collected_at": "2026-12-29T07:00:45.622734+00:00",
+      "collected_at": "2026-12-29T17:13:52.323310+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Hugging Face blog",
       "source_hash": "94e8e25027ba3581e2410ae1d5e1774d0152a5bcabf902e3d879533753fe2ed7",
       "first_observed": "2026-12-21T22:36:53.888371+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "52cfeb20c1600bead3e5",
@@ -314,13 +639,13 @@
       "category": "Skills & MCP",
       "kind": "Repository",
       "published_at": "2025-08-04T14:16:16Z",
-      "collected_at": "2026-12-29T07:01:07.485539+00:00",
+      "collected_at": "2026-12-29T17:14:18.211206+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "farion1231/cc-switch",
-      "stars": 164820,
-      "forks": 10665,
+      "stars": 164987,
+      "forks": 10676,
       "language": "Rust",
       "topics": [
         "ai-tools",
@@ -337,27 +662,27 @@
         "opencode"
       ],
       "created_at": "2025-08-04T14:16:16Z",
-      "pushed_at": "2026-12-29T03:56:52Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T15:55:32Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 186,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 287,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 1755,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 1771,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "c1b39afb525eeb0dfc1ce97a3cfb624cb303252511c82278b8a5ee814cdc4c86",
       "first_observed": "2026-12-15T08:46:10.233583+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "farion1231/cc-switch",
         "commit_sha": "b87db925abab8dfcff6e5cb7df31d9a3523f9be8",
@@ -420,13 +745,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-10-25T08:09:52Z",
-      "collected_at": "2026-12-29T07:01:07.478986+00:00",
+      "collected_at": "2026-12-29T17:14:18.204655+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "ccch1mneyyy/dsh-Go",
-      "stars": 83839,
-      "forks": 3482,
+      "stars": 84569,
+      "forks": 3500,
       "language": "Dart",
       "topics": [
         "ai-agent",
@@ -442,27 +767,27 @@
         "llm"
       ],
       "created_at": "2026-10-25T08:09:52Z",
-      "pushed_at": "2026-12-29T04:09:02Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T16:53:59Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "AGPL-3.0",
       "archived": false,
       "growth_24h": {
-        "stars": 1130,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 1231,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 14539,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 14447,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "3ea893e6c43e589b580a9856b1ac6814d7c8d77d00c5934bd53f95dffa2c7679",
       "first_observed": "2026-12-15T08:46:10.231751+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "ccch1mneyyy/dsh-Go",
         "commit_sha": "af72dd41cdfb04cf171a6bfc27803df6d30419fc",
@@ -569,13 +894,13 @@
       "category": "ML & evaluation",
       "kind": "Repository",
       "published_at": "2018-10-29T13:56:00Z",
-      "collected_at": "2026-12-29T07:01:07.489653+00:00",
+      "collected_at": "2026-12-29T17:14:18.215718+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "huggingface/transformers",
-      "stars": 170481,
-      "forks": 35648,
+      "stars": 170498,
+      "forks": 35659,
       "language": "Python",
       "topics": [
         "audio",
@@ -592,27 +917,27 @@
         "pretrained-models"
       ],
       "created_at": "2018-10-29T13:56:00Z",
-      "pushed_at": "2026-12-29T01:01:46Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T16:16:32Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": {
-        "stars": 37,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 29,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 359,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 346,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "77fdaba59ade2bfdc7399fbab939dbaaffe89bff9a4c22994c8b61661696e00e",
       "first_observed": "2026-12-15T08:46:10.235768+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "huggingface/transformers",
         "commit_sha": "4c65d3e7283797846c02152f6fcec1d8bc86823c",
@@ -679,14 +1004,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-10T07:10:44Z",
-      "collected_at": "2026-12-29T07:00:43.676747+00:00",
+      "collected_at": "2026-12-29T17:13:49.147337+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "scikit-learn/scikit-learn",
       "source_hash": "cb07d01ba92176198bcf4fd69bf705c3090e735aebb6e78bc92802df1849a821",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "54d48546f894ea422d91",
@@ -696,14 +1021,14 @@
       "category": "Robotics & embodied AI",
       "kind": "GitHub release",
       "published_at": "2026-12-10T15:58:04Z",
-      "collected_at": "2026-12-29T07:00:37.301610+00:00",
+      "collected_at": "2026-12-29T17:13:41.477370+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "huggingface/lerobot",
       "source_hash": "1728093805d37aa6878079b6d7c9ffd6658239681a0b2b721b5ba13dbd97bcae",
       "first_observed": "2026-12-15T08:45:51.470855+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "550f4d88633d42452645",
@@ -723,6 +1048,67 @@
       "last_observed": "2026-12-15T09:23:17.865035+00:00"
     },
     {
+      "id": "554bce5abbb5c6c0d36b",
+      "title": "FloresKemal/new-relic",
+      "url": "https://github.com/FloresKemal/new-relic",
+      "description": "Monitors applications, infrastructure and logs with alerts and dashboards in the observability platform New Relic.",
+      "category": "Coding & devtools",
+      "kind": "Repository",
+      "published_at": "2026-12-13T15:17:25Z",
+      "collected_at": "2026-12-29T17:14:18.207169+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "repository",
+      "repo": "FloresKemal/new-relic",
+      "stars": 704,
+      "forks": 0,
+      "language": "Rust",
+      "topics": [
+        "developer-tools",
+        "monitoring",
+        "new-relic",
+        "new-relic-apm",
+        "new-relic-apm-reporting",
+        "new-relic-desktop",
+        "new-relic-pc",
+        "new-relic-portable",
+        "new-relic-pro",
+        "new-relic-review",
+        "new-relic-setup",
+        "new-relic-tutorial"
+      ],
+      "created_at": "2026-12-13T15:17:25Z",
+      "pushed_at": "2026-12-29T12:47:05Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
+      "license": "NOASSERTION",
+      "archived": false,
+      "growth_24h": null,
+      "growth_7d": null,
+      "review_status": "metadata-only",
+      "default_branch": "main",
+      "inspection": {
+        "repository": "FloresKemal/new-relic",
+        "commit_sha": "6c6ed9cf5fb42ff81f2fb49769acb7b64e419b45",
+        "pushed_at": "2026-12-29T12:47:05Z",
+        "checked_at": "2026-12-29T17:14:19.487471+00:00",
+        "status": "source-clues",
+        "files": [
+          {
+            "path": "README.md",
+            "url": "https://github.com/FloresKemal/new-relic/blob/6c6ed9cf5fb42ff81f2fb49769acb7b64e419b45/README.md"
+          }
+        ],
+        "dependencies": [],
+        "scripts": {},
+        "entry_points": [],
+        "readme_excerpt": "New Relic - Observability and APM agent on Windows 10/11 ​ New Relic - application performance monitoring, infrastructure metrics, log management, alert policies 🚀 Open the Setup Guide ## About New Relic New Relic is a cloud-based observability platform from New Relic, Inc. It collects telemetry from applications, servers, and logs through installed agents and forwards it to dashboards, alerts, and distributed traces. ## Requirements | Spec | Minimum | Recommended | |---|---|---| | OS | Windows 10 (64-bit) | Windows 11 (64-bit) | | CPU | 2 cores | 4 cores or more | | RAM | 4 GB | 8 GB or more ",
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+      },
+      "source_hash": "6df9af148bc0928559c3719a12a3a2c5db13eecc9de12737d7607d4b76c73151",
+      "first_observed": "2026-12-29T17:13:34.167084+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
       "id": "55636c4dc2826b1e8138",
       "title": "Fincept-Corporation/FinceptTerminal",
       "url": "https://github.com/Fincept-Corporation/FinceptTerminal",
@@ -730,13 +1116,13 @@
       "category": "Quant research",
       "kind": "Repository",
       "published_at": "2024-08-29T14:38:08Z",
-      "collected_at": "2026-12-29T07:01:07.489081+00:00",
+      "collected_at": "2026-12-29T17:14:18.215066+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "Fincept-Corporation/FinceptTerminal",
-      "stars": 35197,
-      "forks": 5031,
+      "stars": 35204,
+      "forks": 5034,
       "language": "C++",
       "topics": [
         "agent",
@@ -753,8 +1139,8 @@
         "investment-research"
       ],
       "created_at": "2024-08-29T14:38:08Z",
-      "pushed_at": "2026-12-28T10:32:39Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T13:35:20Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "AGPL-3.0",
       "archived": false,
       "growth_24h": null,
@@ -777,11 +1163,12 @@
         "scripts": {},
         "entry_points": [],
         "readme_excerpt": "> [!IMPORTANT] > ## 🔒 Fincept Terminal **Enterprise** — the private edition is now available. > RealTime data · Multi-agent AI research · Live broker, Backtest & Algo execution · Priority support · > Equity Research · Portfolio Management · Financial Workflows · Quant Research Lab · Maritime · Geopolitics > > | Plan | Price | > |:--|:--:| > | **Exclusive** | **$15** /user/mo | > | **Exclusive+** | **$30** /user/mo | > | **Exclusive Pro** ⭐ Most popular | **$45** /user/mo | > > [![Get Enterprise](https://img.shields.io/badge/Get_Enterprise_%E2%86%92-C06524?style=for-the-badge)](https://finceptt",
-        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified.",
+        "stale": true
       },
       "source_hash": "86129443da4b307b54157d0b344fbac76d16303d9fb4bfd24d02a66480caee88",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "55fe23636d6382f57353",
@@ -791,14 +1178,14 @@
       "category": "Coding & devtools",
       "kind": "Official feed",
       "published_at": "2026-12-21T17:30:16+00:00",
-      "collected_at": "2026-12-29T07:00:45.676064+00:00",
+      "collected_at": "2026-12-29T17:13:52.371309+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "GitHub engineering",
       "source_hash": "7dc8b468b507d7f29ec0f3723a74686ed03c3506a6fb4b933b9efb254c71530f",
       "first_observed": "2026-12-21T22:36:53.888371+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "5640e02d31be6b32c382",
@@ -808,12 +1195,12 @@
       "category": "ML & evaluation",
       "kind": "Repository",
       "published_at": "2026-12-08T00:17:47Z",
-      "collected_at": "2026-12-29T07:01:07.484363+00:00",
+      "collected_at": "2026-12-29T17:14:18.209805+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "Mr-Skeleton-Max/Ledger",
-      "stars": 165,
+      "stars": 166,
       "forks": 8,
       "language": "Python",
       "topics": [
@@ -829,26 +1216,26 @@
       ],
       "created_at": "2026-12-08T00:17:47Z",
       "pushed_at": "2026-12-12T06:05:23Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": {
-        "stars": 0,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 1,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
         "stars": 14,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "0a2e75f5fb595c70927a7b6de2cf9425da9708ba429f127507d05cafb1d5198e",
       "first_observed": "2026-12-16T03:37:24.188400+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "Mr-Skeleton-Max/Ledger",
         "commit_sha": "c11df1761c6ead9bf4f07c95cb2a1af0fa2aba4d",
@@ -884,13 +1271,13 @@
       "category": "ML & evaluation",
       "kind": "Repository",
       "published_at": "2018-06-05T16:05:58Z",
-      "collected_at": "2026-12-29T07:01:07.490165+00:00",
+      "collected_at": "2026-12-29T17:14:18.216283+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "mlflow/mlflow",
-      "stars": 30808,
-      "forks": 6877,
+      "stars": 30843,
+      "forks": 6879,
       "language": "Python",
       "topics": [
         "agentops",
@@ -907,27 +1294,27 @@
         "mlflow"
       ],
       "created_at": "2018-06-05T16:05:58Z",
-      "pushed_at": "2026-12-29T04:31:17Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T16:29:11Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": {
-        "stars": 113,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 91,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 1463,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 1471,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "master",
       "source_hash": "d2baddda7e69879c8e15dc56773b14abc52bf1c8cc4aa2a35ba3558a7dd41812",
       "first_observed": "2026-12-15T08:46:10.235373+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "quest": "Compare a simple baseline with a complex model using held-out data.",
       "level": "Explore",
       "inspection": {
@@ -1066,13 +1453,13 @@
       "category": "Data & databases",
       "kind": "Repository",
       "published_at": "2020-05-13T19:45:33Z",
-      "collected_at": "2026-12-29T07:01:07.493164+00:00",
+      "collected_at": "2026-12-29T17:14:18.219409+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "pola-rs/polars",
-      "stars": 40942,
-      "forks": 3362,
+      "stars": 40945,
+      "forks": 3364,
       "language": "Rust",
       "topics": [
         "arrow",
@@ -1085,27 +1472,27 @@
         "rust"
       ],
       "created_at": "2020-05-13T19:45:33Z",
-      "pushed_at": "2026-12-28T19:01:34Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T17:11:51Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 4,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 5,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 95,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 96,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "48efce428165cd401369cdee340f00c9a08304cc3ca56d7af0b96f316a55dd48",
       "first_observed": "2026-12-15T08:46:10.235293+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "quest": "Compare a lazy query with your baseline using identical input and output.",
       "level": "Explore",
       "inspection": {
@@ -1136,12 +1523,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2025-06-18T07:28:45Z",
-      "collected_at": "2026-12-29T07:01:07.490640+00:00",
+      "collected_at": "2026-12-29T17:14:18.216779+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "microsoft/agent-lightning",
-      "stars": 19371,
+      "stars": 19378,
       "forks": 1775,
       "language": "Python",
       "topics": [
@@ -1153,7 +1540,7 @@
       ],
       "created_at": "2025-06-18T07:28:45Z",
       "pushed_at": "2026-12-18T09:05:25Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": null,
@@ -1162,7 +1549,7 @@
       "default_branch": "main",
       "source_hash": "8e7981eeaaa52d2d4fe0abd69a7d0496043f6b864080c4bd8d76a90c9f705642",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "57d3bd853a7262f610b6",
@@ -1204,13 +1591,13 @@
       "category": "ML & evaluation",
       "kind": "Repository",
       "published_at": "2023-05-10T12:57:13Z",
-      "collected_at": "2026-12-29T07:01:07.490358+00:00",
+      "collected_at": "2026-12-29T17:14:18.216472+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "comet-ml/opik",
-      "stars": 23741,
-      "forks": 2101,
+      "stars": 23743,
+      "forks": 2104,
       "language": "Java",
       "topics": [
         "evaluation",
@@ -1226,8 +1613,8 @@
         "prompt-engineering"
       ],
       "created_at": "2023-05-10T12:57:13Z",
-      "pushed_at": "2026-12-29T00:56:44Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T16:52:38Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": null,
@@ -1236,7 +1623,7 @@
       "default_branch": "main",
       "source_hash": "cbcaa652518a9722e16e3ae2a626b63209097548a7b4a90361da2c51bd0e818c",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "58bac19038781d426036",
@@ -1246,14 +1633,14 @@
       "category": "Languages & runtimes",
       "kind": "Official feed",
       "published_at": "2025-12-02T17:31:32+00:00",
-      "collected_at": "2026-12-29T07:00:45.928102+00:00",
+      "collected_at": "2026-12-29T17:13:52.597631+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "TypeScript team",
       "source_hash": "6b7866aa5a1fb07c8a770c5cab433bd24dd7445154283a9b1cdc0af1e07a8bc9",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "58f8414d70c0cc8def27",
@@ -1271,6 +1658,24 @@
       "source_hash": "81a5b2a7eda20d36ce2ecf03790062ea52f09698aafb6d9411d0755c94a97ab1",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
       "last_observed": "2026-12-29T07:00:31.418157+00:00"
+    },
+    {
+      "id": "591d50a3f3c4ed587869",
+      "title": "Welfare Analysis in Non-Quasi-Linear Discrete Choice Models and Quasi-Linear Approximation",
+      "url": "https://arxiv.org/abs/2612.42658",
+      "description": "arXiv:2612.42658v1 Announce Type: new Abstract: The current study investigates welfare analysis and demand estimation in discrete choice models with non-quasi-linear utility, without requiring analysts to explicitly specify consumers' budget values. Regarding welfare, this study derives formulas for consumer welfare measures (compensating and equivalent variation) that depend solely on demand functions expressed as functions of prices. It then discusses their implications, including the relationship with consumer surplus, welfare losses from taxes, subsidies, and market power, as well as the validity of the quasi-linear utility approximation. The study shows that models with linear price specifications can be justified when product prices fall within a relatively narrow range, in which linearity generally provides a sufficiently accurate ",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2026-12-29T00:00:00-05:00",
+      "collected_at": "2026-12-29T17:13:53.128289+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "1da0b5bb24d61023ef37bca7d7628d45c602c661e9a4d6cf7e949132e0e189fa",
+      "first_observed": "2026-12-29T17:13:34.167084+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "59440ab88295754ca78b",
@@ -1357,14 +1762,14 @@
       "category": "Coding & devtools",
       "kind": "Official feed",
       "published_at": "2026-12-16T17:31:44+00:00",
-      "collected_at": "2026-12-29T07:00:45.676265+00:00",
+      "collected_at": "2026-12-29T17:13:52.371515+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "GitHub engineering",
       "source_hash": "671894065879c5681fe2eb31c7eec8e84abea79e31753190da7bef999d1a1aa2",
       "first_observed": "2026-12-17T00:00:54.105937+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "59dfa99ef650df7d3b85",
@@ -1391,14 +1796,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-11-23T18:48:03Z",
-      "collected_at": "2026-12-29T07:00:45.333610+00:00",
+      "collected_at": "2026-12-29T17:13:51.847204+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "ray-project/ray",
       "source_hash": "db062e88a480028accfe19e63e3d944f26676af73ff84af4719e46463ba24092",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "5a1c73bedd871c36f9a9",
@@ -1493,14 +1898,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-10-28T17:09:49Z",
-      "collected_at": "2026-12-29T07:00:43.980400+00:00",
+      "collected_at": "2026-12-29T17:13:49.649112+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "pytorch/pytorch",
       "source_hash": "3efb27029d69423587bf34bbb737e5df88eee7b9e4fda34b076ee8cad75c1f09",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "5bd559d3620895a8d14f",
@@ -1575,13 +1980,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2025-12-10T06:54:33Z",
-      "collected_at": "2026-12-29T07:01:07.478823+00:00",
+      "collected_at": "2026-12-29T17:14:18.204487+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "hugohe3/ppt-master",
-      "stars": 87537,
-      "forks": 6718,
+      "stars": 87661,
+      "forks": 6727,
       "language": "Python",
       "topics": [
         "ai-agent",
@@ -1596,27 +2001,27 @@
         "slides"
       ],
       "created_at": "2025-12-10T06:54:33Z",
-      "pushed_at": "2026-12-29T04:03:01Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T16:00:32Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 162,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 214,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 1411,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 1388,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "1924bd39aca36255491459d28b41d84c34feccc5c195f14253bc99eb660a1490",
       "first_observed": "2026-12-15T08:46:10.231583+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "hugohe3/ppt-master",
         "commit_sha": "55c6df11c0f2655093904960d2f6692027ae124f",
@@ -1679,12 +2084,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-06T09:08:54Z",
-      "collected_at": "2026-12-29T07:01:07.481073+00:00",
+      "collected_at": "2026-12-29T17:14:18.206628+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "clipy-recorder/codex-screen-recorder",
-      "stars": 1105,
+      "stars": 1129,
       "forks": 0,
       "language": "PowerShell",
       "topics": [
@@ -1703,26 +2108,26 @@
       ],
       "created_at": "2026-12-06T09:08:54Z",
       "pushed_at": "2026-12-25T05:22:10Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": {
-        "stars": 96,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 38,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 408,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 403,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "103bda39c6e1997a0eb0a7091c5eef6b4dba03ff2af1811f60004ac2925b464c",
       "first_observed": "2026-12-15T08:46:10.232373+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "clipy-recorder/codex-screen-recorder",
         "commit_sha": "2365d4fcc1cc2b5c7194fa9b925a6b9ea5909632",
@@ -1767,13 +2172,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-11T06:53:10Z",
-      "collected_at": "2026-12-29T07:01:07.486990+00:00",
+      "collected_at": "2026-12-29T17:14:18.212869+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "priyankavergadia/fde-cookbook",
-      "stars": 487,
-      "forks": 141,
+      "stars": 490,
+      "forks": 143,
       "language": "Python",
       "topics": [
         "agents",
@@ -1791,26 +2196,26 @@
       ],
       "created_at": "2026-12-11T06:53:10Z",
       "pushed_at": "2026-12-28T17:35:49Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": null,
       "archived": false,
       "growth_24h": {
-        "stars": 12,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 7,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 137,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 134,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "79b4df16a06664be016713030e9d10fcd79765fb5e73dc753644f4e5b4229a31",
       "first_observed": "2026-12-15T08:46:10.234065+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "priyankavergadia/fde-cookbook",
         "commit_sha": "cd449826c06bbcb0142e547f57dd57d9e677e44b",
@@ -1873,14 +2278,14 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-16T16:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.573305+00:00",
+      "collected_at": "2026-12-29T17:13:52.224018+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Google AI",
       "source_hash": "f78cd50c10b687873fd948be57ac18017a6e36f1eb43cc57a0058e50a3b02857",
       "first_observed": "2026-12-16T17:10:35.272781+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "62518cfbbf437b0c8180",
@@ -1925,13 +2330,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-02-01T07:16:15Z",
-      "collected_at": "2026-12-29T07:01:07.479500+00:00",
+      "collected_at": "2026-12-29T17:14:18.205157+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "HKUDS/nanobot",
-      "stars": 51063,
-      "forks": 8862,
+      "stars": 51075,
+      "forks": 8866,
       "language": "Python",
       "topics": [
         "agent-framework",
@@ -1948,27 +2353,27 @@
         "multi-agent"
       ],
       "created_at": "2026-02-01T07:16:15Z",
-      "pushed_at": "2026-12-29T05:54:43Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T17:07:31Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 14,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 18,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 138,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 144,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "93b4b1aedc08697d16a57e929dc120cd88ab5ef16521f9c5abfe3f2bb7ef1bb5",
       "first_observed": "2026-12-15T08:46:10.231787+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "HKUDS/nanobot",
         "commit_sha": "94034dd978ff7058797511d6b83880637ac661df",
@@ -2025,14 +2430,14 @@
       "category": "Latency & performance",
       "kind": "GitHub release",
       "published_at": "2026-12-08T11:07:57Z",
-      "collected_at": "2026-12-29T07:00:33.599217+00:00",
+      "collected_at": "2026-12-29T17:13:36.847899+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "vllm-project/vllm",
       "source_hash": "096fbd5e558481ba4871a5a253911363bc8b1e26818eda7f5628a598da1e4924",
       "first_observed": "2026-12-15T08:45:47.398736+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "63cebb60b0de9f7c60c2",
@@ -2042,14 +2447,14 @@
       "category": "Languages & runtimes",
       "kind": "Official feed",
       "published_at": "2026-11-10T00:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:46.047567+00:00",
+      "collected_at": "2026-12-29T17:13:52.828498+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Go team",
       "source_hash": "0c9115a7dae3e0b42b974b00a735e0d564d4b35ba4bdb98009d30aad6e693527",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "642743ad9061795af98b",
@@ -2059,13 +2464,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2023-08-09T18:33:12Z",
-      "collected_at": "2026-12-29T07:01:07.492533+00:00",
+      "collected_at": "2026-12-29T17:14:18.218720+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "langchain-ai/langgraph",
-      "stars": 46943,
-      "forks": 8202,
+      "stars": 46971,
+      "forks": 8210,
       "language": "Python",
       "topics": [
         "agents",
@@ -2083,26 +2488,26 @@
       ],
       "created_at": "2023-08-09T18:33:12Z",
       "pushed_at": "2026-12-29T05:17:54Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 39,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 50,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 320,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 322,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "2a39fc5cfd599aa34b9e4a74abb5e387c28015b1f9316b9e97aed926478154e7",
       "first_observed": "2026-12-15T08:46:10.235118+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "quest": "Build a research workflow that pauses when evidence is missing.",
       "level": "Explore",
       "inspection": {
@@ -2184,14 +2589,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-29T02:23:42Z",
-      "collected_at": "2026-12-29T07:00:39.593415+00:00",
+      "collected_at": "2026-12-29T17:13:44.212910+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "vercel/ai",
       "source_hash": "27ed9ff1b593574a21241f253486a00e42beb2e27f3c3da95e604c629bb3e0ef",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "66ad85c8618b0425e403",
@@ -2218,14 +2623,14 @@
       "category": "ML & evaluation",
       "kind": "Official feed",
       "published_at": "2026-12-21T18:12:39+00:00",
-      "collected_at": "2026-12-29T07:00:45.622668+00:00",
+      "collected_at": "2026-12-29T17:13:52.323204+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Hugging Face blog",
       "source_hash": "901bb82ae99997de025b550826aaa212c65b90577821ad5dc467854038c61235",
       "first_observed": "2026-12-21T22:36:53.888371+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "67ea7269fb1635951cd4",
@@ -2235,20 +2640,20 @@
       "category": "Quant research",
       "kind": "Repository",
       "published_at": "2015-12-17T16:29:33Z",
-      "collected_at": "2026-12-29T07:01:07.497247+00:00",
+      "collected_at": "2026-12-29T17:14:18.223675+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "lballabio/QuantLib",
-      "stars": 7985,
-      "forks": 2460,
+      "stars": 7986,
+      "forks": 2462,
       "language": "C++",
       "topics": [
         "quantitative-finance"
       ],
       "created_at": "2015-12-17T16:29:33Z",
-      "pushed_at": "2026-12-28T20:57:28Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T16:10:04Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": null,
@@ -2257,7 +2662,7 @@
       "default_branch": "master",
       "source_hash": "75ed575c2241be611e827ce376d4eb38ec5f6f40caea1732ccf27be65689dada",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "681bdd3ac4c4c92df542",
@@ -2301,14 +2706,14 @@
       "category": "Creative & hobbies",
       "kind": "GitHub release",
       "published_at": "2026-12-23T23:44:35Z",
-      "collected_at": "2026-12-29T07:00:37.594638+00:00",
+      "collected_at": "2026-12-29T17:13:41.802428+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "Comfy-Org/ComfyUI",
       "source_hash": "ee69b041c961d7a06b3af32d240638da597babb7dba11fae89b1572a2057edb1",
       "first_observed": "2026-12-24T01:25:24.882379+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "68e0b372d64b2372368b",
@@ -2318,14 +2723,14 @@
       "category": "Testing & reliability",
       "kind": "GitHub release",
       "published_at": "2026-12-18T00:10:29Z",
-      "collected_at": "2026-12-29T07:00:32.711089+00:00",
+      "collected_at": "2026-12-29T17:13:35.779883+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "microsoft/playwright",
       "source_hash": "001253cda120159c4a41b5dfc10ce4e61ee8b45a5a9a86b5bd2191b510e99a9b",
       "first_observed": "2026-12-18T00:31:55.046660+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "691e52272350460a4c03",
@@ -2383,14 +2788,14 @@
       "category": "ML & evaluation",
       "kind": "Official feed",
       "published_at": "2026-12-18T00:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.622788+00:00",
+      "collected_at": "2026-12-29T17:13:52.323402+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Hugging Face blog",
       "source_hash": "dae42a406b78ed6f56b9ec0c0e90c4e420e3cc7bc13668cc67ec696979964fb3",
       "first_observed": "2026-12-18T17:42:02.251196+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "6992a219ca332afb7fba",
@@ -2417,14 +2822,14 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-24T18:09:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.778307+00:00",
+      "collected_at": "2026-12-29T17:13:52.441269+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "AWS What is New",
       "source_hash": "71813ed5812c565e2d36954f8b5d9ba7673346f9bdec381507af1369f8b9b93b",
       "first_observed": "2026-12-25T01:18:14.500401+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "6a9d57992c4f41288540",
@@ -2434,14 +2839,14 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-28T15:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.778205+00:00",
+      "collected_at": "2026-12-29T17:13:52.441153+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "AWS What is New",
       "source_hash": "3a303e3fe81305a7adcffca1b62a5ad733704d5e5f15551c3e67b151f11fbf7f",
       "first_observed": "2026-12-28T22:23:57.234909+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "6a9fac7599ed002f5e12",
@@ -2483,12 +2888,12 @@
       "category": "Latency & performance",
       "kind": "Repository",
       "published_at": "2026-12-17T04:48:23Z",
-      "collected_at": "2026-12-29T07:01:07.486855+00:00",
+      "collected_at": "2026-12-29T17:14:18.212733+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "AlibabaResearch/SparkDiffusion",
-      "stars": 573,
+      "stars": 582,
       "forks": 66,
       "language": "Python",
       "topics": [
@@ -2507,20 +2912,20 @@
       ],
       "created_at": "2026-12-17T04:48:23Z",
       "pushed_at": "2026-12-29T04:51:05Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": {
-        "stars": 21,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 20,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 162,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 134,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -2551,7 +2956,7 @@
       },
       "source_hash": "5101d316bb6ea89d549d6869ebf58769590a94d87e4a2ce524336ffb52dbf9d1",
       "first_observed": "2026-12-21T15:06:43.192515+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "6bdc11dd518dcd9ba515",
@@ -2629,13 +3034,13 @@
       "category": "Coding & devtools",
       "kind": "Repository",
       "published_at": "2018-09-17T15:13:16Z",
-      "collected_at": "2026-12-29T07:01:07.490872+00:00",
+      "collected_at": "2026-12-29T17:14:18.217024+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "lucaong/minisearch",
-      "stars": 6257,
-      "forks": 195,
+      "stars": 6260,
+      "forks": 196,
       "language": "JavaScript",
       "topics": [
         "autocomplete",
@@ -2651,26 +3056,26 @@
       ],
       "created_at": "2018-09-17T15:13:16Z",
       "pushed_at": "2026-12-22T23:13:09Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 0,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 3,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 12,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 15,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "master",
       "source_hash": "5c15b8f0090c4787360810770ff95affa228dd71a43498fbb1c6d2ce00e878c3",
       "first_observed": "2026-12-15T08:46:10.234724+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "lucaong/minisearch",
         "commit_sha": "a8bcf33828a1aa35de8f0334c7396a756f5737ce",
@@ -2731,14 +3136,14 @@
       "category": "Languages & runtimes",
       "kind": "Official feed",
       "published_at": "2026-04-21T18:24:17+00:00",
-      "collected_at": "2026-12-29T07:00:45.927628+00:00",
+      "collected_at": "2026-12-29T17:13:52.597306+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "TypeScript team",
       "source_hash": "f347a91e7bc384b68189b286929c03981fdc991aaa3f650a319165e316cf5c7d",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "6c41414defb5ecf498b2",
@@ -2765,13 +3170,13 @@
       "category": "Design & 3D",
       "kind": "Repository",
       "published_at": "2026-12-27T20:51:38Z",
-      "collected_at": "2026-12-29T07:01:07.488954+00:00",
+      "collected_at": "2026-12-29T17:14:18.214764+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "EddizEge/nobody",
-      "stars": 697,
-      "forks": 115,
+      "stars": 855,
+      "forks": 134,
       "language": "TypeScript",
       "topics": [
         "claude",
@@ -2789,7 +3194,7 @@
       ],
       "created_at": "2026-12-27T20:51:38Z",
       "pushed_at": "2026-12-28T08:20:02Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": null,
@@ -2826,7 +3231,7 @@
       },
       "source_hash": "b952377639d0f9ab17c76c1ce1910b707c10eeacee3726f23a9745477d2b8523",
       "first_observed": "2026-12-29T07:00:31.418157+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "6c62a31152244eb9676f",
@@ -2836,13 +3241,13 @@
       "category": "Graphs & networks",
       "kind": "Repository",
       "published_at": "2022-09-27T20:51:45Z",
-      "collected_at": "2026-12-29T07:01:07.483178+00:00",
+      "collected_at": "2026-12-29T17:14:18.208784+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "usebruno/bruno",
-      "stars": 49064,
-      "forks": 3315,
+      "stars": 49075,
+      "forks": 3320,
       "language": "JavaScript",
       "topics": [
         "api-client",
@@ -2859,21 +3264,21 @@
         "rest-api"
       ],
       "created_at": "2022-09-27T20:51:45Z",
-      "pushed_at": "2026-12-29T06:32:07Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T14:49:05Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 16,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 21,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 105,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 104,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -2914,7 +3319,7 @@
       },
       "source_hash": "968bd802d03399206aa5cd2deda29cf0ffd4cea064a7e5b9c4b747ae70869de1",
       "first_observed": "2026-12-19T11:58:28.339910+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "6c7c1ee2ccd6803a5e9b",
@@ -3019,13 +3424,13 @@
       "category": "RL & decision-making",
       "kind": "Repository",
       "published_at": "2022-09-08T01:58:05Z",
-      "collected_at": "2026-12-29T07:01:07.493521+00:00",
+      "collected_at": "2026-12-29T17:14:18.219742+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "Farama-Foundation/Gymnasium",
-      "stars": 12963,
-      "forks": 1596,
+      "stars": 12964,
+      "forks": 1598,
       "language": "Python",
       "topics": [
         "api",
@@ -3042,26 +3447,26 @@
       ],
       "created_at": "2022-09-08T01:58:05Z",
       "pushed_at": "2026-12-28T12:33:58Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 2,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 3,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 27,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 26,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "68f2ea2ca4052281d0cae9e868f4944460b28fd0bae292fed174af4789abd1b9",
       "first_observed": "2026-12-15T08:46:10.235411+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "quest": "Start with a random policy and explain reward, state, action, and termination.",
       "level": "Explore",
       "inspection": {
@@ -3223,14 +3628,14 @@
       "category": "Languages & runtimes",
       "kind": "Official feed",
       "published_at": "2026-12-14T00:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:46.047520+00:00",
+      "collected_at": "2026-12-29T17:13:52.828453+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Go team",
       "source_hash": "b20e8cea1e16ce6f265dffee9f644d80b68f79b3a5563f3b5f4e38f58a055ccb",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "6e4eca8db13d5c476764",
@@ -3257,13 +3662,13 @@
       "category": "ML & evaluation",
       "kind": "Repository",
       "published_at": "2016-08-13T05:26:41Z",
-      "collected_at": "2026-12-29T07:01:07.489825+00:00",
+      "collected_at": "2026-12-29T17:14:18.215897+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "pytorch/pytorch",
-      "stars": 106541,
-      "forks": 30411,
+      "stars": 106552,
+      "forks": 30416,
       "language": "Python",
       "topics": [
         "autograd",
@@ -3276,8 +3681,8 @@
         "tensor"
       ],
       "created_at": "2016-08-13T05:26:41Z",
-      "pushed_at": "2026-12-29T07:00:50Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T17:05:35Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": null,
@@ -3286,7 +3691,7 @@
       "default_branch": "main",
       "source_hash": "db3dd0c9214c338c9eb4f05415177623fa3fe548ff5a353c1d3c7cce8a35a9f9",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "6fc3026223dc010ba304",
@@ -3330,14 +3735,14 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-23T16:26:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.778975+00:00",
+      "collected_at": "2026-12-29T17:13:52.441890+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "AWS What is New",
       "source_hash": "272cd609039aa2dafaea974db2f25808e8fff2c545ee41438ef1c7cd7eb19226",
       "first_observed": "2026-12-23T20:39:18.396641+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "706c871b252b9b078845",
@@ -3347,12 +3752,12 @@
       "category": "Latency & performance",
       "kind": "Repository",
       "published_at": "2026-12-14T05:09:41Z",
-      "collected_at": "2026-12-29T07:01:07.483624+00:00",
+      "collected_at": "2026-12-29T17:14:18.209221+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "ds-kimi/keytremor",
-      "stars": 824,
+      "stars": 825,
       "forks": 70,
       "language": "Python",
       "topics": [
@@ -3371,26 +3776,26 @@
       ],
       "created_at": "2026-12-14T05:09:41Z",
       "pushed_at": "2026-12-21T23:47:28Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 2,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 1,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 26,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 23,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "701d3fe7faa21abf17e598213ca7233f6b7757d4a577b1b83ce7af90f6363b10",
       "first_observed": "2026-12-15T08:46:10.233030+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "ds-kimi/keytremor",
         "commit_sha": "759c0ff20f578349f73a7c7702df2a1ff3a0f98c",
@@ -3430,14 +3835,14 @@
       "category": "RL & decision-making",
       "kind": "GitHub release",
       "published_at": "2026-06-15T16:59:47Z",
-      "collected_at": "2026-12-29T07:00:36.280906+00:00",
+      "collected_at": "2026-12-29T17:13:40.398434+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "DLR-RM/stable-baselines3",
       "source_hash": "499d44d447656d20fdc6d67dc07c596187c7606b56b35e77ab220e472fe1bef3",
       "first_observed": "2026-12-15T08:45:50.523116+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "72705164306d01ac62d7",
@@ -3464,14 +3869,14 @@
       "category": "Coding & devtools",
       "kind": "Official feed",
       "published_at": "2026-12-21T16:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.676116+00:00",
+      "collected_at": "2026-12-29T17:13:52.371363+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "GitHub engineering",
       "source_hash": "7e3bbce018ea34383697af997290030b34ab7d292365623d1fd6bd86bf6a5535",
       "first_observed": "2026-12-21T22:36:53.888371+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "735572b85af9f0f2690f",
@@ -3498,13 +3903,13 @@
       "category": "Quant research",
       "kind": "Repository",
       "published_at": "2025-12-28T18:39:26Z",
-      "collected_at": "2026-12-29T07:01:07.489353+00:00",
+      "collected_at": "2026-12-29T17:14:18.215390+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "OpenByteInc/QuantDinger",
-      "stars": 14734,
-      "forks": 2995,
+      "stars": 14737,
+      "forks": 2996,
       "language": "Python",
       "topics": [
         "agentic-ai",
@@ -3521,8 +3926,8 @@
         "multi-agent"
       ],
       "created_at": "2025-12-28T18:39:26Z",
-      "pushed_at": "2026-12-29T06:28:16Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T16:19:57Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": null,
@@ -3531,7 +3936,7 @@
       "default_branch": "main",
       "source_hash": "c3cc523e333845de6a5215ab42211a044cbad8eb5093143e5ae2d0f64723ec6e",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "OpenByteInc/QuantDinger",
         "commit_sha": "29649ca0102a88bc7d592c47cdf9c71c9ba7ad48",
@@ -3548,7 +3953,8 @@
         "scripts": {},
         "entry_points": [],
         "readme_excerpt": "English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Deutsch · Français · Русский · العربية · ไทย · Tiếng Việt AI-Powered Quant Trading OS · Open Byte Inc. Research with AI → Build in Python → Backtest → Paper trade → Go live Try QuantDinger · Watch the demo · Quick install Desktop frontend · Mobile frontend · Codex plugin Sponsors Atlas Cloud AI inference sponsor Amazon Web Services Cloud infrastructure sponsor OpenAI Open-source development tooling sponsor NVIDIA Inception Sign up through an exchange referral link for up to 20% back on trading fees Binance · Gate.io · Bitget · Bybit · OKX · HTX Each exchange",
-        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified.",
+        "stale": true
       }
     },
     {
@@ -3559,14 +3965,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-23T03:05:04Z",
-      "collected_at": "2026-12-29T07:00:32.189686+00:00",
+      "collected_at": "2026-12-29T17:13:35.113065+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "anthropics/claude-code",
       "source_hash": "6c95421a82d429e87e38c2ab56a8490e8395e51bd3977a0932b25b6d81ea61a2",
       "first_observed": "2026-12-23T05:56:41.979709+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "75267d807e2f909de229",
@@ -3576,12 +3982,12 @@
       "category": "Graphs & networks",
       "kind": "Repository",
       "published_at": "2014-03-13T22:25:48Z",
-      "collected_at": "2026-12-29T07:01:07.495631+00:00",
+      "collected_at": "2026-12-29T17:14:18.221950+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "hashicorp/terraform",
-      "stars": 50671,
+      "stars": 50672,
       "forks": 10610,
       "language": "Go",
       "topics": [
@@ -3592,27 +3998,27 @@
         "terraform"
       ],
       "created_at": "2014-03-13T22:25:48Z",
-      "pushed_at": "2026-12-23T18:10:09Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T15:19:26Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 9,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 4,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 108,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 90,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "d9506ade43c5ff5847744522f2c1f123203b1fa3a73ff25a354faf2b13374fd1",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "hashicorp/terraform",
         "commit_sha": "ff79b3b490ca06ec4acc0003212f46a0e89c9008",
@@ -3656,14 +4062,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-05-11T13:04:19Z",
-      "collected_at": "2026-12-29T07:00:45.027636+00:00",
+      "collected_at": "2026-12-29T17:13:51.490632+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "EleutherAI/lm-evaluation-harness",
       "source_hash": "b4722c26da9fb3659e8cbc37fff811c77ba1f4fb6cd6dcfe2796b2290bd0162a",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "76314cb204840244d563",
@@ -3673,12 +4079,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-03T11:33:09Z",
-      "collected_at": "2026-12-29T07:01:07.477478+00:00",
+      "collected_at": "2026-12-29T17:14:18.203011+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "sarvarbekabdupattoyev/dictator-win",
-      "stars": 1293,
+      "stars": 1292,
       "forks": 76,
       "language": "Python",
       "topics": [
@@ -3697,20 +4103,20 @@
       ],
       "created_at": "2026-12-03T11:33:09Z",
       "pushed_at": "2026-12-17T17:39:06Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": {
-        "stars": -1,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": -2,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": -4,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": -3,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -3749,7 +4155,7 @@
       },
       "source_hash": "3ecc0dd9b29bce1ab64b1077664d62c0e404baafd83ab3d6313eeb5eaf1b11f5",
       "first_observed": "2026-12-15T08:46:10.231052+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "7686e777aa8296aa1571",
@@ -3759,14 +4165,14 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-21T05:44:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.407480+00:00",
+      "collected_at": "2026-12-29T17:13:51.905071+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "OpenAI news",
       "source_hash": "d246e9fa7c15cf79a27706a21fc2284a9a54096614f2184131f3b29a278101bc",
       "first_observed": "2026-12-21T15:06:43.192515+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "776787e36a8537e7d7ed",
@@ -3882,13 +4288,13 @@
       "category": "Models & local AI",
       "kind": "Repository",
       "published_at": "2023-06-26T19:39:32Z",
-      "collected_at": "2026-12-29T07:01:07.494500+00:00",
+      "collected_at": "2026-12-29T17:14:18.220764+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "ollama/ollama",
-      "stars": 191779,
-      "forks": 19978,
+      "stars": 191843,
+      "forks": 19994,
       "language": "Go",
       "topics": [
         "deepseek",
@@ -3905,27 +4311,27 @@
         "muse"
       ],
       "created_at": "2023-06-26T19:39:32Z",
-      "pushed_at": "2026-12-29T06:59:05Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T07:52:35Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
         "stars": 97,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 774,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 782,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "8d6e462a1dec910c81414095d02a0cae1e0fadb4c66dc4b255fd42c69d9e16ab",
       "first_observed": "2026-12-15T08:46:10.235645+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "quest": "Compare a small local model with an API model on your own evaluation set.",
       "level": "Explore",
       "inspection": {
@@ -3999,7 +4405,7 @@
       "category": "ML & evaluation",
       "kind": "Repository",
       "published_at": "2026-12-09T21:46:27Z",
-      "collected_at": "2026-12-29T07:01:07.484867+00:00",
+      "collected_at": "2026-12-29T17:14:18.210529+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
@@ -4023,26 +4429,26 @@
       ],
       "created_at": "2026-12-09T21:46:27Z",
       "pushed_at": "2026-12-29T06:55:51Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": null,
       "archived": false,
       "growth_24h": {
         "stars": 0,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
         "stars": 0,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "f05db0de932716bb94373f6a2faee121d1b2e5f83ff9fd687096d6c1019d96fa",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "Meh4058/crypto-analytics-platform",
         "commit_sha": "cf59b39966c53a154a352bfd2561c5a36ac241a3",
@@ -4130,6 +4536,23 @@
       }
     },
     {
+      "id": "78bfd9d720e55cb69d0f",
+      "title": "Contextual Person Search with Extended Identity",
+      "url": "https://arxiv.org/abs/2612.44197",
+      "description": "Person search localizes and identifies a query person in uncropped frames. Most methods represent the identity of a person by one pooled feature of its detection box, although evidence of identity also lies in the context around the box and in the detail within it. Built on a DINOv3 backbone with low-rank adaptation, GLCNet+ uses this context and detail to extend the identity embedding of each person; we call the result its extended identity. Group context, redesigned as a test-time set kernel without learnable parameters, tells look-alikes apart by their companions. Multi-part matching, a new module, fine-tunes two more DINOv3 blocks on the tokens of each person box and compares the detail within it part by part. Identity context trains the embedding against a memory of the training identities, exposing it to how each identity varies. Fr",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-28T00:00:00.000Z",
+      "collected_at": "2026-12-29T17:13:53.086910+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "16daa39933fbacd1cbc7f166713c11d1eb2682f23dbf969ff28351075147ffec",
+      "first_observed": "2026-12-29T17:13:34.167084+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
       "id": "78d2a639e6f6e95eadda",
       "title": "AWS HealthOmics private workflows now support Requester Pays for Amazon S3 buckets",
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays",
@@ -4147,6 +4570,24 @@
       "last_observed": "2026-12-17T00:00:54.105937+00:00"
     },
     {
+      "id": "78f1d3fde63749244fa4",
+      "title": "Outsourcing Education: Experimental Evidence from Liberia",
+      "url": "https://arxiv.org/abs/2612.42857",
+      "description": "arXiv:2612.42857v1 Announce Type: new Abstract: In 2016, the Liberian government delegated management of 93 randomly selected public schools to private providers. Providers received US\\$50 per pupil, on top of US\\$50 per pupil annual expenditure in control schools. After one academic year, students in outsourced schools scored 0.18 standard deviations higher in English and mathematics. We do not find heterogeneity in learning gains or enrollment by student characteristics, but there is significant heterogeneity across providers. While outsourcing appears to be a cost-effective way to use new resources to improve test scores, some providers engaged in unforeseen and potentially harmful behavior, complicating any assessment of welfare gains.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2026-12-29T00:00:00-05:00",
+      "collected_at": "2026-12-29T17:13:53.128423+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "3ff1079eb6360e2030ba08985c1a59fd7fcfe220f2cb1eb13917d53095a359f4",
+      "first_observed": "2026-12-29T17:13:34.167084+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
       "id": "78f8c504bb7bc87e0a27",
       "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
       "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
@@ -4154,14 +4595,14 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-17T17:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.573221+00:00",
+      "collected_at": "2026-12-29T17:13:52.223935+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Google AI",
       "source_hash": "c021ab90bf307596bb4a8a64c56b027abaa669a19d307b846e3a09c1eb50d505",
       "first_observed": "2026-12-17T19:43:34.037868+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "78fd12d3cad3dae05ac1",
@@ -4218,14 +4659,32 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-17T16:30:00+00:00",
-      "collected_at": "2026-12-29T07:00:46.112509+00:00",
+      "collected_at": "2026-12-29T17:13:52.892728+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Docker blog",
       "source_hash": "daa7e07c0469e61f437a70959f2b641c8e228682639b9f8af1b20f762901943a",
       "first_observed": "2026-12-17T19:43:34.037868+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
+      "id": "79bac9556b9ab78717a3",
+      "title": "Direct vs indirect management training: Experimental evidence from schools in Mexico",
+      "url": "https://arxiv.org/abs/2612.42747",
+      "description": "arXiv:2612.42747v1 Announce Type: new Abstract: We use a large-scale randomized experiment (across 1,198 public primary schools in Mexico) to study the impact of providing schools directly with high-quality managerial training by professional trainers vis-\\`a-vis through a cascade-style \"train the trainer\" model. The training focused on improving principals' capacities to collect and use data to monitor students' basic numeracy and literacy skills and to provide feedback to teachers on their instruction and pedagogical practices. After two years, the direct training improved schools' managerial capacity by 0.13 standard deviations (p-value 0.018) (relative to \"train the trainer\" schools), but had no meaningful impact on student test scores (we can rule out an effect greater than 0.08 standard deviations at the 95% level).",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2026-12-29T00:00:00-05:00",
+      "collected_at": "2026-12-29T17:13:53.128362+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "134dcb2c246a0286c2e288f920e90871f8aea4a2fe6f3ce73fde553b7f1025fb",
+      "first_observed": "2026-12-29T17:13:34.167084+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "7aefc540432a0b230180",
@@ -4252,13 +4711,13 @@
       "category": "ML & evaluation",
       "kind": "Repository",
       "published_at": "2026-03-18T18:38:02Z",
-      "collected_at": "2026-12-29T07:01:07.489945+00:00",
+      "collected_at": "2026-12-29T17:14:18.216030+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "rohitg00/ai-engineering-from-scratch",
-      "stars": 84555,
-      "forks": 15296,
+      "stars": 84619,
+      "forks": 15306,
       "language": "Python",
       "topics": [
         "agent-swarm",
@@ -4276,7 +4735,7 @@
       ],
       "created_at": "2026-03-18T18:38:02Z",
       "pushed_at": "2026-12-28T16:10:39Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": null,
@@ -4285,7 +4744,24 @@
       "default_branch": "main",
       "source_hash": "0e246e8440dabe2fcc3b79718174ed4d0cd7c03a863903429c688316baf7dd5c",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
+      "id": "7ba3c54cedcf58a8e7f2",
+      "title": "HOIDirector: Unified Co-Generation of Motion and Videos for Hand-Object Interaction",
+      "url": "https://arxiv.org/abs/2612.42892",
+      "description": "Video diffusion models synthesize complex and visually-compelling dynamical scenes, but extending their capabilities beyond pixels requires generating explicit motion that faithfully matches the video. Such co-generation could power animation engines and provide structured demonstrations for embodied AI. In particular, generation of dexterous manipulations could resolve the data scarcity problem in Human-Object Interaction (HOI), yet the alignment between generated actions and their visual appearance remains challenging. To this end, we introduce HOIDirector, a framework that learns a joint representation of videos, 3D hand motion, and 2D trajectories of manipulated objects within a pretrained video diffusion transformer. These complementary modalities describe the visual context, hand articulation, and visible effects of an interaction. ",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-26T00:00:00.000Z",
+      "collected_at": "2026-12-29T17:13:53.086690+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "d83cd751a54e4c29a610780abb655b4aaf04d9d4c440da524e72e17e3e4fa08a",
+      "first_observed": "2026-12-29T17:13:34.167084+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "7bb6849c4208c7d98358",
@@ -4295,13 +4771,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2022-08-07T08:33:41Z",
-      "collected_at": "2026-12-29T07:01:07.479668+00:00",
+      "collected_at": "2026-12-29T17:14:18.205353+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "zhayujie/CowAgent",
-      "stars": 48573,
-      "forks": 10520,
+      "stars": 48585,
+      "forks": 10524,
       "language": "Python",
       "topics": [
         "ai",
@@ -4318,27 +4794,27 @@
         "mcp"
       ],
       "created_at": "2022-08-07T08:33:41Z",
-      "pushed_at": "2026-12-29T05:14:13Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T14:05:20Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 16,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 21,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 123,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 124,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "master",
       "source_hash": "1b5dff7b30b097f3ad564e8cb0d9cc8e948b2e6037e3c4e95981d58e637dacce",
       "first_observed": "2026-12-15T08:46:10.231828+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "zhayujie/CowAgent",
         "commit_sha": "e333d7d03ab2e40dfc6f496416a7c0097d632134",
@@ -4376,14 +4852,14 @@
       "category": "Workplace & documents",
       "kind": "GitHub release",
       "published_at": "2026-10-21T19:40:32Z",
-      "collected_at": "2026-12-29T07:00:32.441227+00:00",
+      "collected_at": "2026-12-29T17:13:35.427904+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "microsoft/markitdown",
       "source_hash": "51d732c556eea37ecdc225dcedd88aa88ce5c2fb3001db9f64e64573eb1dd337",
       "first_observed": "2026-12-15T08:45:45.985604+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "7bc4a1579811d739a16a",
@@ -4393,7 +4869,7 @@
       "category": "Coding & devtools",
       "kind": "Repository",
       "published_at": "2026-12-03T09:39:30Z",
-      "collected_at": "2026-12-29T07:01:07.487833+00:00",
+      "collected_at": "2026-12-29T17:14:18.213753+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
@@ -4417,14 +4893,14 @@
       ],
       "created_at": "2026-12-03T09:39:30Z",
       "pushed_at": "2026-12-26T14:09:06Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
         "stars": 0,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": null,
       "review_status": "metadata-only",
@@ -4457,7 +4933,7 @@
       },
       "source_hash": "9a1fe4dad3e8aa0a30e33a364dcfb62de883a55dcd7529e9cfce558f42ff2ca6",
       "first_observed": "2026-12-26T01:08:17.045582+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "7bcfd617ed679f324479",
@@ -4467,14 +4943,14 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-21T00:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.407558+00:00",
+      "collected_at": "2026-12-29T17:13:51.905153+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "OpenAI news",
       "source_hash": "9232a59c129927a669de4a25e35e717599444de6586b78e1cf7c1e508a8583d2",
       "first_observed": "2026-12-21T22:36:53.888371+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "7be6888ac74d2b888c76",
@@ -4484,14 +4960,14 @@
       "category": "Coding & devtools",
       "kind": "Official feed",
       "published_at": "2026-12-10T22:01:44+00:00",
-      "collected_at": "2026-12-29T07:00:45.676403+00:00",
+      "collected_at": "2026-12-29T17:13:52.371619+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "GitHub engineering",
       "source_hash": "5836656f0f46cc129ef092bfab0071794435c3a745594b6093e9f002262a74ae",
       "first_observed": "2026-12-15T08:45:55.101790+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "7c168e7720dfd3d7376a",
@@ -4501,13 +4977,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-10T03:10:12Z",
-      "collected_at": "2026-12-29T07:01:07.477792+00:00",
+      "collected_at": "2026-12-29T17:14:18.203365+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "HyunSeob/droidpod",
-      "stars": 1093,
-      "forks": 165,
+      "stars": 1114,
+      "forks": 168,
       "language": "Java",
       "topics": [
         "accessibility",
@@ -4524,21 +5000,21 @@
         "streamable-http"
       ],
       "created_at": "2026-12-10T03:10:12Z",
-      "pushed_at": "2026-12-29T04:32:23Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T07:47:21Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 11,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 24,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 272,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 247,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -4563,7 +5039,7 @@
       },
       "source_hash": "1aa6867501da21e534a830255e236c0f8307fae8cb65574e50083ab9a89b1453",
       "first_observed": "2026-12-16T03:37:24.188400+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "7c825765ca7384c2b9af",
@@ -4573,14 +5049,14 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-23T00:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.407133+00:00",
+      "collected_at": "2026-12-29T17:13:51.904761+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "OpenAI news",
       "source_hash": "4326fb1f90e3e8951b3e2366489ce0ebdf6986b45fd5cf67373d2108ec1ef5e9",
       "first_observed": "2026-12-23T20:39:18.396641+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "7c94eb734f17ebfcce72",
@@ -4590,13 +5066,13 @@
       "category": "Skills & MCP",
       "kind": "Repository",
       "published_at": "2023-10-06T22:08:27Z",
-      "collected_at": "2026-12-29T07:01:07.485862+00:00",
+      "collected_at": "2026-12-29T17:14:18.211560+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "open-webui/open-webui",
-      "stars": 162392,
-      "forks": 23520,
+      "stars": 162432,
+      "forks": 23523,
       "language": "Svelte",
       "topics": [
         "ai",
@@ -4613,27 +5089,27 @@
         "rag"
       ],
       "created_at": "2023-10-06T22:08:27Z",
-      "pushed_at": "2026-12-29T05:13:00Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T17:06:42Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 80,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 67,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 696,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 690,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "2d510f52050049f7b06aee8b288ec0b2f83108ba21bc4a6b1c15f9d2d7ca8400",
       "first_observed": "2026-12-15T08:46:10.233618+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "open-webui/open-webui",
         "commit_sha": "8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4",
@@ -4778,13 +5254,13 @@
       "category": "ML & evaluation",
       "kind": "Repository",
       "published_at": "2021-03-03T16:27:36Z",
-      "collected_at": "2026-12-29T07:01:07.489985+00:00",
+      "collected_at": "2026-12-29T17:14:18.216073+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "microsoft/AI-For-Beginners",
-      "stars": 72314,
-      "forks": 14188,
+      "stars": 72323,
+      "forks": 14191,
       "language": "Jupyter Notebook",
       "topics": [
         "ai",
@@ -4800,7 +5276,7 @@
       ],
       "created_at": "2021-03-03T16:27:36Z",
       "pushed_at": "2026-12-23T20:18:22Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": null,
@@ -4809,7 +5285,7 @@
       "default_branch": "main",
       "source_hash": "9610cf395b7f4e79ce982f0293edb8d8c1c993aa4e4ffe669e4333f905dab40f",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "7fc08de27bce1b0c7e7a",
@@ -4819,12 +5295,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2023-03-16T09:21:07Z",
-      "collected_at": "2026-12-29T07:01:07.485373+00:00",
+      "collected_at": "2026-12-29T17:14:18.211038+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "Significant-Gravitas/AutoGPT",
-      "stars": 188807,
+      "stars": 188821,
       "forks": 45749,
       "language": "Python",
       "topics": [
@@ -4842,27 +5318,27 @@
         "llm"
       ],
       "created_at": "2023-03-16T09:21:07Z",
-      "pushed_at": "2026-12-29T06:57:57Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "pushed_at": "2026-12-29T17:07:48Z",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 13,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 23,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 139,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 147,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "master",
       "source_hash": "04b90fed28cd99ad565ed4777d7f19ad8c8e905bb1008a9930ca8258ff5fb5e6",
       "first_observed": "2026-12-15T08:46:10.233506+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "Significant-Gravitas/AutoGPT",
         "commit_sha": "1bad57d02a0bd1820f8e3e2ff510c6fe81bd4e14",
@@ -5100,14 +5576,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-09-11T09:38:12Z",
-      "collected_at": "2026-12-29T07:00:43.676809+00:00",
+      "collected_at": "2026-12-29T17:13:49.147407+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "scikit-learn/scikit-learn",
       "source_hash": "5c066031114129fd9994062a6c485dd7b313826a0ef4fdb7e5d0cead358f1eec",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "82a901da1b9bedec6f38",
@@ -5117,39 +5593,39 @@
       "category": "Skills & MCP",
       "kind": "Repository",
       "published_at": "2025-09-22T15:53:31Z",
-      "collected_at": "2026-12-29T07:01:07.492689+00:00",
+      "collected_at": "2026-12-29T17:14:18.218885+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "anthropics/skills",
-      "stars": 213270,
-      "forks": 24867,
+      "stars": 213435,
+      "forks": 24900,
       "language": "Python",
       "topics": [
         "agent-skills"
       ],
       "created_at": "2025-09-22T15:53:31Z",
       "pushed_at": "2026-12-22T19:50:01Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": null,
       "archived": false,
       "growth_24h": {
-        "stars": 310,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 293,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 2612,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 2617,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "7ae43e483891bab636c25a6784cd802ecb7a66fa06519e0a9179f3d11c21f487",
       "first_observed": "2026-12-15T08:46:10.235175+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "quest": "Write a skill that reviews an experiment report using a checklist.",
       "level": "Explore",
       "inspection": {
@@ -5267,14 +5743,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-17T22:49:26Z",
-      "collected_at": "2026-12-29T07:00:42.080978+00:00",
+      "collected_at": "2026-12-29T17:13:47.225078+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "microsoft/TypeScript",
       "source_hash": "b9b0452c3c71df7225663e4feb974dcb3aebed61beb24cd7f62f0bb73b5b7cc3",
       "first_observed": "2026-12-18T00:31:55.046660+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "83f53d7fcbd43b0dff8a",
@@ -5318,14 +5794,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-02T13:43:10Z",
-      "collected_at": "2026-12-29T07:00:40.432283+00:00",
+      "collected_at": "2026-12-29T17:13:45.139902+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "hashicorp/terraform",
       "source_hash": "4ac1e0fdcf537be3089c5c78033fc7481f8a76491c53cd4bdbc249b307bb0d5b",
       "first_observed": "2026-12-15T09:23:17.865035+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "84757a8b6e04ab0dc5be",
@@ -5434,13 +5910,13 @@
       "category": "Quant research",
       "kind": "Repository",
       "published_at": "2026-06-18T06:18:29Z",
-      "collected_at": "2026-12-29T07:01:07.489531+00:00",
+      "collected_at": "2026-12-29T17:14:18.215586+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "shy3130/tick-stock-panel",
-      "stars": 9409,
-      "forks": 2305,
+      "stars": 9418,
+      "forks": 2309,
       "language": "Python",
       "topics": [
         "a-stock",
@@ -5458,7 +5934,7 @@
       ],
       "created_at": "2026-06-18T06:18:29Z",
       "pushed_at": "2026-12-28T14:21:46Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": null,
@@ -5467,7 +5943,25 @@
       "default_branch": "main",
       "source_hash": "26d4f3a25c0c34483658b8a2fed07fdca8e3b82c60e12a3a2b79a133f9d0f4bf",
       "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
+      "inspection": {
+        "repository": "shy3130/tick-stock-panel",
+        "commit_sha": "da4588d36511c8271aaf1e83287cade9882f73b1",
+        "pushed_at": "2026-12-28T14:21:46Z",
+        "checked_at": "2026-12-29T17:14:20.986772+00:00",
+        "status": "source-clues",
+        "files": [
+          {
+            "path": "README.md",
+            "url": "https://github.com/shy3130/tick-stock-panel/blob/da4588d36511c8271aaf1e83287cade9882f73b1/README.md"
+          }
+        ],
+        "dependencies": [],
+        "scripts": {},
+        "entry_points": [],
+        "readme_excerpt": "# Tick Stock Panel **支持自托管、开放接口与插件扩展的 A 股量化研究工作台** [![官网](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-tsp.shy313.com-8B5CF6?style=for-the-badge&labelColor=181717&logo=googlechrome&logoColor=white)](https://tsp.shy313.com/) [![Build: Docker CI](https://github.com/shy3130/tick-stock-panel/actions/workflows/docker.yml/badge.svg)](https://github.com/shy3130/tick-stock-panel/actions/workflows/docker.yml) [![Test: Backend + Frontend](https://github.com/shy3130/tick-stock-panel/actions/workflows/ci.yml/badge.svg)](https://github.com/shy3130/tick-stock-panel/actions/workflows/ci.yml) [![GitHub sta",
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+      }
     },
     {
       "id": "85770dc561132e9d0a57",
@@ -5509,14 +6003,14 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-23T16:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.779052+00:00",
+      "collected_at": "2026-12-29T17:13:52.441969+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "AWS What is New",
       "source_hash": "d0e3e569c9225b07d388cc1dda5686cc74ef517bb54e66fc18b5205916a45448",
       "first_observed": "2026-12-24T01:25:24.882379+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "8613b98d30c20058ed6a",
@@ -5526,14 +6020,14 @@
       "category": "Models & local AI",
       "kind": "Company announcement",
       "published_at": null,
-      "collected_at": "2026-12-29T07:00:46.464181+00:00",
+      "collected_at": "2026-12-29T17:13:53.272295+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "date_note": "Publication date not extracted; ordered by collection only.",
       "source_hash": "bf20d3faee78f912c98f2518d8b05c876116ac58dc2563ecfd9c200175d2f071",
       "first_observed": "2026-12-16T03:37:24.188400+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "8619ba16db7ee8be63f7",
@@ -5577,13 +6071,13 @@
       "category": "Quant research",
       "kind": "Repository",
       "published_at": "2026-01-10T06:43:20Z",
-      "collected_at": "2026-12-29T07:01:07.479154+00:00",
+      "collected_at": "2026-12-29T17:14:18.204825+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "ZhuLinsen/daily_stock_analysis",
-      "stars": 78928,
-      "forks": 60465,
+      "stars": 78941,
+      "forks": 60473,
       "language": "Python",
       "topics": [
         "a-stock",
@@ -5601,26 +6095,26 @@
       ],
       "created_at": "2026-01-10T06:43:20Z",
       "pushed_at": "2026-12-28T16:23:13Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 30,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 29,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 593,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 411,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "a19f3433aab820ead4cd39ec87a481d6fef6ec09e78a4f0e82525ad606d2bb4d",
       "first_observed": "2026-12-15T08:46:10.231629+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "ZhuLinsen/daily_stock_analysis",
         "commit_sha": "d4d95facba18872163b5a1a9162d0fb04cead98a",
@@ -5687,14 +6181,14 @@
       "category": "RL & decision-making",
       "kind": "GitHub release",
       "published_at": "2026-10-26T09:35:00Z",
-      "collected_at": "2026-12-29T07:00:36.280790+00:00",
+      "collected_at": "2026-12-29T17:13:40.398322+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "DLR-RM/stable-baselines3",
       "source_hash": "6421220637f22bbf780a15122b9e0cd822f11c700134d1fab0e098e6da04b387",
       "first_observed": "2026-12-15T08:45:50.523020+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "88243b2551bd3a7bd598",
@@ -5704,14 +6198,14 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-18T08:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.407632+00:00",
+      "collected_at": "2026-12-29T17:13:51.905246+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "OpenAI news",
       "source_hash": "b1455d66a96cce69a21252432d96aa15acbb3d51aac50039b1eeeaae707aac7e",
       "first_observed": "2026-12-18T17:42:02.251196+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "88ab0d834e140996004a",
@@ -5721,14 +6215,32 @@
       "category": "Models & local AI",
       "kind": "Company announcement",
       "published_at": null,
-      "collected_at": "2026-12-29T07:00:46.464361+00:00",
+      "collected_at": "2026-12-29T17:13:53.272453+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "date_note": "Publication date not extracted; ordered by collection only.",
       "source_hash": "bf20d3faee78f912c98f2518d8b05c876116ac58dc2563ecfd9c200175d2f071",
       "first_observed": "2026-12-15T08:45:55.269951+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
+      "id": "88b22ca6650bf7632c9e",
+      "title": "A Survey of AI Agents in Financial Fraud Detection",
+      "url": "https://arxiv.org/abs/2612.42523",
+      "description": "arXiv:2612.42523v1 Announce Type: new Abstract: Financial fraud detection requires institutions to assess risk, investigate suspicious activity, and adapt detection strategies as fraud patterns evolve. This survey examines how reinforcement learning agents and large language model (LLM) agents support these decisions. We propose a taxonomy that organizes 16 tasks across five domains, including transaction fraud, application and identity fraud, payment scams, merchant and seller fraud, and illicit fund flows. We identify two recurring mechanisms through which agents improve fraud detection and investigation. Within individual cases, agents use intermediate evidence to guide subsequent inquiries and interventions. Across cases, they use historical feedback to refine detection rules and optimize predictive models. We compare representative a",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2026-12-29T00:00:00-05:00",
+      "collected_at": "2026-12-29T17:13:53.128198+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "bb1683be06ec9c7940c58afce8084266dab1e44ed405f4cc5d0efc52b0b1d070",
+      "first_observed": "2026-12-29T17:13:34.167084+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "88d733a8e46ca295b19c",
@@ -5738,13 +6250,13 @@
       "category": "RL & decision-making",
       "kind": "Repository",
       "published_at": "2020-05-05T05:52:26Z",
-      "collected_at": "2026-12-29T07:01:07.493683+00:00",
+      "collected_at": "2026-12-29T17:14:18.219910+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "DLR-RM/stable-baselines3",
-      "stars": 14169,
-      "forks": 2194,
+      "stars": 14171,
+      "forks": 2193,
       "language": "Python",
       "topics": [
         "baselines",
@@ -5762,26 +6274,26 @@
       ],
       "created_at": "2020-05-05T05:52:26Z",
       "pushed_at": "2026-12-11T16:00:13Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
         "stars": 3,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 20,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 22,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "master",
       "source_hash": "ce762d97584afa3ff83d738409eab7797cfc06888fdcf125c72ba5884f68714b",
       "first_observed": "2026-12-15T08:46:10.235450+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "quest": "Train a small agent and report learning curves across several seeds.",
       "level": "Explore",
       "inspection": {
@@ -5815,14 +6327,14 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-18T11:30:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.407596+00:00",
+      "collected_at": "2026-12-29T17:13:51.905194+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "OpenAI news",
       "source_hash": "32a269daf3966f9d94464b4d60024315b5d47ebc546d7d831d8fef09304ce43d",
       "first_observed": "2026-12-18T21:55:56.564721+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "8902d228965900a40669",
@@ -5832,14 +6344,14 @@
       "category": "Agents & workflows",
       "kind": "GitHub release",
       "published_at": "2026-12-29T05:17:54Z",
-      "collected_at": "2026-12-29T07:00:33.836116+00:00",
+      "collected_at": "2026-12-29T17:13:37.146291+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "langchain-ai/langgraph",
       "source_hash": "09d87d63b9e3203076d0f690791e1e576501a9d75a2742dd1f19a62492477314",
       "first_observed": "2026-12-29T07:00:31.418157+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "892fa9afcf8d885138c2",
@@ -5903,6 +6415,24 @@
       "last_observed": "2026-12-28T22:23:57.234909+00:00"
     },
     {
+      "id": "893a55982d3eab3edd49",
+      "title": "Minimising Portfolio Tail Risk via Extreme-Value Distributionally Robust Optimisation",
+      "url": "https://arxiv.org/abs/2612.42477",
+      "description": "arXiv:2612.42477v1 Announce Type: new Abstract: We study the interplay between the nominal distribution and the Wasserstein radius in distributionally robust portfolio optimisation at extreme risk levels. Assuming that asset losses have heavy tails, we characterise how optimal portfolio allocations depend on the relative rates at which the tail probability and Wasserstein radius vanish. In particular, we identify a regime in which portfolio choice becomes asymptotically independent of the nominal distribution. We further show that misspecification of extremal dependence can lead to persistently suboptimal allocations even under oracle calibration of the radius. Motivated by these findings, we use extreme value theory to extrapolate the joint tail of asset losses and construct a nominal distribution tailored to the target risk level. The r",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2026-12-29T00:00:00-05:00",
+      "collected_at": "2026-12-29T17:13:53.128118+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "1770495650c37ee30e6cf16ab186e9c4ff93c69168cabc7666a81ba8486ff7bd",
+      "first_observed": "2026-12-29T17:13:34.167084+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
+    },
+    {
       "id": "89d4144a42241b82f30b",
       "title": "onuncapca1973/patchmind-free-api-for-blender",
       "url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
@@ -5910,7 +6440,7 @@
       "category": "Design & 3D",
       "kind": "Repository",
       "published_at": "2026-12-07T11:16:52Z",
-      "collected_at": "2026-12-29T07:01:07.486696+00:00",
+      "collected_at": "2026-12-29T17:14:18.212571+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
@@ -5934,26 +6464,26 @@
       ],
       "created_at": "2026-12-07T11:16:52Z",
       "pushed_at": "2026-12-11T22:32:34Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "GPL-3.0",
       "archived": false,
       "growth_24h": {
         "stars": 0,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
         "stars": 2,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "91417e2b6bef0c959c666e3064cef7fff4bf3d167db4483e5a19bd9ccef19ad5",
       "first_observed": "2026-12-15T08:46:10.233766+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "inspection": {
         "repository": "onuncapca1973/patchmind-free-api-for-blender",
         "commit_sha": "7ff508ccc2b53e34ba1b67be26d35ecb5b2e0c03",
@@ -5998,14 +6528,14 @@
       "category": "Models & local AI",
       "kind": "Official feed",
       "published_at": "2026-12-15T15:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.573467+00:00",
+      "collected_at": "2026-12-29T17:13:52.224147+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Google AI",
       "source_hash": "0345d8f4e14ba80a6fdc20dde290920f034e3f2063d0badded8b84fd16c1a8c2",
       "first_observed": "2026-12-16T03:37:24.188400+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
+      "last_observed": "2026-12-29T17:13:34.167084+00:00"
     },
     {
       "id": "8b61f33c514458c8625b",
@@ -6049,37 +6579,37 @@
       "category": "Coding & devtools",
       "kind": "Repository",
       "published_at": "2025-04-13T05:37:54Z",
-      "collected_at": "2026-12-29T07:01:07.491383+00:00",
+      "collected_at": "2026-12-29T17:14:18.217541+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "openai/codex",
-      "stars": 140510,
-      "forks": 22252,
+      "stars": 140576,
+      "forks": 22264,
       "language": "Rust",
       "topics": [],
       "created_at": "2025-04-13T05:37:54Z",
       "pushed_at": "2026-12-28T18:09:12Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
+      "checked_at": "2026-12-29T17:13:34.167084+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": {
-        "stars": 134,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 144,
+        "hours": 18.83,
+        "from": "2026-12-28T22:23:57.234909+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "growth_7d": {
-        "stars": 943,
-        "hours": 168.33,
-        "from": "2026-12-22T06:40:52.846478+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
+        "stars": 927,
+        "hours": 168.5,
+        "from": "2026-12-22T16:43:29.975662+00:00",
+        "to": "2026-12-29T17:13:34.167084+00:00"
       },
       "review_status": "metadata-only",
       "default_branch": "main",
       "source_hash": "9407707311ae5baef58fd2acd2d77243059c67d8a048ada39f081030992a56c8",
       "first_observed": "2026-12-15T08:46:10.234838+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00",
+      "last_observed": "2026-12-29T17:13:34.167084+00:00",
       "quest": "Build a tiny webhook receiver and explain every retry path.",
       "level": "Explore",
       "inspection": {
@@ -6109,601 +6639,6 @@
         "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified.",
         "stale": true
       }
-    },
-    {
-      "id": "8c715e479368c1240151",
-      "title": "AWS Organizations now protects primary email with multi-party approval",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email",
-      "description": "AWS Organizations now supports Multi-party approval for changes to the primary email address of your organizations’s management account. Until now, only the root user could change this email address, so whoever held the root user credentials could change it alone. With this launch, customers can initiate the change of the primary email address from the root user or IAM role with the appropriate permissions, configure an approval team of AWS IAM Identity Center users, and require multiple approvals before the primary email address is updated. By enabling multi-party approval for primary email protection, the requester initiating the change will verify the email and the Multi-party approval will automatically start an approval session, notifying the approval team. If the approval team approves the request, the change takes effect automatica",
-      "category": "Infrastructure & cloud",
-      "kind": "Official feed",
-      "published_at": "2026-12-22T08:00:00+00:00",
-      "collected_at": "2026-12-23T13:42:28.277786+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "announcement",
-      "publisher": "AWS What is New",
-      "source_hash": "78cec58b48f56d5cd4557796baa8627b8500ba084d984dceb7ef53d884995785",
-      "first_observed": "2026-12-22T23:01:53.001847+00:00",
-      "last_observed": "2026-12-23T13:42:12.771990+00:00"
-    },
-    {
-      "id": "8d0fc907d526eb35d71b",
-      "title": "anthropics/claude-code · v2.1.347",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
-      "description": "## What's changed - Added `/eval-builder` (beta on paid Claude plans) to test `/code-review` on your past pull requests and see if a `REVIEW.md` change helps - Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in the terminal, press `ctrl+x y` to always allow it or `ctrl+x o` to allow it once - Added a prompt in VS Code and background sessions before a conversation continues on a different account or organization than it started on (rolling out) - Added a check on macOS, Linux and WSL that refuses to `rm` your home folder, the whole disk or a top-level system folder, even in a script; not on self-hosted runners or with a temporary config folder - Added `/desktop` and `claude --desktop` for people signed in with an API key or a Console account; `/desktop` asks before it copies your ",
-      "category": "Coding & devtools",
-      "kind": "GitHub release",
-      "published_at": "2026-12-14T19:55:28Z",
-      "collected_at": "2026-12-16T17:10:36.143468+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "release",
-      "repo": "anthropics/claude-code",
-      "source_hash": "2a4a04db361a96024319bcdf2aacc55e287f3bee26af5f73ef396cbd56325e6c",
-      "first_observed": "2026-12-15T08:45:45.730077+00:00",
-      "last_observed": "2026-12-16T17:10:35.272781+00:00"
-    },
-    {
-      "id": "8d12fe1fc95325c9ac77",
-      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-      "description": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
-      "category": "Models & local AI",
-      "kind": "Official feed",
-      "published_at": "2026-12-21T00:00:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.407516+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "announcement",
-      "publisher": "OpenAI news",
-      "source_hash": "9d6f1195b34805c45cbb98dadce2bc1973b00d3642b3ee4e39747de92d8caa29",
-      "first_observed": "2026-12-22T06:40:52.846478+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
-    },
-    {
-      "id": "8e1ed0146cbbe5dd34ba",
-      "title": "Peteroooooooo/remote-control",
-      "url": "https://github.com/Peteroooooooo/remote-control",
-      "description": "Account-free cross-platform remote desktop, terminal and AI Agent control (Windows, macOS, Linux, Android, iOS).",
-      "category": "Agents & workflows",
-      "kind": "Repository",
-      "published_at": "2026-11-18T04:39:16Z",
-      "collected_at": "2026-12-17T19:44:06.228035+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "repository",
-      "repo": "Peteroooooooo/remote-control",
-      "stars": 540,
-      "forks": 68,
-      "language": "Rust",
-      "topics": [
-        "ai-agent",
-        "android",
-        "gamepad",
-        "ios",
-        "iroh",
-        "linux",
-        "macos",
-        "p2p",
-        "quic",
-        "remote-access",
-        "remote-control",
-        "remote-desktop"
-      ],
-      "created_at": "2026-11-18T04:39:16Z",
-      "pushed_at": "2026-12-17T17:39:37Z",
-      "checked_at": "2026-12-17T19:43:34.037868+00:00",
-      "license": "AGPL-3.0",
-      "archived": false,
-      "growth_24h": {
-        "stars": 68,
-        "hours": 26.55,
-        "from": "2026-12-16T17:10:35.272781+00:00",
-        "to": "2026-12-17T19:43:34.037868+00:00"
-      },
-      "growth_7d": null,
-      "review_status": "metadata-only",
-      "default_branch": "main",
-      "inspection": {
-        "repository": "Peteroooooooo/remote-control",
-        "commit_sha": "2b1653cd3167e2c5cb237cfe25ae1d851bd3a319",
-        "pushed_at": "2026-12-15T20:02:43Z",
-        "checked_at": "2026-12-16T03:37:55.248017+00:00",
-        "status": "source-clues",
-        "files": [
-          {
-            "path": "README.md",
-            "url": "https://github.com/Peteroooooooo/remote-control/blob/2b1653cd3167e2c5cb237cfe25ae1d851bd3a319/README.md"
-          }
-        ],
-        "dependencies": [],
-        "scripts": {},
-        "entry_points": [],
-        "readme_excerpt": "Remote Control 简体中文 · English 开源、免账号的跨平台远程桌面、终端与 AI Agent 控制工具 基于 Rust & iroh · Windows / macOS / Linux 三端互控 · 144 fps / 4:4:4 · 双向文件传输 · 虚拟屏 / 隐私屏 / Xbox 手柄 · 支持自建中转 下载最新版 (GitHub) · 国内镜像 (CNB) 在线预览 → > [!IMPORTANT] > **更新须知**：大版本迭代**不保证向后兼容**。升级时请将**所有 Windows / macOS / Linux 电脑端、Android / iOS 端及自建中转（`rc-relay`）同时更新到最新版本**，新旧混用可能导致连不上或中途断连。 --- ## 核心特性 - **高刷高清、跨平台互控**：Windows、macOS（测试版）与 Linux（测试版，支持 X11 / Wayland 及无头服务端）均可互控，最高 144 fps、4:4:4 清晰文字和无损音质，支持双向文件剪贴板与跨屏拉窗；Windows 被控另支持无屏建虚拟屏、按屏独立缩放、多屏独立副窗、游戏鼠标与锁屏控制。 - **双向文件与文本传输**：Windows / macOS / Linux / Android / iOS 全端支持直传文件、文件夹与文本，支持断点续传、离",
-        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified.",
-        "stale": true
-      },
-      "source_hash": "52ed4e919e6ee9694f5b4a6cdd55bac8f128f35dfbc8f75801300fdaf04ef7b1",
-      "first_observed": "2026-12-16T03:37:24.188400+00:00",
-      "last_observed": "2026-12-17T19:43:34.037868+00:00"
-    },
-    {
-      "id": "8e4394db54dbf102e4da",
-      "title": "Upgrade Bring Your Own License (BYOL) WorkSpaces in place",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/upgrade-windows-11-byol-workspaces",
-      "description": "AWS announces in-place upgrades for Windows 11 Bring Your Own License (BYOL) WorkSpaces, so customers can move to a newer Windows version in place. Users keep their apps and data during the upgrade. The benefit for customers is a direct path to a current Windows release on the WorkSpaces they already run. Upgrades happen in place as new Windows versions arrive, keeping pace with Microsoft's release cadence. Users keep their apps and data during the upgrade, and user profiles and D: drive data are preserved so the work users have done stays with them. The in-place upgrade capability is available in all regions where Amazon WorkSpaces is available. For Windows 11 24H2 and later, you can use standard Microsoft-supported upgrade methods, such as Windows Update, SCCM, or an ISO. The legacy in-place process is optional. Customers who prefer it ",
-      "category": "Infrastructure & cloud",
-      "kind": "Official feed",
-      "published_at": "2026-12-23T20:37:00+00:00",
-      "collected_at": "2026-12-29T07:00:45.778638+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "announcement",
-      "publisher": "AWS What is New",
-      "source_hash": "94247c9e953d0096cc772d17555535e141b35f06e9641b03d3a925748728bed2",
-      "first_observed": "2026-12-24T01:25:24.882379+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
-    },
-    {
-      "id": "8e773aa72402b28ae19e",
-      "title": "scikit-learn/scikit-learn",
-      "url": "https://github.com/scikit-learn/scikit-learn",
-      "description": "scikit-learn: machine learning in Python",
-      "category": "ML & evaluation",
-      "kind": "Repository",
-      "published_at": "2010-08-17T09:43:38Z",
-      "collected_at": "2026-12-29T07:01:07.497293+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "repository",
-      "repo": "scikit-learn/scikit-learn",
-      "stars": 68788,
-      "forks": 27869,
-      "language": "Python",
-      "topics": [
-        "data-analysis",
-        "data-science",
-        "machine-learning",
-        "python",
-        "statistics"
-      ],
-      "created_at": "2010-08-17T09:43:38Z",
-      "pushed_at": "2026-12-29T06:27:21Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
-      "license": "BSD-3-Clause",
-      "archived": false,
-      "growth_24h": null,
-      "growth_7d": null,
-      "review_status": "metadata-only",
-      "default_branch": "main",
-      "source_hash": "b75f144bc5621063cd7b8e2cbf9cfbb70406794ef76da9d4aa815c46c1bd5253",
-      "first_observed": "2026-12-29T04:02:02.082706+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
-    },
-    {
-      "id": "8e7b1ebc00f5ca211f74",
-      "title": "anthropics/claude-code · v2.1.352",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
-      "description": "## What's changed - Added `/code-review --stack` to review a branch and those it is stacked on in one run, with findings grouped by branch. With `--comment`, each finding goes to its own branch's pull request - Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as `mcp__github__create_pull_request(repo:acme*)` - Added `pluginRedirects` managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options - Added tabs to `/diff` for your session's repositories, such as one added with `/add-dir`, and `/diff` support for sessions started in a folder that holds several repositories - Added `sandbox.network.allowLocalPorts` to let sandboxed commands on macOS connect to specific localhost ports - Added fast mode (`/fas",
-      "category": "Coding & devtools",
-      "kind": "GitHub release",
-      "published_at": "2026-12-17T18:35:15Z",
-      "collected_at": "2026-12-21T15:06:44.017447+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "release",
-      "repo": "anthropics/claude-code",
-      "source_hash": "c53abf89cdfc20d2153f2a76b368a007606a0518a869b907138eb9de04818f26",
-      "first_observed": "2026-12-17T19:43:34.037868+00:00",
-      "last_observed": "2026-12-21T15:06:43.192515+00:00"
-    },
-    {
-      "id": "8ed3ebdeb7cf9cd84856",
-      "title": "Johnson-Durui/ApexCluster",
-      "url": "https://github.com/Johnson-Durui/ApexCluster",
-      "description": "ApexCluster v2.0 — Local-First Multi-Lab Agent Command OS: 6 Frontier Labs, Fabel DAG, Git Worktrees, Split Diff Review, Streaming Terminal, Live Preview & Shared Memory | 本地优先多厂商 Agent 指挥操作系统",
-      "category": "Agents & workflows",
-      "kind": "Repository",
-      "published_at": "2026-11-19T01:31:12Z",
-      "collected_at": "2026-12-18T00:32:26.973617+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "repository",
-      "repo": "Johnson-Durui/ApexCluster",
-      "stars": 336,
-      "forks": 15,
-      "language": "TypeScript",
-      "topics": [
-        "agent-orchestration",
-        "agent-skills",
-        "ai-agents",
-        "claude",
-        "code-review",
-        "command-os",
-        "cross-provider",
-        "deepseek",
-        "developer-tools",
-        "gemini",
-        "git-worktree",
-        "grok"
-      ],
-      "created_at": "2026-11-19T01:31:12Z",
-      "pushed_at": "2026-12-09T11:27:55Z",
-      "checked_at": "2026-12-18T00:31:55.046660+00:00",
-      "license": "MIT",
-      "archived": false,
-      "growth_24h": {
-        "stars": 0,
-        "hours": 24.52,
-        "from": "2026-12-17T00:00:54.105937+00:00",
-        "to": "2026-12-18T00:31:55.046660+00:00"
-      },
-      "growth_7d": null,
-      "review_status": "metadata-only",
-      "default_branch": "main",
-      "inspection": {
-        "repository": "Johnson-Durui/ApexCluster",
-        "commit_sha": "d57595d6414cd9be9762d52f026b0dc9aa93c3c2",
-        "pushed_at": "2026-12-09T11:27:55Z",
-        "checked_at": "2026-12-17T00:01:38.210692+00:00",
-        "status": "source-clues",
-        "files": [
-          {
-            "path": "package.json",
-            "url": "https://github.com/Johnson-Durui/ApexCluster/blob/d57595d6414cd9be9762d52f026b0dc9aa93c3c2/package.json"
-          },
-          {
-            "path": "README.md",
-            "url": "https://github.com/Johnson-Durui/ApexCluster/blob/d57595d6414cd9be9762d52f026b0dc9aa93c3c2/README.md"
-          }
-        ],
-        "dependencies": [
-          "@anthropic-ai/sdk",
-          "@google/genai",
-          "ajv",
-          "cross-spawn",
-          "openai",
-          "tsx",
-          "zod"
-        ],
-        "scripts": {
-          "start": "tsx src/server/main.ts",
-          "dev": "tsx watch src/server/main.ts",
-          "dev:web": "npm --prefix web run dev",
-          "build:web": "npm --prefix web run build",
-          "test": "tsx --test --test-concurrency=4 \"tests/*.test.ts\"",
-          "typecheck": "tsc -p tsconfig.json",
-          "check": "npm run typecheck && npm test",
-          "probe": "tsx src/cli/probe.ts"
-        },
-        "entry_points": [],
-        "readme_excerpt": "# ApexCluster v2.0 ### 本地优先的多厂商 Agent 指挥操作系统 · Local-First Multi-Lab Agent Command OS **6 大前沿实验室（18 精确模型） · Fabel 可视化编排 · Git Worktree 并行隔离 · 五大融合工作台（拓扑 / Diff 审查 / 终端 / 实时预览 / 6-Lab 记忆矩阵）· `Ctrl/⌘+K` 极速调度 · 零云端锁定** ▶ 在线交互演示 · 中文 · English · 架构设计 · apex.yaml · 配置指南 · 安全模型 · 更新日志 [![ApexCluster v2.0 Command Deck Porcelain 浅色旗舰工作台](docs/images/apex-v2-workbench.png)](https://johnson-durui.github.io/ApexCluster/) **[▶ 立即打开 v2.0 在线交互演示（零后端、免 API Key） →](https://johnson-durui.github.io/ApexCluster/)** | **[试用演示交付的 RoomDesk 应用 →](https://johnson-durui.github.io/ApexCluster/demo-project/)** --- ## 为什",
-        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
-      },
-      "source_hash": "c71d04b7d8e1ec28429d290174c5ae2925f963230f5c0257ebc1cc17af8b3a39",
-      "first_observed": "2026-12-17T00:00:54.105937+00:00",
-      "last_observed": "2026-12-18T00:31:55.046660+00:00"
-    },
-    {
-      "id": "8eddf7d72cac2ccd65cd",
-      "title": "langchain-ai/langgraph · langgraph-cli==0.5.2",
-      "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.2",
-      "description": "Changes since cli==0.5.1 * release(cli): 0.5.2 (#10190) * fix(cli): patch minimatch in JavaScript examples (#10178) * chore(cli): add deprecation warning for`langgraph up` and billing notice (#10110)",
-      "category": "Agents & workflows",
-      "kind": "GitHub release",
-      "published_at": "2026-12-15T17:57:10Z",
-      "collected_at": "2026-12-16T17:10:38.052294+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "release",
-      "repo": "langchain-ai/langgraph",
-      "source_hash": "de39c1fae1a96eef1547b3ea3f9f8402fc87b0f8e22389690e1d6281bf47c8ed",
-      "first_observed": "2026-12-16T03:37:24.188400+00:00",
-      "last_observed": "2026-12-16T17:10:35.272781+00:00"
-    },
-    {
-      "id": "8f0420cf2478fcf8979c",
-      "title": "Amazon EC2 M8gd instances are now available in additional regions",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/m8gd-in-additional-regions",
-      "description": "Amazon Elastic Compute Cloud (Amazon EC2) M8gd instances with up to 11.4 TB of local NVMe-based SSD block-level storage are now available in Asia Pacific (Osaka) and Israel (Tel Aviv) AWS Regions. These instances are powered by AWS Graviton4 processors, delivering up to 30% better performance over Graviton3-based instances. They have up to 40% higher performance for I/O intensive database workloads, and up to 20% faster query results for I/O intensive real-time data analytics than comparable AWS Graviton3-based instances. These instances are built on the AWS Nitro System and are a great fit for applications that need access to high-speed, low latency local storage. Each instance is available in 12 different sizes. They provide up to 50 Gbps of network bandwidth and up to 40 Gbps of bandwidth to the Amazon Elastic Block Store (Amazon EBS).",
-      "category": "Infrastructure & cloud",
-      "kind": "Official feed",
-      "published_at": "2026-12-22T15:47:00+00:00",
-      "collected_at": "2026-12-23T20:39:31.047635+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "announcement",
-      "publisher": "AWS What is New",
-      "source_hash": "45f6120ae94839232100e91df576f009603cad1131f202a95e80ae8de175c581",
-      "first_observed": "2026-12-23T20:39:18.396641+00:00",
-      "last_observed": "2026-12-23T20:39:18.396641+00:00"
-    },
-    {
-      "id": "8f05b0f19f2ec916d9da",
-      "title": "Amazon Connect Customer makes it easier to authenticate data requests in agentic CX designer",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-agentic-cx-oauth",
-      "description": "Amazon Connect Customer now makes it easier to use OAuth 2.0 with data requests in agentic CX designer, so you can securely connect your customer experiences to business systems. Data requests in agentic CX designer allow you to retrieve information such as order status, account details, or claim information from these systems. With this launch, you can associate an OAuth data request with an external or MCP data request, enabling Connect Customer to handle authentication and reuse cached tokens across data requests that use the same OAuth configuration. This feature is available in the following AWS Regions: US East (N. Virginia), US West (Oregon), Canada (Central), Asia Pacific (Tokyo), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Sydney), Europe (Frankfurt), and Europe (London). To learn more, refer to Data requests an",
-      "category": "Infrastructure & cloud",
-      "kind": "Official feed",
-      "published_at": "2026-12-16T17:13:00+00:00",
-      "collected_at": "2026-12-17T12:58:07.015538+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "announcement",
-      "publisher": "AWS What is New",
-      "source_hash": "09a6a4ca57a9d8a37982f45171b640fa0d8afc76d20db05b9fce3df03bbf2e73",
-      "first_observed": "2026-12-17T00:00:54.105937+00:00",
-      "last_observed": "2026-12-17T12:57:49.526947+00:00"
-    },
-    {
-      "id": "8f7a93925ce343d5e689",
-      "title": "n8n-io/n8n · v2",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/v2",
-      "description": "## [2.50.20](https://github.com/n8n-io/n8n/compare/n8n@2.50.19...n8n@2.50.20) (2026-12-24) ### Bug Fixes * **core:** Send Content-MD5 on S3 DeleteObjects requests ([#48492](https://github.com/n8n-io/n8n/issues/48492)) ([e03db37](https://github.com/n8n-io/n8n/commit/e03db3720deebce03ef37aebf4291b87d4a58d26)) * **Linear Node:** Mark the API key as required ([#48624](https://github.com/n8n-io/n8n/issues/48624)) ([e81b24f](https://github.com/n8n-io/n8n/commit/e81b24f9aa5c176bd9149d2d20eac4f5c491b367))",
-      "category": "Workplace & documents",
-      "kind": "GitHub release",
-      "published_at": "2026-12-24T08:18:58Z",
-      "collected_at": "2026-12-29T07:00:34.623631+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "release",
-      "repo": "n8n-io/n8n",
-      "source_hash": "d8f6f40e71e09364d267a330abc5ff1de7bfe0cace6c62b5bb59c7939c1c0955",
-      "first_observed": "2026-12-15T08:45:48.574605+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
-    },
-    {
-      "id": "8fbd812baa4231aec666",
-      "title": "anthropics/claude-code · v2.1.355",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
-      "description": "## What's changed - Bug fixes and reliability improvements",
-      "category": "Coding & devtools",
-      "kind": "GitHub release",
-      "published_at": "2026-12-22T05:55:45Z",
-      "collected_at": "2026-12-22T23:01:54.379076+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "release",
-      "repo": "anthropics/claude-code",
-      "source_hash": "6c95421a82d429e87e38c2ab56a8490e8395e51bd3977a0932b25b6d81ea61a2",
-      "first_observed": "2026-12-22T06:40:52.846478+00:00",
-      "last_observed": "2026-12-22T23:01:53.001847+00:00"
-    },
-    {
-      "id": "9022bd6a27d9ac40c659",
-      "title": "pibotspace/PiBot",
-      "url": "https://github.com/pibotspace/PiBot",
-      "description": "Tell Pi what you need: a local-first AI agent team works on your own computer (macOS, Windows, Linux) and asks before anything risky, even from your phone. Group chats, Claude Code & Codex as Bots, computer use, browser, MCP. Open source, no telemetry.",
-      "category": "Agents & workflows",
-      "kind": "Repository",
-      "published_at": "2026-11-21T06:54:24Z",
-      "collected_at": "2026-12-20T21:33:54.638602+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "repository",
-      "repo": "pibotspace/PiBot",
-      "stars": 1025,
-      "forks": 151,
-      "language": "TypeScript",
-      "topics": [
-        "acp",
-        "agent-client-protocol",
-        "ai-agent",
-        "ai-team",
-        "antigravity",
-        "browser-automation",
-        "claude-code",
-        "codex",
-        "coding-agent",
-        "computer-use",
-        "cursor",
-        "desktop-app"
-      ],
-      "created_at": "2026-11-21T06:54:24Z",
-      "pushed_at": "2026-12-20T15:13:23Z",
-      "checked_at": "2026-12-20T21:33:25.646649+00:00",
-      "license": "Apache-2.0",
-      "archived": false,
-      "growth_24h": {
-        "stars": 1,
-        "hours": 24.32,
-        "from": "2026-12-19T21:14:07.153116+00:00",
-        "to": "2026-12-20T21:33:25.646649+00:00"
-      },
-      "growth_7d": null,
-      "review_status": "metadata-only",
-      "default_branch": "main",
-      "inspection": {
-        "repository": "pibotspace/PiBot",
-        "commit_sha": "ab5b2f180f1f99e2b07c5d3caecf91e63d988e66",
-        "pushed_at": "2026-12-16T15:26:54Z",
-        "checked_at": "2026-12-16T17:11:11.478541+00:00",
-        "status": "source-clues",
-        "files": [
-          {
-            "path": "package.json",
-            "url": "https://github.com/pibotspace/PiBot/blob/ab5b2f180f1f99e2b07c5d3caecf91e63d988e66/package.json"
-          },
-          {
-            "path": "README.md",
-            "url": "https://github.com/pibotspace/PiBot/blob/ab5b2f180f1f99e2b07c5d3caecf91e63d988e66/README.md"
-          }
-        ],
-        "dependencies": [],
-        "scripts": {
-          "dev": "pnpm --filter @pibot/desktop dev",
-          "pibot": "node apps/cli/bin/pibot.mjs",
-          "build": "pnpm --filter @pibot/desktop build",
-          "package:mac": "pnpm --filter @pibot/desktop package:mac",
-          "package:win": "pnpm --filter @pibot/desktop package:win",
-          "typecheck": "node tools/dev/tsc-build.ts && node tools/dev/typecheck-extras.ts && tsc --noEmit -p tools/dev/tsconfig.json && tsc --noEmit -p tools/pibot-dev/tsconfig.json &&",
-          "lint": "biome check . && node tools/dev/prompts-gen.ts --check && biome check --config-path tools/biome.json tools && node scripts/sync-agent-docs.mjs --check && node t",
-          "format": "biome format --write ."
-        },
-        "entry_points": [],
-        "readme_excerpt": "# Pi Bot **Tell Pi what you need. A team of AI Bots plans it and does it on your own computer, and every risky step waits for your OK, even from your phone.** Open source, local-first, on macOS, Windows and Linux, with an Android app. Built on the [pi](https://github.com/earendil-works/pi) agent kernel. - **Safe by default.** Commands run in a sandbox, every tool call goes through one policy engine, and every change is listed for review; on macOS it rolls back from automatic checkpoints. - **Approve from anywhere.** The Android app links to your computer over an end-to-end encrypted connection",
-        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified.",
-        "stale": true
-      },
-      "source_hash": "47d1de4923149207c4130b82367acf05b2e2c4ccf21910d13f0a7395d1022311",
-      "first_observed": "2026-12-16T17:10:35.272781+00:00",
-      "last_observed": "2026-12-20T21:33:25.646649+00:00"
-    },
-    {
-      "id": "90b06967a4608b7b20e4",
-      "title": "binkljinokef/hyperframes",
-      "url": "https://github.com/binkljinokef/hyperframes",
-      "description": "hyperframes is an open-source AI video editor: edit footage, create and remake any video with Claude Code on a frame-accurate timeline.",
-      "category": "Creative & hobbies",
-      "kind": "Repository",
-      "published_at": "2026-12-17T03:57:57Z",
-      "collected_at": "2026-12-29T07:01:07.488720+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "repository",
-      "repo": "binkljinokef/hyperframes",
-      "stars": 783,
-      "forks": 23,
-      "language": "Python",
-      "topics": [
-        "ai-video",
-        "claude-code",
-        "hyperframes",
-        "typescript",
-        "video-editor"
-      ],
-      "created_at": "2026-12-17T03:57:57Z",
-      "pushed_at": "2026-12-27T03:38:18Z",
-      "checked_at": "2026-12-29T07:00:31.418157+00:00",
-      "license": "NOASSERTION",
-      "archived": false,
-      "growth_24h": {
-        "stars": 0,
-        "hours": 19.66,
-        "from": "2026-12-28T11:20:40.832535+00:00",
-        "to": "2026-12-29T07:00:31.418157+00:00"
-      },
-      "growth_7d": null,
-      "review_status": "metadata-only",
-      "default_branch": "main",
-      "inspection": {
-        "repository": "binkljinokef/hyperframes",
-        "commit_sha": "5e449c8dfb763832fc9fa1ada35b5cafb2a26138",
-        "pushed_at": "2026-12-23T22:59:15Z",
-        "checked_at": "2026-12-24T10:16:48.235750+00:00",
-        "status": "source-clues",
-        "files": [
-          {
-            "path": "README.md",
-            "url": "https://github.com/binkljinokef/hyperframes/blob/5e449c8dfb763832fc9fa1ada35b5cafb2a26138/README.md"
-          }
-        ],
-        "dependencies": [],
-        "scripts": {},
-        "entry_points": [],
-        "readme_excerpt": "📖 Start here — Tutorial Docs # hyperframes **Open-source AI video editor — edit footage, create and remake any video with Claude Code** 🔥 **hyperframes — AI video editor · 60 fps timeline preview self-test** [![Version](https://img.shields.io/badge/version-v3.3.0-2f81f7?style=flat-square)](https://github.com/binkljinokef/hyperframes/releases) [![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE) [![keyword](https://img.shields.io/badge/keyword-hyperframes-7c3aed?style=flat-square)](https://github.com/binkljinokef/hyperframes) [![Telegram](https://img.shields.",
-        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified.",
-        "stale": true
-      },
-      "source_hash": "b653a0ce303ac440a731b3befd726352a4675c8d7203cbf1fcc92e51d26c066c",
-      "first_observed": "2026-12-24T10:16:10.569273+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
-    },
-    {
-      "id": "90c75121a9a017d908b3",
-      "title": "Tencent/BrowserSkill · BrowserSkill Extension 0.7.1",
-      "url": "https://github.com/Tencent/BrowserSkill/releases/tag/ext-v0.7.1",
-      "description": "## What's Changed * fix(extension): add 64px and 96px icon entries in manifest for Firefox HiDPI by @yaou-li in https://github.com/Tencent/BrowserSkill/pull/913 * fix(vom): keep a password hidden after a show-password toggle by @columbia11 in https://github.com/Tencent/BrowserSkill/pull/886 * fix(build): preserve LF in generated protocol and Firefox files on Windows by @luo6667 in https://github.com/Tencent/BrowserSkill/pull/914 * fix(daemon): keep supervised local daemons alive on request by @LilMGenius in https://github.com/Tencent/BrowserSkill/pull/915 * fix(vom): keep ordinary labels that mention document, window or function by @yan-debuger in https://github.com/Tencent/BrowserSkill/pull/883 * fix(debug): redact password fields named pass, its compounds and numbered pairs by @columbia11 in https://github.com/Tencent/BrowserSkill/pull/",
-      "category": "Agents & workflows",
-      "kind": "GitHub release",
-      "published_at": "2026-12-18T13:19:23Z",
-      "collected_at": "2026-12-29T07:00:34.367955+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "release",
-      "repo": "Tencent/BrowserSkill",
-      "source_hash": "0a21623e8da6d13f03a3468631d20feee4246eb241d14b1cd566a056d43123b5",
-      "first_observed": "2026-12-18T17:42:02.251196+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
-    },
-    {
-      "id": "91918ccab684b5599f6b",
-      "title": "owl-real1993/bbedit",
-      "url": "https://github.com/owl-real1993/bbedit",
-      "description": "Bare Bones Software's Bbedit brings its longstanding text and code editor to Windows, with grep-based multi-file search and a built-in HTML and CSS preview.",
-      "category": "Coding & devtools",
-      "kind": "Repository",
-      "published_at": "2026-12-13T18:49:18Z",
-      "collected_at": "2026-12-28T11:21:25.731992+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "repository",
-      "repo": "owl-real1993/bbedit",
-      "stars": 641,
-      "forks": 0,
-      "language": "Rust",
-      "topics": [
-        "bbedit",
-        "bbedit-2026",
-        "bbedit-demo",
-        "bbedit-desktop",
-        "bbedit-pc",
-        "bbedit-portable",
-        "bbedit-pro",
-        "bbedit-review",
-        "bbedit-tutorial",
-        "bbedit-windows",
-        "bbedit-windows-11",
-        "developer-tools"
-      ],
-      "created_at": "2026-12-13T18:49:18Z",
-      "pushed_at": "2026-12-13T18:57:25Z",
-      "checked_at": "2026-12-28T11:20:40.832535+00:00",
-      "license": "NOASSERTION",
-      "archived": false,
-      "growth_24h": null,
-      "growth_7d": null,
-      "review_status": "metadata-only",
-      "default_branch": "main",
-      "inspection": {
-        "repository": "owl-real1993/bbedit",
-        "commit_sha": "62caab23728bf9cd15cfb861495b5c786ad9ca14",
-        "pushed_at": "2026-12-13T18:57:25Z",
-        "checked_at": "2026-12-28T01:02:46.298740+00:00",
-        "status": "source-clues",
-        "files": [
-          {
-            "path": "README.md",
-            "url": "https://github.com/owl-real1993/bbedit/blob/62caab23728bf9cd15cfb861495b5c786ad9ca14/README.md"
-          }
-        ],
-        "dependencies": [],
-        "scripts": {},
-        "entry_points": [],
-        "readme_excerpt": "Bbedit - Text and Code Editor on Windows 10/11 Bbedit - multi-file grep search, HTML CSS preview, code editor, text editor Setup and Launch ## About Bbedit ​ Bbedit is a text and code editor from Bare Bones Software, long known on the Mac and now available for Windows. It combines grep-based multi-file search, syntax coloring, and a built-in HTML and CSS preview in a single editing environment. ## Requirements ​ | Spec | Minimum | Recommended | |---|---|---| | OS | Windows 10 (64-bit) | Windows 11 (64-bit) | | CPU | Dual-core 1.6 GHz | Quad-core 2.4 GHz or faster | | RAM | 4 GB | 8 GB or more ",
-        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
-      },
-      "source_hash": "8957b55da2d9c2dab2b364241e2171dfdc286bd363a4b6e56bcd5acc2b9b7005",
-      "first_observed": "2026-12-28T01:02:14.128032+00:00",
-      "last_observed": "2026-12-28T11:20:40.832535+00:00"
-    },
-    {
-      "id": "9193a873f5f05a74ce4d",
-      "title": "How to Sandbox Claude Code: Run It Unattended, Safely",
-      "url": "https://www.docker.com/blog/how-to-sandbox-claude-code",
-      "description": "A Claude Code sandbox lets you turn off permission prompts and step away. Learn what it has to contain and how to set one up in four commands.",
-      "category": "Infrastructure & cloud",
-      "kind": "Official feed",
-      "published_at": "2026-12-21T21:04:02+00:00",
-      "collected_at": "2026-12-29T07:00:46.112290+00:00",
-      "summary_origin": "source excerpt",
-      "icon": "✦",
-      "resource_type": "announcement",
-      "publisher": "Docker blog",
-      "source_hash": "a8b7049677cbcc6480700f3765e117fabb6e10270178c690fd14c3e22fca1ab6",
-      "first_observed": "2026-12-21T22:36:53.888371+00:00",
-      "last_observed": "2026-12-29T07:00:31.418157+00:00"
     }
   ]
 }
