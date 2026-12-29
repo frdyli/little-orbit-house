@@ -7,7 +7,7 @@ import { Dialog,Empty,External,Heading,date,number } from '../ui';
 import { goals,rankUseful,useCaseFor,usefulness } from '../domain/curation';
 import type { Goal } from '../domain/curation';
 import { RepoDetail } from './FieldGuide';
-import { fits, readFocus, focusNames, collected, searchSaved, compactItem, excerpt } from '../domain/briefing';
+import { fits, readFocus, focusNames, collected, searchSaved, toggleBookmark, excerpt } from '../domain/briefing';
 import { ToolComparison } from './ToolNotebook';
 import { Freshness } from './Home';
 const labels: Record<string, string> = { foryou: 'For you', releases: 'New releases', papers: 'Research papers', new: 'New repositories', popular: 'Popular · stars', rising: 'Rising · growth', useful: 'Useful picks', repos: 'All repositories', saved: 'My collection' };
@@ -24,13 +24,7 @@ export function Discovery({ data, store, id }: {
   const savedItems = collected(data.items, progress);
   const pool = tab === 'saved' ? searchSaved(savedItems, progress, query) : data.items.filter(i => fits(i, focus));
   const candidates = selectItems(pool, tab, tab === 'saved' ? '' : query, topic, focus === 'all' ? progress.interests : []);
-  function bookmark(item: Item) {
-    const remove = progress.saved.includes(item.id);
-    const savedSources = { ...progress.savedSources };
-    if (remove) delete savedSources[item.id];
-    else savedSources[item.id] = compactItem(item);
-    update({ saved: remove ? progress.saved.filter(x => x !== item.id) : [...progress.saved, item.id], savedSources });
-  }
+  function bookmark(item: Item) { update(toggleBookmark(item, progress)); }
   const tags = [...new Set(savedItems.flatMap(item => progress.journal[sourceKey(item.url)]?.notes.match(/#[\p{L}\p{N}_-]+/gu) ?? []))].sort();
   const filtered=['foryou','useful'].includes(tab)?rankUseful(candidates,goal):candidates;
   const topics = [...new Set([...data.learning.categories, ...data.items.map(i => i.category), ...savedItems.map(i => i.category)])].sort();
@@ -40,7 +34,7 @@ export function Discovery({ data, store, id }: {
   }
   return <>
     <Heading eyebrow="THE DISCOVERY GARDEN" title={tab === 'saved' ? 'Your saved sources and notes.' : 'Find something worth trying.'}>
-      {tab === 'saved' ? 'Search bookmarks and private notes together. Your notes also live in the learning log.' : 'Choose a field, open an original source and connect it to a foundation. Your notes stay in this browser.'}
+      {tab === 'saved' ? 'Search bookmarks and private notes together. Unpinning a source keeps its notes in your learning log.' : 'Choose a field, open an original source and connect it to a foundation. Your notes stay in this browser.'}
     </Heading>
     {tab !== 'saved' && <div className="guide-controls">
       <label>Show field

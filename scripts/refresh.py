@@ -92,6 +92,49 @@ def parse_rss(body, category):
     return result
 
 
+class RecentPreprints(HTMLParser):
+    """Use the dated public listing when the daily feed is empty on a holiday."""
+
+    def __init__(self, category):
+        super().__init__()
+        self.category = category
+        self.result = []
+        self.capture = self.url = ''
+        self.announced = None
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'h3':
+            self.capture, self.parts, self.announced = tag, [], None
+        elif tag == 'a' and re.fullmatch(r'/abs/\d{4}\.\d{4,5}(?:v\d+)?', attrs.get('href') or ''):
+            self.url = 'https://arxiv.org' + attrs['href']
+        elif tag == 'div' and 'list-title' in (attrs.get('class') or '').split():
+            self.capture, self.parts = tag, []
+
+    def handle_data(self, data):
+        if self.capture:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag != self.capture:
+            return
+        text = clean(''.join(self.parts))
+        self.capture = ''
+        if tag == 'h3':
+            match = re.search(r'\b(\d{1,2} [A-Z][a-z]{2} \d{4})\b', text)
+            if match:
+                try:
+                    self.announced = datetime.strptime(match[1], '%d %b %Y').replace(tzinfo=timezone.utc).isoformat()
+                except ValueError:
+                    pass
+        elif self.url and text and len(self.result) < 12:
+            title = re.sub(r'^Title:\s*', '', text)
+            self.result.append(entry(title, self.url, 'Quantitative finance preprint. Open the original abstract for the method, dataset and results.',
+                                     self.category, 'Preprint', self.announced))
+            self.url = ''
+
+
 def research_entries(source):
     """Index a small sample, keeping publication dates separate from votes and collection."""
     if source['format'] == 'daily-papers':
@@ -108,14 +151,18 @@ def research_entries(source):
             url = 'https://arxiv.org/abs/' + paper['id']
             published = paper.get('publishedAt')
             result.append(entry(paper['title'], url, paper.get('summary') or paper['title'],
-                                source['category'], 'Preprint', published if timestamp(published) else None))
+                                source['category'], 'Preprint', published if isinstance(published, str) and timestamp(published) else None))
             if len(result) >= 12:
                 break
     else:
         result = parse_rss(get(source['url']), source['category'])
+        if not result and source.get('recent'):
+            page = RecentPreprints(source['category'])
+            page.feed(get(source['recent']).decode('utf-8', errors='replace'))
+            result = page.result
         # arXiv RSS records announcements, which can be later than first submission.
         for paper in result:
-            paper['date_note'] = 'Feed announcement date when present. Check arXiv for the original submission and revisions.'
+            paper['date_note'] = 'arXiv announcement date when present. Check the original for submission and revision history.'
     for paper in result:
         paper.update({'kind': 'Preprint', 'resource_type': 'paper', 'publisher': source['name']})
     return result

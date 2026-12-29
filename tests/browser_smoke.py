@@ -49,6 +49,8 @@ with sync_playwright() as p:
  page.locator('#results .title-button').first.click()
  expect(page.get_by_label('My private discovery note')).to_have_value('Compare latency by stage #my-first-trace')
  page.get_by_role('link',name='Start a learning quest').click()
+ expect(page.locator('.study-trial')).to_contain_text('Compare latency by stage #my-first-trace')
+ page.get_by_role('button',name='Edit note & build').click()
  expect(page.get_by_label('Explain it in your own words')).to_have_value('Compare latency by stage #my-first-trace')
  page.goto(base+'/#learn/replay-safe-api')
  page.get_by_role('button',name='Reveal explanation').click()

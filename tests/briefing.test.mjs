@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { briefing, compactItem, collected, conceptFor, fits, firstStep, foundation, readFocus, searchSaved } from '../app/src/domain/briefing.ts';
+import { briefing, compactItem, collected, conceptFor, fits, firstStep, foundation, readFocus, toggleBookmark, searchSaved } from '../app/src/domain/briefing.ts';
 import { sourceActivity, startEntry } from '../app/src/domain/learning.ts';
 import { emptyProgress, importProgress, migrateProgress } from '../app/src/domain/progress.ts';
 
@@ -34,11 +34,18 @@ test('the research path connects publication metadata to a foundation and an exp
   assert.equal(focus.id,'time-series');
   assert.equal(conceptFor(paper,curriculum.concepts).id,focus.id);
   assert.match(firstStep(paper),/baseline/);
+  const patch = {...release, category:'Developer tools', description:'Fix a quadratic lookup'};
+  assert.equal(conceptFor(patch,curriculum.concepts).id,'observability');
+  assert.match(firstStep(patch),/latency/);
+  assert.match(firstStep({...patch,description:'Fixed a missing field'}),/regression test/);
   assert.match(sourceActivity(paper,curriculum).build,/synthetic dataset/);
   assert.match(firstStep({...repo,repo:'scikit-learn/scikit-learn'}),/one-row gap/);
 });
 
 test('bookmarks and notes remain searchable after rotation, backup and restore', () => {
+  const pin = toggleBookmark(repo,emptyProgress());
+  assert.equal(pin.savedSources.repo.title,repo.title);
+  assert.deepEqual(toggleBookmark(repo,{...emptyProgress(),...pin}).savedSources,{});
   const entry = {...startEntry(sourceActivity(paper,curriculum)), notes:'Walk forward #实验 #leakage'};
   const progress = { ...emptyProgress(), saved:[repo.id,paper.id], briefingFocus:'quant',
     savedSources:{ [repo.id]:compactItem(repo),[paper.id]:compactItem(paper) }, journal:{ [entry.id]:entry } };

@@ -26,6 +26,17 @@ class FeedTests(unittest.TestCase):
         self.assertIsNone(entry['published_at'])
         self.assertIn('announcement', entry['date_note'])
 
+    def test_empty_daily_feed_uses_recent_listing_without_inventing_publication_time(self):
+        config = {'format': 'rss', 'category': 'Quant research', 'name': 'arXiv q-fin',
+                  'url': 'https://rss.arxiv.org/rss/q-fin', 'recent': 'https://arxiv.org/list/q-fin/recent'}
+        page = b'<h3>Fri, 25 Dec 2026 (12)</h3><a href="/abs/2612.12345">1</a><div class="list-title mathjax"><span>Title:</span> Testing &amp; time</div>'
+        with patch.object(r, 'get', side_effect=[b'<rss><channel/></rss>',page]):
+            [entry] = r.research_entries(config)
+        self.assertEqual(entry['title'], 'Testing & time')
+        self.assertEqual(entry['published_at'], '2026-12-25T00:00:00+00:00')
+        self.assertEqual(entry['url'], 'https://arxiv.org/abs/2612.12345')
+        self.assertIn('announcement',entry['date_note'])
+
     def test_maintained_classic_stays_in_current_window(self):
         items = [{'url': 'https://example.org/' + str(i), 'resource_type': 'repository',
                   'checked_at': '2026-12-01', 'created_at': '2026-11-01'} for i in range(200)]

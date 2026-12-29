@@ -66,6 +66,11 @@ export function ActivityView({ activity, curriculum, store }: {
     {tab === 'understand' && <div className="lesson-layout">
       <article className="lesson-body">
         <section>
+          {entry?.notes.trim() && <div className="study-trial">
+            <span className="brief-label">MY PRIVATE NOTE</span>
+            <p style={{whiteSpace:'pre-wrap', overflowWrap:'anywhere'}}>{entry.notes}</p>
+            <button className="text-button" onClick={() => setTab('build')}>Edit note & build →</button>
+          </div>}
           <h2>The idea to investigate</h2>
           <p>{displayed.summary}</p>{displayed.source && <>
             <h3>Source excerpt</h3>

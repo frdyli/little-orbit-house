@@ -3,7 +3,7 @@ import { ToolUseCase } from './ToolNotebook';
 import { useState } from 'react';
 import type { Data, Item } from '../types';
 import { freshGrowth, time } from '../lib';
-import { readFocus, focusNames, briefing, excerpt, foundation, firstStep, conceptFor } from '../domain/briefing';
+import { readFocus, focusNames, briefing, excerpt, foundation, firstStep, conceptFor, toggleBookmark } from '../domain/briefing';
 import { sourceKey, sourceActivity, startEntry } from '../domain/learning';
 import { useCaseFor } from '../domain/curation';
 import { checkedTime, date, External, type Store } from '../ui';
@@ -83,6 +83,7 @@ export function StudySource({ item, data, store, close }: Props & { item: Item; 
   }
   const practice = concept?.id === 'time-series' || concept?.id === 'ml-baselines' ? ['split','Check for time leakage']
     : concept?.id === 'agents' || concept?.id === 'systems' ? ['dispatch-1','Test out-of-order updates']
+    : concept?.id === 'observability' ? ['latency','Explore tail latency']
     : concept?.id === 'sql' ? ['sql-revenue','Debug a SQL total']
     : concept?.id === 'api-reliability' ? ['dedupe','Handle a retry'] : undefined;
   return <div className="study-source">
@@ -92,10 +93,14 @@ export function StudySource({ item, data, store, close }: Props & { item: Item; 
     <div className="actions">
       <External url={item.url}>{paper ? 'Read original paper' : 'Read original source'}</External>
       {brief && <External url={brief.source}>Official guide</External>}
+      <button className="guide-bookmark" aria-pressed={store.progress.saved.includes(item.id)}
+        onClick={() => store.update(toggleBookmark(item, store.progress))}>
+        {store.progress.saved.includes(item.id) ? '♥ Bookmarked' : '♡ Bookmark'}
+      </button>
       {item.inspection?.files.filter(f => /readme/i.test(f.path)).slice(0,1).map(f => <External key={f.url} url={f.url}>Pinned README</External>)}
     </div>
     <div className="study-trial">
-      <span className="brief-label">YOUR FIRST EXPERIMENT</span>
+      <span className="brief-label">SUGGESTED FIRST EXPERIMENT</span>
       {brief && item.resource_type === 'repository' && <h3>{brief.problem}</h3>}
       <p>{firstStep(item)}</p>
       {concept && <details>

@@ -1,4 +1,4 @@
-import { lazy,Suspense,useEffect,useState } from 'react';
+import { lazy,Suspense,useEffect,useRef,useState } from 'react';
 import { loadData } from './data';
 import { Archive } from './features/Archive';
 import { Atlas } from './features/Atlas';
@@ -19,7 +19,11 @@ const nav = [['home', '⌂', 'Home'], ['discover', '✧', 'Discovery garden'], [
 export function App() {
   const [data, setData] = useState<Data | null>(null), [loading, setLoading] = useState(false), [route, setRoute] = useState(location.hash.slice(1) || 'home');
   const store = useProgress();
+  const checking = useRef(false);
+  const checked = useRef(0);
   async function refresh() {
+    if (checking.current) return;
+    checking.current = true;
     setLoading(true);
     try {
       const next = await loadData();
@@ -37,6 +41,8 @@ export function App() {
       });
     }
     finally {
+      checking.current = false;
+      checked.current = Date.now();
       setLoading(false);
     }
   }
@@ -44,11 +50,16 @@ export function App() {
     void refresh();
     const fn = () => setRoute(location.hash.slice(1) || 'home');
     addEventListener('hashchange', fn);
-    const timer = setInterval(() => {
-      if (!document.hidden)
-        void refresh();
-    }, 300000);
-    return () => { removeEventListener('hashchange', fn); clearInterval(timer); };
+    const resume = () => {
+      if (!document.hidden && Date.now() - checked.current >= 300000) void refresh();
+    };
+    const timer = setInterval(() => { if (!document.hidden) void refresh(); }, 300000);
+    document.addEventListener('visibilitychange', resume);
+    return () => {
+      removeEventListener('hashchange', fn);
+      document.removeEventListener('visibilitychange', resume);
+      clearInterval(timer);
+    };
   }, []);
   const [page, id] = route.split('/');
   useEffect(() => { window.scrollTo(0, 0); }, [page]);

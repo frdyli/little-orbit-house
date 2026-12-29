@@ -70,14 +70,35 @@ export function foundation(focus: Focus, concepts: Concept[], progress: Progress
 }
 
 export function conceptFor(item: Item, concepts: Concept[]) {
+  // A paper's field and the type of change have higher precision than
+  // incidental language or dependency names in an abstract or package.
+  const subject = [item.title, item.repo, item.category, ...(item.topics || [])].join(' ');
+  const change = item.description.slice(0,360);
+  const preferred = topics.quant.test(subject) ? 'time-series'
+    : item.resource_type === 'paper' ? 'ml-baselines'
+    : /\b(latency|quadratic|throughput|performance|bottleneck|profiling)\b/i.test(change) ? 'observability'
+    : /\b(sql|database|postgresql|postgres|duckdb)\b/i.test(subject) ? 'sql'
+    : /\b(agent(s|ic)?|mcp|skills?|langgraph|codex)\b/i.test(subject) ? 'agents'
+    : /\b(ml|benchmark|pytorch|scikit.learn|evaluation|inference|machine.learning)\b/i.test(subject) ? 'ml-baselines'
+    : undefined;
+  const exact = concepts.find(c => c.id === preferred);
+  if (exact) return exact;
   // Concrete terms in the title or category outweigh incidental mentions in a long README.
   const primary = relatedConcepts({ ...item, description: '', inspection: undefined }, concepts);
-  return primary[0] ?? relatedConcepts(item, concepts)[0];
+  return primary[0] ?? relatedConcepts(item, concepts)[0] ?? concepts.find(c => c.id === 'testing');
 }
 
 export function firstStep(item: Item) {
   if (item.resource_type === 'paper') return 'Choose one table. Write down the baseline, data split and metric. Recalculate one row with a tiny example and look for information leaking across the split.';
-  if (item.resource_type === 'release' || item.resource_type === 'announcement') {
+  if (item.resource_type === 'release') {
+    const change = item.description.slice(0,360);
+    if (/\b(latency|quadratic|throughput|performance|faster|optimi[sz]e)\b/i.test(change))
+      return 'Find the changed operation in the linked release. Compare old and new versions with 10, 100 and 1,000 inputs. Check the output is unchanged, then record median and p95 latency.';
+    if (/\b(fix(ed|es)?|bug|regression)\b/i.test(change))
+      return 'Pick one fix in the release notes. Write the smallest input that triggers it, and predict the failure on the previous tag. Keep that example as a regression test alongside a normal input.';
+    return 'Pick one change in the tagged release. Find its example or pull request, then compare the old and new inputs, defaults and output on a disposable project. Record the version that worked.';
+  }
+  if (item.resource_type === 'announcement') {
     return 'Find the availability or migration section in the original post. Record the version, who has access and any limits. Compare one everyday task before and after the change.';
   }
   const brief = useCaseFor(item);
@@ -87,6 +108,14 @@ export function firstStep(item: Item) {
   if (script) return 'Inspect the “' + script + '” script in the pinned manifest. Follow its entry point and identify one input, an expected result and a failure case before running anything.';
   if (item.resource_type === 'repository') return 'Read the project’s quickstart and an example test. Write down the smallest input, predict its output and check the version and licence before trying it in an isolated project.';
   return 'Find a worked example in the original guide. Change one input, predict the result and check your reasoning against the documentation.';
+}
+
+export function toggleBookmark(item: Item, progress: Progress) {
+  const remove = progress.saved.includes(item.id);
+  const savedSources = { ...progress.savedSources };
+  if (remove) delete savedSources[item.id];
+  else savedSources[item.id] = compactItem(item);
+  return { saved: remove ? progress.saved.filter(x => x !== item.id) : [...progress.saved, item.id], savedSources };
 }
 
 export function compactItem(item: Item): Item {
