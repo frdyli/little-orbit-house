@@ -1,57 +1,32 @@
+import { OrbitPost } from './campus/OrbitPost';
+import { nextRoute, routeNumber } from '../domain/campus/dispatch';
 import {townContent} from '../domain/town';
 import { selectItems,time } from '../lib';
 import type { Data } from '../types';
 import type { Store } from '../ui';
 import { External,Heading,checkedTime } from '../ui';
-export function Home({ data, store }: {
+export function Home({ data, store, id }: {
   data: Data;
   store: Store;
+  id?: string;
 }) {
   const { progress } = store;
+  const previous = progress.codeRuns?.dispatch?.route;
+  const route = id?.startsWith('dispatch-') ? routeNumber(id.slice(9)) : previous ? nextRoute(previous) : 1;
   const completed = Object.values(progress.lessons).filter(Boolean).length;
   const latest = selectItems(data.items, 'releases', '', '', progress.interests);
   const picks = (latest.length ? latest : selectItems(data.items, 'foryou', '', '', progress.interests)).slice(0, 3);
   return <>
-    <Heading eyebrow="YOUR CURIOSITY HAS A HOME" title="Hello, curious human.">A few new ideas, a little practice, and somewhere lovely to put it all.</Heading>
-    <section className="hero">
-      <div>
-        <span className="pill">✧ DISCOVER → UNDERSTAND → BUILD</span>
-        <h2>Small repairs.<br />Skills that stay with you.</h2>
-        <p>Help a neighbour solve an engineering problem. Check your design, keep the evidence, and make a useful little home your own.</p>
-        <div className="actions">
-          <a className="primary" href="play/">Walk into your 3D town ↗</a>
-          <a className="secondary" href="#library">Bring my own textbook ⤴</a>
-        </div>
-      </div>
-      <a className="house-art" href="play/" aria-label="Enter the 3D learning world">
-        <div className="sun" />
-        <div className="orbit-line" />
-        <span className="cloud one">☁</span>
-        <span className="cloud two">☁</span>
-        <div className="island">
-          <div className="roof" />
-          <div className="cottage">
-            <div className="window" />
-            <div className="door" />
-          </div>
-          <span className="plant">♣</span>
-          <span className="flower">✿</span>
-          <span className="little-star">✦</span>
-        </div>
-        <div className="floating-tag">⌂ Make yourself at home.</div>
-      </a>
-    </section>
-    <section className="card next-step space-top">
-      <div>
-        <span className="eyebrow">BUILD THE FOUNDATIONS, KEEP THE DISCOVERIES</span>
-        <h2>Your junior SWE learning home.</h2>
-        <p>Import your textbooks, write and test code, or build Docker, AWS, Terraform and API foundations. Keep the evidence and revisit it.</p>
-      </div>
-      <div className="actions">
-        <a className="primary" href="#studio">Open learning quests →</a>
-        <a href="#journal">My recall queue ↗</a>
-      </div>
-    </section>
+    <div className="post-welcome">
+      <Heading eyebrow="LITTLE ORBIT / TOWN SQUARE" title="Hello, curious human.">Play a quick puzzle, repair the code, then keep a story you can show.</Heading>
+      <a className="primary" href="play/">Walk into your 3D town ↗</a>
+    </div>
+    <OrbitPost key={route} route={route}/>
+    <div className="post-shortcuts">
+      <a href="#studio">Open learning quests →</a>
+      <a href="#library">Bring my own textbook ⤴</a>
+      <a href="#journal">My recall queue ↗</a>
+    </div>
     <div className="stats">
       <div>
         <strong>{data.items.length}</strong>

@@ -9,11 +9,15 @@ export function CodeEditor({ code, onChange, language }: {
     onChange: (value: string) => void;
     language: Language;
 }) {
+    const syncing = useRef(false);
     const host = useRef<HTMLDivElement>(null), view = useRef<EditorView | null>(null), callback = useRef(onChange);
     callback.current = onChange;
-    useEffect(() => { const editor = new EditorView({ parent: host.current!, doc: code, extensions: [basicSetup, language === 'python' ? python() : language === 'sql' ? sql() : javascript(), EditorView.contentAttributes.of({ 'aria-label': 'Code editor' }), EditorView.updateListener.of(v => { if (v.docChanged)
+    useEffect(() => { const editor = new EditorView({ parent: host.current!, doc: code, extensions: [basicSetup, language === 'python' ? python() : language === 'sql' ? sql() : javascript(), EditorView.contentAttributes.of({ 'aria-label': 'Code editor' }), EditorView.updateListener.of(v => { if (v.docChanged && !syncing.current)
                 callback.current(v.state.doc.toString()); }), EditorView.theme({ '&': { fontSize: '13px', backgroundColor: '#fffdf5' }, '.cm-content': { fontFamily: 'ui-monospace,monospace', minHeight: '220px' }, '.cm-scroller': { overflow: 'auto' }, '.cm-gutters': { backgroundColor: '#eeeedf', color: '#7b866d' } })] }); view.current = editor; return () => { editor.destroy(); view.current = null; }; }, [language]);
-    useEffect(() => { const e = view.current; if (e && e.state.doc.toString() !== code)
-        e.dispatch({ changes: { from: 0, to: e.state.doc.length, insert: code } }); }, [code]);
+    useEffect(() => { const e = view.current; if (e && e.state.doc.toString() !== code) {
+        syncing.current = true;
+        try { e.dispatch({ changes: { from: 0, to: e.state.doc.length, insert: code } }); }
+        finally { syncing.current = false; }
+    } }, [code, language]);
     return <div className="code-editor" ref={host}/>;
 }

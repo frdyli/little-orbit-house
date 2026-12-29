@@ -14,10 +14,10 @@ export function Labs({ store, initial }: {
     <Heading eyebrow="THE EXPERIMENT GARDEN" title="What if you changed just one thing?">Small, deterministic simulations that make a design choice visible. No model calls or external actions.</Heading>
     <section className="card next-step">
       <div>
-        <h2>More than three experiments.</h2>
-        <p>Foundation packs and discovered repositories generate concept flows and manifest maps through reusable renderers. These three deeper simulators remain available below.</p>
+        <h2>When messages arrive late</h2>
+        <p>Trace an address change across a town, then compare your code and an AI reply on the same delivery cases.</p>
       </div>
-      <a className="primary" href="#studio">Explore data-driven activities →</a>
+      <a className="primary" href="#labs/dispatch-1">Try Orbit Post →</a>
     </section>
     <div className="space-top" />
     <div className="tabs">{[['webhooks', '↻ Webhook replay'], ['workflow', '⌘ Agent recovery'], ['latency', '⌁ Tail latency']].map(([key, name]) => <a href={`#labs/${key}`} className={lab === key ? 'active' : ''} key={key}>{name}</a>)}</div>
