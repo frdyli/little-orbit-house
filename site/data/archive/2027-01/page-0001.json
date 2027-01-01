@@ -10,7 +10,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.837870+00:00",
+      "collected_at": "2027-01-01T17:21:56.343417+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -18,7 +18,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "7d14e5feb2cc40a310c8340c300e412d49731be63a1682ba03fc850729cf87eb",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "0d9aaa5fe85e309c64b7",
@@ -45,7 +45,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.838200+00:00",
+      "collected_at": "2027-01-01T17:21:56.343802+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -53,7 +53,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "85ff73fbc193d799a03321ec6688a4f2505a474669dfa0966c5c7d9a5c88dfdf",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "195e9f63f768151bed95",
@@ -63,14 +63,48 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-31T20:41:23Z",
-      "collected_at": "2027-01-01T06:47:53.796267+00:00",
+      "collected_at": "2027-01-01T17:21:47.706050+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "vercel/ai",
       "source_hash": "2f1e9a3f5dddab6b50b37644998daa76980c49b91a354cf9b8672c85ba8599df",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+    },
+    {
+      "id": "4176286849e29a8ba313",
+      "title": "PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning",
+      "url": "https://arxiv.org/abs/2612.49350",
+      "description": "DINOv3's multi-crop recipe makes its continued self-supervised learning (SSL) costly on high-resolution medical images. We introduce PAVE (Paired Asymmetric Views for Efficient continued SSL), which eliminates local crops and pairs a masked global view with an overlapping full-context view, reusing one grid of teacher patch targets for both. In the masked view, the student encodes only visible patches, and a lightweight predictor estimates prototype distributions for masked patches. In the full-context view, the student matches patch predictions to teacher targets interpolated at corresponding grid locations. Under frozen probing, PAVE significantly outperforms the DINOv3 recipe on all four single-modality benchmarks spanning MRI, CT, ultrasound, and chest X-ray, cutting peak GPU memory by 60% and step time by 22% at 768 times 768. For jo",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-30T00:00:00.000Z",
+      "collected_at": "2027-01-01T17:21:56.318852+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "c8d02a683320919e8d4e695f9856c3687f1341b71c467ad29d29f6d0c30d0248",
+      "first_observed": "2027-01-01T17:21:36.550873+00:00",
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+    },
+    {
+      "id": "44c7f2c662394730496c",
+      "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+      "url": "https://arxiv.org/abs/2612.47348",
+      "description": "Classical causal discovery methods infer structure from numerical data. Large language models (LLMs) can also draw on prior knowledge about variables and causal mechanisms. Does combining these sources improve graph recovery? When variable names and samples suggest the same graph, a correct prediction alone cannot reveal which source the model used. We formalize hybrid causal discovery as graph recovery from semantic information, numerical evidence, or both. To measure the contribution of each source, we introduce CausalMix, a simulation and evaluation suite that lets us vary one source while holding the other fixed. We benchmark seven LLMs on 31 causal graphs. Adding samples to metadata raises GPT-6-Astra's mean directed-edge F_1 from 53.32% to 62.63%, above the 59.48% achieved by GIES, the strongest data-only method evaluated on every g",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-29T00:00:00.000Z",
+      "collected_at": "2027-01-01T17:21:56.319124+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "a7c7e297063c86b41a154bdfb8011c08ba0c4a102070dc9a202b8d657e59abb9",
+      "first_observed": "2027-01-01T17:21:36.550873+00:00",
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "4a25ce40db7ac7f5f0ff",
@@ -97,7 +131,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.838095+00:00",
+      "collected_at": "2027-01-01T17:21:56.343681+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -105,7 +139,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "8591771ef7a2ef748ca79a05dd9bb85715afca426c77b36ebd2b693c8243a84d",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "50dece5f12cea0bde215",
@@ -115,7 +149,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.837974+00:00",
+      "collected_at": "2027-01-01T17:21:56.343533+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -123,7 +157,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "e78ff99f7f348c7fadedc13be45c12928d51b2bc2584844a9e0b9b9da31d5789",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "55eface8ecddcaefc357",
@@ -150,7 +184,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.838005+00:00",
+      "collected_at": "2027-01-01T17:21:56.343571+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -158,7 +192,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "e437cfec7a196792b95a87890e00cd0f9d01256693741605d7b65834d9970ae3",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "5cb16ab592faf3d1f3e9",
@@ -185,7 +219,7 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-18T20:07:26Z",
-      "collected_at": "2027-01-01T06:48:26.685930+00:00",
+      "collected_at": "2027-01-01T17:22:24.847822+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
@@ -205,7 +239,7 @@
       ],
       "created_at": "2026-12-18T20:07:26Z",
       "pushed_at": "2026-12-31T11:54:29Z",
-      "checked_at": "2027-01-01T06:47:43.641081+00:00",
+      "checked_at": "2027-01-01T17:21:36.550873+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": null,
@@ -245,7 +279,7 @@
       },
       "source_hash": "55cda4b3c71162a436286a7bbd64f2ca7925194a0a828973a77f89a1e9b0a051",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "66eb660e0152ebc93f9a",
@@ -255,7 +289,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.838042+00:00",
+      "collected_at": "2027-01-01T17:21:56.343618+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -263,7 +297,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "684645f0d919a6efc487f224bed623d117c3d53b6758ca2faaae48fa1407ca24",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "6801ed9620e464116ef2",
@@ -273,7 +307,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.838138+00:00",
+      "collected_at": "2027-01-01T17:21:56.343731+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -281,7 +315,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "61b02bb8322865b1b997f528e2f189e7469ae7bfde648dd7f2fbc8a35e7987f3",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "6fc5b5a2c7312b88e9e2",
@@ -291,14 +325,71 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-30T00:00:00.000Z",
-      "collected_at": "2027-01-01T06:48:02.680273+00:00",
+      "collected_at": "2027-01-01T17:21:56.319348+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "c303f4c4c8ec1e9c109d2d2e2b28b9969f451f3221518d8654ebf0f09cd74466",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+    },
+    {
+      "id": "72458c0c11b27bcb135a",
+      "title": "unicodef1wn/aiskilltree",
+      "url": "https://github.com/unicodef1wn/aiskilltree",
+      "description": "AI learning roadmap with 53,584 resources across 76 skills. Explore AI agents, local LLMs, machine learning and generative AI.",
+      "category": "Agents & workflows",
+      "kind": "Repository",
+      "published_at": "2026-12-30T19:40:55Z",
+      "collected_at": "2027-01-01T17:22:24.844665+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "repository",
+      "repo": "unicodef1wn/aiskilltree",
+      "stars": 156,
+      "forks": 38,
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "ai-resources",
+        "artificial-intelligence",
+        "generative-ai",
+        "learning-roadmap",
+        "llm",
+        "machine-learning",
+        "prompt-engineering"
+      ],
+      "created_at": "2026-12-30T19:40:55Z",
+      "pushed_at": "2026-12-31T23:43:57Z",
+      "checked_at": "2027-01-01T17:21:36.550873+00:00",
+      "license": "NOASSERTION",
+      "archived": false,
+      "growth_24h": null,
+      "growth_7d": null,
+      "review_status": "metadata-only",
+      "default_branch": "main",
+      "inspection": {
+        "repository": "unicodef1wn/aiskilltree",
+        "commit_sha": "0ae23be4a43645cd20505007085f070a108fb78f",
+        "pushed_at": "2026-12-31T23:43:57Z",
+        "checked_at": "2027-01-01T17:22:27.212694+00:00",
+        "status": "source-clues",
+        "files": [
+          {
+            "path": "README.md",
+            "url": "https://github.com/unicodef1wn/aiskilltree/blob/0ae23be4a43645cd20505007085f070a108fb78f/README.md"
+          }
+        ],
+        "dependencies": [],
+        "scripts": {},
+        "entry_points": [],
+        "readme_excerpt": "![AI Skill Tree | AI learning resources by skill and difficulty](assets/library-2.png) **[Explore the interactive skill tree at aiskilltree.xyz](https://aiskilltree.xyz)** AI Skill Tree is a free learning roadmap for AI. Browse tutorials, courses, research papers and GitHub projects by skill, from prompt engineering and local LLMs to AI agents and video generation. **17 topics · 76 skills · 53,584 resources** [Start here](#start-here) · [Pick a project](#pick-a-project) · [All topics](#browse-topics) · [Suggest a link](CONTRIBUTING.md#suggest-a-link) · [Report a problem](CONTRIBUTING.md#fix-a-",
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+      },
+      "source_hash": "bd7ebaa41eba205c212ebd2b5180e123045a2bf4f4daf32d0b44b4685d830f2b",
+      "first_observed": "2027-01-01T17:21:36.550873+00:00",
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "754a24665f037130654b",
@@ -308,7 +399,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.837928+00:00",
+      "collected_at": "2027-01-01T17:21:56.343482+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -316,7 +407,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "9c591aa1f584ee9def38e8283635c5257965a316b64adab9da6a25fd398fc101",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "79b690187ded1b2c7975",
@@ -326,14 +417,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-31T20:41:26Z",
-      "collected_at": "2027-01-01T06:47:53.796229+00:00",
+      "collected_at": "2027-01-01T17:21:47.705994+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "vercel/ai",
       "source_hash": "c50b53c79debb98f21dbc25d5440b966ea3e7545ca43dbdbe19a6fd7f0e9af4b",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "827c7d2b468dcaf704eb",
@@ -343,14 +434,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-30T00:00:00.000Z",
-      "collected_at": "2027-01-01T06:48:02.680227+00:00",
+      "collected_at": "2027-01-01T17:21:56.319301+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "f1adff61519c23668f219ca511526b74dc33dbeefde87fda2fabfbac18aa0ffd",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "83671e80295e7c0654f1",
@@ -360,12 +451,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-18T03:23:29Z",
-      "collected_at": "2027-01-01T06:48:26.685229+00:00",
+      "collected_at": "2027-01-01T17:22:24.846791+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "Tencent/Admuse",
-      "stars": 140,
+      "stars": 161,
       "forks": 32,
       "language": "HTML",
       "topics": [
@@ -383,10 +474,15 @@
       ],
       "created_at": "2026-12-18T03:23:29Z",
       "pushed_at": "2026-12-30T08:57:53Z",
-      "checked_at": "2027-01-01T06:47:43.641081+00:00",
+      "checked_at": "2027-01-01T17:21:36.550873+00:00",
       "license": "NOASSERTION",
       "archived": false,
-      "growth_24h": null,
+      "growth_24h": {
+        "stars": 40,
+        "hours": 19.98,
+        "from": "2026-12-31T21:22:58.311385+00:00",
+        "to": "2027-01-01T17:21:36.550873+00:00"
+      },
       "growth_7d": null,
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -410,7 +506,7 @@
       },
       "source_hash": "e4efdd33c8c19cc9b7bbe93d7aca7eeab6725b0cf0f3732ec778cc5c72b47bd2",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "84d4f29b461bac11bb00",
@@ -420,14 +516,14 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-31T19:46:00+00:00",
-      "collected_at": "2027-01-01T06:48:01.834447+00:00",
+      "collected_at": "2027-01-01T17:21:55.832187+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "AWS What is New",
       "source_hash": "d3caa40c79577f642e1251fb3bd4aa514feb7c1ca9625a089c5f7f11892c32d9",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "873699fb0f1692da10f3",
@@ -437,13 +533,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-28T07:09:24Z",
-      "collected_at": "2027-01-01T06:48:26.681230+00:00",
+      "collected_at": "2027-01-01T17:22:24.842072+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "farrashaykar/not-just-x",
-      "stars": 1181,
-      "forks": 199,
+      "stars": 1202,
+      "forks": 203,
       "language": "JavaScript",
       "topics": [
         "agent-skills",
@@ -460,11 +556,16 @@
         "japanese"
       ],
       "created_at": "2026-12-28T07:09:24Z",
-      "pushed_at": "2027-01-01T06:40:08Z",
-      "checked_at": "2027-01-01T06:47:43.641081+00:00",
+      "pushed_at": "2027-01-01T10:35:13Z",
+      "checked_at": "2027-01-01T17:21:36.550873+00:00",
       "license": "MIT",
       "archived": false,
-      "growth_24h": null,
+      "growth_24h": {
+        "stars": 36,
+        "hours": 19.98,
+        "from": "2026-12-31T21:22:58.311385+00:00",
+        "to": "2027-01-01T17:21:36.550873+00:00"
+      },
       "growth_7d": null,
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -504,7 +605,7 @@
       },
       "source_hash": "b2ce3d0b000a3c5fca581730ccc74b5ea10acd5f2270f270136bd0262b8a68d2",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "8d7b156c42c010494d08",
@@ -514,7 +615,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.838246+00:00",
+      "collected_at": "2027-01-01T17:21:56.343856+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -522,7 +623,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "5f98ea2c9b4302969d79ac3f4feb6470a994023fd3be5ea6b7056c8857d04d4b",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "90c1f5651ae090e7723d",
@@ -532,14 +633,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-29T00:00:00.000Z",
-      "collected_at": "2027-01-01T06:48:02.680352+00:00",
+      "collected_at": "2027-01-01T17:21:56.319401+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "9151a20b0d517bfe93983899e5d372a954f7afec8787cfd23e847a6bb7d2707e",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "9f0757cd29edfead6328",
@@ -549,7 +650,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.838285+00:00",
+      "collected_at": "2027-01-01T17:21:56.343901+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -557,7 +658,24 @@
       "publisher": "arXiv q-fin",
       "source_hash": "b85403ce3f8d662410290bf7c93b849828c4f216bbe9ed137967ea72185e399a",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+    },
+    {
+      "id": "9fc5b967c0ab4db37dd1",
+      "title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
+      "url": "https://arxiv.org/abs/2612.47860",
+      "description": "Recent advances in diffusion large language models (dLLMs) enable efficient block-based generation in single-domain settings, where blocks have fixed sizes and tokens within each block are denoised jointly. However, directly extending fixed-size block decoding to multi-domain scenarios is challenging because different domains naturally favour different block size strategies and no single size performs best across all domains. Recent adaptive block-size methods attempt to address this by adding heuristic rules that extend block boundaries to certain predefined tokens or newline characters. However, these methods rely on external rules and prompt-specific cues, thereby not enabling dLLMs to explicitly learn adaptive block-size selection ability for cross-domain generalisation. To address this, we propose HiBlock, a Hierarchical Block-size p",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-30T00:00:00.000Z",
+      "collected_at": "2027-01-01T17:21:56.319007+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "7d40b0253a54a6a89c211413ee97ba7d79a0220e57b4804131435d38dd6af1c8",
+      "first_observed": "2027-01-01T17:21:36.550873+00:00",
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "af79c2706e95a00917af",
@@ -567,7 +685,7 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-13T20:41:24Z",
-      "collected_at": "2027-01-01T06:48:26.686105+00:00",
+      "collected_at": "2027-01-01T17:22:24.847853+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
@@ -590,8 +708,8 @@
         "model-context-protocol"
       ],
       "created_at": "2026-12-13T20:41:24Z",
-      "pushed_at": "2027-01-01T06:46:49Z",
-      "checked_at": "2027-01-01T06:47:43.641081+00:00",
+      "pushed_at": "2027-01-01T11:16:37Z",
+      "checked_at": "2027-01-01T17:21:36.550873+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": null,
@@ -627,11 +745,29 @@
         },
         "entry_points": [],
         "readme_excerpt": "Open-core outside-in infrastructure for AI agents: 139-check local Agent Readiness CLI & GitHub Action, passive cross-surface SDKs, deterministic journey linking, and self-hosted agent simulations. Quickstart · Architecture · Benchmarks · Packages · Open Source vs. Cloud · Roadmap · Contribute --- ## Why Agentrail External AI agents move across your **docs → browser → auth → API → MCP server → CLI** without shared cookies, often without running JavaScript, and fail silently when OpenAPI schemas, `llms.txt`, OAuth metadata, or MCP tool descriptions drift. Traditional web analytics split one age",
-        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified.",
+        "stale": true
       },
       "source_hash": "3e15424210b19055ed1297e22912a45f3ffdaa71473f5d5b7d0aead3e37a13b0",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+    },
+    {
+      "id": "b064ce6399610d5f8285",
+      "title": "Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter",
+      "url": "https://arxiv.org/abs/2612.49429",
+      "description": "We present a set of 2,150.7 hours of Serbian parliamentary speech in 457,865 pieces, made from 419 sitting days of the National Assembly of the Republic of Serbia between 2013-08-30 and 2022-12-26. The set holds only days that are not in the Serbian ParlaSpeech corpus and keeps its columns, so the two can be used together. The text is the official stenographic record, or the text of ParlaMint for days whose record is not on the site of the Assembly. Text and sound are paired by the date of the sitting and aligned with the CAWN Etalon Aligner (ECA), which uses no trained model and no GPU; every word and every letter has a start and an end. A whole day is laid on its sound first, and a day goes on only if at least 95% of its words outside voting find a place. We describe what was left out and why: 283.2 hours, of which the largest part is t",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-30T00:00:00.000Z",
+      "collected_at": "2027-01-01T17:21:56.318905+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "ab65a214fe78bd112d9151278c3f03d86d48b58ea49e4b39be40970ab72c642f",
+      "first_observed": "2027-01-01T17:21:36.550873+00:00",
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "b5f818fb59f79ea9ef45",
@@ -658,14 +794,14 @@
       "category": "ML & evaluation",
       "kind": "Official feed",
       "published_at": "2026-12-30T00:00:00+00:00",
-      "collected_at": "2027-01-01T06:48:01.342806+00:00",
+      "collected_at": "2027-01-01T17:21:55.713470+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Hugging Face blog",
       "source_hash": "f0e7ad3715f7476e554e174a812c7686511c47bdc37c2286b25b68084c842643",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "be1dadad5fd61d9fecbf",
@@ -692,14 +828,31 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-30T20:33:00+00:00",
-      "collected_at": "2027-01-01T06:48:01.834521+00:00",
+      "collected_at": "2027-01-01T17:21:55.832279+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "AWS What is New",
       "source_hash": "5df4f2ef7692c40c0ff5465438b1a98b51f4d6e613b00a279ee994e5bf2b021f",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+    },
+    {
+      "id": "c89c0ebe446bd12938d7",
+      "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+      "url": "https://arxiv.org/abs/2612.51119",
+      "description": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error. A reactive takeover teaches recovery at error onset. We reset and replay to the selected state. In simulation, the frozen policy or a program supplies new actions. On hardware, the policy or a human takes over. We mask replayed actions and local defects, train on the remaining segments alongside demonstrations and earlier corrections, and repeat with the updated policy. Across 50 RoboTwin 2.0 tasks, two rounds raise π_{0.5} success from 70.68% to 83.28% on Clean and from 43.74% to 57.14% on Random. On five physical tasks, average success rises from 14% to 67% in Ro",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-31T00:00:00.000Z",
+      "collected_at": "2027-01-01T17:21:56.318956+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "8c9c5b080a59a32f57fb17a807fa04dafad4a91707611048c604097811838724",
+      "first_observed": "2027-01-01T17:21:36.550873+00:00",
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "cfd10f48cbf4a2fee762",
@@ -709,7 +862,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.837815+00:00",
+      "collected_at": "2027-01-01T17:21:56.343359+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -717,7 +870,24 @@
       "publisher": "arXiv q-fin",
       "source_hash": "3085baefdb537727de3c9d3eabd148b86a00bf17bcf2229c43f61629a6978b04",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+    },
+    {
+      "id": "d2834b820204e5e525d4",
+      "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
+      "url": "https://arxiv.org/abs/2609.37656",
+      "description": "Large vision-language models (LVLMs) exhibit strong reasoning capabilities, yet the visual and textual evidence supporting the generated responses remains difficult to identify. Faithful token attribution explains an LVLM's response by assigning scores that rank image and prompt tokens by how much the model relies on them, such that removing higher-ranked tokens causes the likelihood of the generated response to drop more rapidly. However, existing token-attribution methods have been developed mainly for text-based language models, and our empirical study reveals two challenges when complex multimodal sources are involved. First, the joint image-text attribution can underrepresent visual evidence relative to text, obscuring the image regions supporting the response. Second, visual evidence may influence the generated response through mult",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-30T00:00:00.000Z",
+      "collected_at": "2027-01-01T17:21:56.319178+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "3445bc1568c4302e1d44d81e53e6df05c077ecb08318f3bd32c5af3f264ce2ec",
+      "first_observed": "2027-01-01T17:21:36.550873+00:00",
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "d7dec7580f4495fde976",
@@ -744,7 +914,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T06:48:02.837743+00:00",
+      "collected_at": "2027-01-01T17:21:56.343271+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -752,7 +922,24 @@
       "publisher": "arXiv q-fin",
       "source_hash": "4351499f2301e47bea0702107742305a392cdec4194f7cf2f7ff102c42df3217",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+    },
+    {
+      "id": "e3429493a1baa8cc7de0",
+      "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks",
+      "url": "https://arxiv.org/abs/2612.51060",
+      "description": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security vulnerabilities, particularly rendering them highly susceptible to adversarial attacks. To address these threats, this study proposes a novel defense mechanism named Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT). Building upon the AVmixup algorithm, the proposed ARM-FAT method integrates a clean data representation loss and a robustness representation loss with an AVmixup loss term that is dynamically scaled by an adaptive coefficient based on cosine similarity. To validate its efficacy, ARM-FAT is extensively evaluated against state-of-the-art adver",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-31T00:00:00.000Z",
+      "collected_at": "2027-01-01T17:21:56.318773+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "74abd46975b8c6048b9df64192880cbf9adbe4ddcf8eafc3156876fd7e9a16b2",
+      "first_observed": "2027-01-01T17:21:36.550873+00:00",
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "e3723c6ce79f7d4c5a6c",
@@ -762,14 +949,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-31T00:00:00.000Z",
-      "collected_at": "2027-01-01T06:48:02.680155+00:00",
+      "collected_at": "2027-01-01T17:21:56.319241+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "c43e18e065835d583f9a3412dfacd72f85830da0e08c7342b37f371cba235a8a",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T06:47:43.641081+00:00"
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
       "id": "e7de4c94e36e66701404",
@@ -821,6 +1008,40 @@
       "source_hash": "8284b3cabf6f18d092bf03586fa75e68e175fd59c08342d23bfc673f2a10b170",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
       "last_observed": "2027-01-01T06:47:43.641081+00:00"
+    },
+    {
+      "id": "fb2786730cfe50327ce7",
+      "title": "n8n-io/n8n · n8n@2.50.24",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.24",
+      "description": "## [2.50.24](https://github.com/n8n-io/n8n/compare/n8n@2.50.23...n8n@2.50.24) (2027-01-01)",
+      "category": "Workplace & documents",
+      "kind": "GitHub release",
+      "published_at": "2027-01-01T08:17:20Z",
+      "collected_at": "2027-01-01T17:21:40.963837+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "release",
+      "repo": "n8n-io/n8n",
+      "source_hash": "1929a62bb92c91146a18cad96cbbbbbbb8e8bbebdcd9e2904132320188263f73",
+      "first_observed": "2027-01-01T17:21:36.550873+00:00",
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+    },
+    {
+      "id": "fc561366fae26654caac",
+      "title": "The Return of Classical Operators: Medical Image Segmentation in the LLM Era",
+      "url": "https://arxiv.org/abs/2612.50249",
+      "description": "Deep neural networks have dominated medical image segmentation for a decade, yet their segmentation knowledge is implicit in millions of parameters, making each decision difficult to trace and correct. Classical operators express this knowledge explicitly as formulas, but were set aside because every formula had to be designed by hand. We argue that they were constrained not only by their expressiveness, but also by slow human exploration, a bottleneck that large language models (LLMs) can now ease. To this end, we propose ReClassic, an LLM-guided segmentation framework that discovers algorithms from classical operators. Our contributions are threefold. (1) Segmentation as Algorithm Search: We formulate segmentation as algorithm search, where each algorithm extracts evidence, forms regions, and adjusts boundaries with classical operators.",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-31T00:00:00.000Z",
+      "collected_at": "2027-01-01T17:21:56.319068+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "74646a22651dcbb2e317659d0d6bde0eaeabf805aee7250d472ecd11577b5855",
+      "first_observed": "2027-01-01T17:21:36.550873+00:00",
+      "last_observed": "2027-01-01T17:21:36.550873+00:00"
     }
   ]
 }
