@@ -10,7 +10,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343417+00:00",
+      "collected_at": "2027-01-01T23:33:57.724191+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -18,7 +18,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "7d14e5feb2cc40a310c8340c300e412d49731be63a1682ba03fc850729cf87eb",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "0d9aaa5fe85e309c64b7",
@@ -45,7 +45,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343802+00:00",
+      "collected_at": "2027-01-01T23:33:57.724565+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -53,7 +53,24 @@
       "publisher": "arXiv q-fin",
       "source_hash": "85ff73fbc193d799a03321ec6688a4f2505a474669dfa0966c5c7d9a5c88dfdf",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+    },
+    {
+      "id": "18d8e409c32308777d7c",
+      "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+      "url": "https://arxiv.org/abs/2612.49973",
+      "description": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and present ABForge, a post-training framework for both. ABForge reconstructs complete ablation specifications from papers, recovering the baselines and protocols that ablation sections leave out, and synthesizes reasoning traces with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. We train Qwen-3-8B on these traces with SFT and then GRPO with task-specific rewards, yielding ABForge-8B. To evaluate both tasks, we introduce Ablation-",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-31T00:00:00.000Z",
+      "collected_at": "2027-01-01T23:33:57.633140+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "d23e82c14de3bc748059986a108e596bfc08dc745fdca41960db6a1ba5df00c8",
+      "first_observed": "2027-01-01T23:33:33.524393+00:00",
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "195e9f63f768151bed95",
@@ -63,14 +80,31 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-31T20:41:23Z",
-      "collected_at": "2027-01-01T17:21:47.706050+00:00",
+      "collected_at": "2027-01-01T23:33:46.955727+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "vercel/ai",
       "source_hash": "2f1e9a3f5dddab6b50b37644998daa76980c49b91a354cf9b8672c85ba8599df",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+    },
+    {
+      "id": "1f00df3dd3cc8fd1afc1",
+      "title": "MetaEnv: Learning to Build an Agent-Native World",
+      "url": "https://arxiv.org/abs/2612.39189",
+      "description": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative perspective that the world itself can be adapted to better support AI agents. We introduce Agentic World Optimization, a new optimization paradigm that adapts the interconnected ecosystem of human-oriented environments to the distinct capabilities and constraints of AI agents. As an initial step toward realizing this paradigm in existing human-oriented environments, we introduce MetaEnv, an experience-guided framework that uses shared human-centered conventions to motivate experience transfer across environments. MetaEnv draws on adaptation experience at two complementary levels: it distills general principles reflecting differences between agents and humans in their capabilities and",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "collected_at": "2027-01-01T23:33:57.633190+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "37e7db68d2cb08fdb568f51e99d6111790480a34058400731bb2dce89dd4c286",
+      "first_observed": "2027-01-01T23:33:33.524393+00:00",
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "4176286849e29a8ba313",
@@ -80,14 +114,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-30T00:00:00.000Z",
-      "collected_at": "2027-01-01T17:21:56.318852+00:00",
+      "collected_at": "2027-01-01T23:33:57.633346+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "c8d02a683320919e8d4e695f9856c3687f1341b71c467ad29d29f6d0c30d0248",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "44c7f2c662394730496c",
@@ -97,14 +131,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-29T00:00:00.000Z",
-      "collected_at": "2027-01-01T17:21:56.319124+00:00",
+      "collected_at": "2027-01-01T23:33:57.633599+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "a7c7e297063c86b41a154bdfb8011c08ba0c4a102070dc9a202b8d657e59abb9",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "4a25ce40db7ac7f5f0ff",
@@ -131,7 +165,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343681+00:00",
+      "collected_at": "2027-01-01T23:33:57.724447+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -139,7 +173,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "8591771ef7a2ef748ca79a05dd9bb85715afca426c77b36ebd2b693c8243a84d",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "50dece5f12cea0bde215",
@@ -149,7 +183,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343533+00:00",
+      "collected_at": "2027-01-01T23:33:57.724308+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -157,7 +191,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "e78ff99f7f348c7fadedc13be45c12928d51b2bc2584844a9e0b9b9da31d5789",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "55eface8ecddcaefc357",
@@ -184,7 +218,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343571+00:00",
+      "collected_at": "2027-01-01T23:33:57.724345+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -192,7 +226,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "e437cfec7a196792b95a87890e00cd0f9d01256693741605d7b65834d9970ae3",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "5cb16ab592faf3d1f3e9",
@@ -219,7 +253,7 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-18T20:07:26Z",
-      "collected_at": "2027-01-01T17:22:24.847822+00:00",
+      "collected_at": "2027-01-01T23:34:28.040734+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
@@ -239,7 +273,7 @@
       ],
       "created_at": "2026-12-18T20:07:26Z",
       "pushed_at": "2026-12-31T11:54:29Z",
-      "checked_at": "2027-01-01T17:21:36.550873+00:00",
+      "checked_at": "2027-01-01T23:33:33.524393+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": null,
@@ -279,7 +313,7 @@
       },
       "source_hash": "55cda4b3c71162a436286a7bbd64f2ca7925194a0a828973a77f89a1e9b0a051",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "66eb660e0152ebc93f9a",
@@ -289,7 +323,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343618+00:00",
+      "collected_at": "2027-01-01T23:33:57.724389+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -297,7 +331,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "684645f0d919a6efc487f224bed623d117c3d53b6758ca2faaae48fa1407ca24",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "6801ed9620e464116ef2",
@@ -307,7 +341,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343731+00:00",
+      "collected_at": "2027-01-01T23:33:57.724496+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -315,7 +349,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "61b02bb8322865b1b997f528e2f189e7469ae7bfde648dd7f2fbc8a35e7987f3",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "6fc5b5a2c7312b88e9e2",
@@ -338,17 +372,17 @@
       "id": "72458c0c11b27bcb135a",
       "title": "unicodef1wn/aiskilltree",
       "url": "https://github.com/unicodef1wn/aiskilltree",
-      "description": "AI learning roadmap with 53,584 resources across 76 skills. Explore AI agents, local LLMs, machine learning and generative AI.",
+      "description": "AI learning roadmap with 76,767 resources across 76 skills. Explore AI agents, local LLMs, machine learning and generative AI.",
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-30T19:40:55Z",
-      "collected_at": "2027-01-01T17:22:24.844665+00:00",
+      "collected_at": "2027-01-01T23:34:28.037490+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "unicodef1wn/aiskilltree",
-      "stars": 156,
-      "forks": 38,
+      "stars": 173,
+      "forks": 40,
       "language": "Python",
       "topics": [
         "ai-agents",
@@ -361,8 +395,8 @@
         "prompt-engineering"
       ],
       "created_at": "2026-12-30T19:40:55Z",
-      "pushed_at": "2026-12-31T23:43:57Z",
-      "checked_at": "2027-01-01T17:21:36.550873+00:00",
+      "pushed_at": "2027-01-01T19:11:05Z",
+      "checked_at": "2027-01-01T23:33:33.524393+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": null,
@@ -385,11 +419,12 @@
         "scripts": {},
         "entry_points": [],
         "readme_excerpt": "![AI Skill Tree | AI learning resources by skill and difficulty](assets/library-2.png) **[Explore the interactive skill tree at aiskilltree.xyz](https://aiskilltree.xyz)** AI Skill Tree is a free learning roadmap for AI. Browse tutorials, courses, research papers and GitHub projects by skill, from prompt engineering and local LLMs to AI agents and video generation. **17 topics · 76 skills · 53,584 resources** [Start here](#start-here) · [Pick a project](#pick-a-project) · [All topics](#browse-topics) · [Suggest a link](CONTRIBUTING.md#suggest-a-link) · [Report a problem](CONTRIBUTING.md#fix-a-",
-        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified.",
+        "stale": true
       },
-      "source_hash": "bd7ebaa41eba205c212ebd2b5180e123045a2bf4f4daf32d0b44b4685d830f2b",
+      "source_hash": "2afcfee86ef277396ebbb104ef7542d2cf6ab447fcb3eb245fa83dca31c29347",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "754a24665f037130654b",
@@ -399,7 +434,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343482+00:00",
+      "collected_at": "2027-01-01T23:33:57.724255+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -407,7 +442,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "9c591aa1f584ee9def38e8283635c5257965a316b64adab9da6a25fd398fc101",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "79b690187ded1b2c7975",
@@ -417,14 +452,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-31T20:41:26Z",
-      "collected_at": "2027-01-01T17:21:47.705994+00:00",
+      "collected_at": "2027-01-01T23:33:46.955681+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "vercel/ai",
       "source_hash": "c50b53c79debb98f21dbc25d5440b966ea3e7545ca43dbdbe19a6fd7f0e9af4b",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "827c7d2b468dcaf704eb",
@@ -451,12 +486,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-18T03:23:29Z",
-      "collected_at": "2027-01-01T17:22:24.846791+00:00",
+      "collected_at": "2027-01-01T23:34:28.039732+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "Tencent/Admuse",
-      "stars": 161,
+      "stars": 174,
       "forks": 32,
       "language": "HTML",
       "topics": [
@@ -474,14 +509,14 @@
       ],
       "created_at": "2026-12-18T03:23:29Z",
       "pushed_at": "2026-12-30T08:57:53Z",
-      "checked_at": "2027-01-01T17:21:36.550873+00:00",
+      "checked_at": "2027-01-01T23:33:33.524393+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 40,
-        "hours": 19.98,
+        "stars": 53,
+        "hours": 26.18,
         "from": "2026-12-31T21:22:58.311385+00:00",
-        "to": "2027-01-01T17:21:36.550873+00:00"
+        "to": "2027-01-01T23:33:33.524393+00:00"
       },
       "growth_7d": null,
       "review_status": "metadata-only",
@@ -506,7 +541,7 @@
       },
       "source_hash": "e4efdd33c8c19cc9b7bbe93d7aca7eeab6725b0cf0f3732ec778cc5c72b47bd2",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "84d4f29b461bac11bb00",
@@ -516,14 +551,14 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-31T19:46:00+00:00",
-      "collected_at": "2027-01-01T17:21:55.832187+00:00",
+      "collected_at": "2027-01-01T23:33:57.106945+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "AWS What is New",
       "source_hash": "d3caa40c79577f642e1251fb3bd4aa514feb7c1ca9625a089c5f7f11892c32d9",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "873699fb0f1692da10f3",
@@ -533,13 +568,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-28T07:09:24Z",
-      "collected_at": "2027-01-01T17:22:24.842072+00:00",
+      "collected_at": "2027-01-01T23:34:28.035237+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "farrashaykar/not-just-x",
-      "stars": 1202,
-      "forks": 203,
+      "stars": 1203,
+      "forks": 199,
       "language": "JavaScript",
       "topics": [
         "agent-skills",
@@ -557,14 +592,14 @@
       ],
       "created_at": "2026-12-28T07:09:24Z",
       "pushed_at": "2027-01-01T10:35:13Z",
-      "checked_at": "2027-01-01T17:21:36.550873+00:00",
+      "checked_at": "2027-01-01T23:33:33.524393+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 36,
-        "hours": 19.98,
+        "stars": 37,
+        "hours": 26.18,
         "from": "2026-12-31T21:22:58.311385+00:00",
-        "to": "2027-01-01T17:21:36.550873+00:00"
+        "to": "2027-01-01T23:33:33.524393+00:00"
       },
       "growth_7d": null,
       "review_status": "metadata-only",
@@ -605,7 +640,7 @@
       },
       "source_hash": "b2ce3d0b000a3c5fca581730ccc74b5ea10acd5f2270f270136bd0262b8a68d2",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "8d7b156c42c010494d08",
@@ -615,7 +650,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343856+00:00",
+      "collected_at": "2027-01-01T23:33:57.724619+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -623,7 +658,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "5f98ea2c9b4302969d79ac3f4feb6470a994023fd3be5ea6b7056c8857d04d4b",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "90c1f5651ae090e7723d",
@@ -650,7 +685,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343901+00:00",
+      "collected_at": "2027-01-01T23:33:57.724664+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -658,7 +693,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "b85403ce3f8d662410290bf7c93b849828c4f216bbe9ed137967ea72185e399a",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "9fc5b967c0ab4db37dd1",
@@ -668,14 +703,31 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-30T00:00:00.000Z",
-      "collected_at": "2027-01-01T17:21:56.319007+00:00",
+      "collected_at": "2027-01-01T23:33:57.633486+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "7d40b0253a54a6a89c211413ee97ba7d79a0220e57b4804131435d38dd6af1c8",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+    },
+    {
+      "id": "a79fad19312caa386aac",
+      "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
+      "url": "https://arxiv.org/abs/2612.48018",
+      "description": "When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse this proactive interference becomes, and prompting barely helps. Human memory has a remedy: retrieving one memory suppresses the competing memories that it brings up. We turn this principle into retrieval-induced inhibition (RII), a change to the attention of a trained model that needs no further training and no labels. Some attention heads look back at what followed the current words when they last appeared. While the model reads, RII records what these heads look at, and then lowers later attention to it. When every key in a list is updated 24 times, accuracy rises from 0.017 to 0.733 for Qwen2.5-7B and from 0.457 to 0.664 for Qwen2.5-72B. On questions about revised facts, RII im",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-30T00:00:00.000Z",
+      "collected_at": "2027-01-01T23:33:57.633083+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "902bd15c90fdaadaf41c22764ba8f74b3724c79219d1e4b7d8143427213f7520",
+      "first_observed": "2027-01-01T23:33:33.524393+00:00",
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "af79c2706e95a00917af",
@@ -685,7 +737,7 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-13T20:41:24Z",
-      "collected_at": "2027-01-01T17:22:24.847853+00:00",
+      "collected_at": "2027-01-01T23:34:28.040766+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
@@ -709,7 +761,7 @@
       ],
       "created_at": "2026-12-13T20:41:24Z",
       "pushed_at": "2027-01-01T11:16:37Z",
-      "checked_at": "2027-01-01T17:21:36.550873+00:00",
+      "checked_at": "2027-01-01T23:33:33.524393+00:00",
       "license": "Apache-2.0",
       "archived": false,
       "growth_24h": null,
@@ -750,7 +802,7 @@
       },
       "source_hash": "3e15424210b19055ed1297e22912a45f3ffdaa71473f5d5b7d0aead3e37a13b0",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "b064ce6399610d5f8285",
@@ -760,14 +812,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-30T00:00:00.000Z",
-      "collected_at": "2027-01-01T17:21:56.318905+00:00",
+      "collected_at": "2027-01-01T23:33:57.633392+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "ab65a214fe78bd112d9151278c3f03d86d48b58ea49e4b39be40970ab72c642f",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "b5f818fb59f79ea9ef45",
@@ -787,21 +839,38 @@
       "last_observed": "2027-01-01T06:47:43.641081+00:00"
     },
     {
+      "id": "bcee737856a4f6ff1192",
+      "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
+      "url": "https://arxiv.org/abs/2612.48539",
+      "description": "Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable. However, open-weight vision-language models (VLMs) still trail closed models in geometric accuracy. Coding every object from scratch makes the task harder, because rigid free-form objects are difficult to express in code and take many render-and-compare edits to approximate. We argue that such objects should be generated by a dedicated 3D model, so that the VLM can focus on the room structure, objects with moving parts, materials and lighting. Based on this insight, we introduce ReconViaGen-Agent, a framework that improves the scene reconstruction capability of open-weight VLMs without changing their weights. To learn accurate object placement in real scenes, we construct ReconSceneNet, which pairs real RGB-D",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-30T00:00:00.000Z",
+      "collected_at": "2027-01-01T23:33:57.633244+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "2cd590ed36c41dbe9e8a2ffdf8d23fc314b242cd46d49d939bd3cc97b669a285",
+      "first_observed": "2027-01-01T23:33:33.524393+00:00",
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+    },
+    {
       "id": "bd9980bea6647d2dc4f8",
       "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "description": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
       "category": "ML & evaluation",
       "kind": "Official feed",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "collected_at": "2027-01-01T17:21:55.713470+00:00",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "collected_at": "2027-01-01T23:33:56.786341+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Hugging Face blog",
       "source_hash": "f0e7ad3715f7476e554e174a812c7686511c47bdc37c2286b25b68084c842643",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "be1dadad5fd61d9fecbf",
@@ -821,6 +890,23 @@
       "last_observed": "2027-01-01T06:47:43.641081+00:00"
     },
     {
+      "id": "c1dc5e76e557527621b3",
+      "title": "ACGaussian: Atlas-Compressed Object Semantics for 3D Gaussian Splatting",
+      "url": "https://arxiv.org/abs/2612.41929",
+      "description": "Semantic 3D Gaussian Splatting (3DGS) attaches high-dimensional features to Gaussian primitives but also brings critical challenges such as excessive storage overhead and limited transmission bandwidth. Existing compact-field methods typically redesign field construction, whereas generic vector codecs ignore the 3D structure shared by feature rows. In this paper, we develop ACGaussian, a post-hoc codec that reconstructs a semantic vector for every original Gaussian while leaving the geometry and downstream rendering interface unchanged. Concretely, we design a regional sharing strategy that exploits training-view mask proposals and alpha contributions to identify 3D shared regions. Concurrently, an independent pointwise autoencoder is employed to project source features into a low-dimensional latent space. Afterwards, we develop a semanti",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-25T00:00:00.000Z",
+      "collected_at": "2027-01-01T23:33:57.632998+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "ef41907f98b8df4b4c383122dc5633d51248f6afbdfb039e07c843b3bfa94c8e",
+      "first_observed": "2027-01-01T23:33:33.524393+00:00",
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+    },
+    {
       "id": "c68bc10a0a3a8ca30ed1",
       "title": "Kimi K3.2 Flash now available on Amazon Bedrock",
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock",
@@ -828,14 +914,14 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-30T20:33:00+00:00",
-      "collected_at": "2027-01-01T17:21:55.832279+00:00",
+      "collected_at": "2027-01-01T23:33:57.107024+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "AWS What is New",
       "source_hash": "5df4f2ef7692c40c0ff5465438b1a98b51f4d6e613b00a279ee994e5bf2b021f",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "c89c0ebe446bd12938d7",
@@ -845,14 +931,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-31T00:00:00.000Z",
-      "collected_at": "2027-01-01T17:21:56.318956+00:00",
+      "collected_at": "2027-01-01T23:33:57.633438+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "8c9c5b080a59a32f57fb17a807fa04dafad4a91707611048c604097811838724",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "cfd10f48cbf4a2fee762",
@@ -862,7 +948,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343359+00:00",
+      "collected_at": "2027-01-01T23:33:57.724132+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -870,7 +956,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "3085baefdb537727de3c9d3eabd148b86a00bf17bcf2229c43f61629a6978b04",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "d2834b820204e5e525d4",
@@ -914,7 +1000,7 @@
       "category": "Quant research",
       "kind": "Preprint",
       "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T17:21:56.343271+00:00",
+      "collected_at": "2027-01-01T23:33:57.724024+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
@@ -922,7 +1008,7 @@
       "publisher": "arXiv q-fin",
       "source_hash": "4351499f2301e47bea0702107742305a392cdec4194f7cf2f7ff102c42df3217",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "e3429493a1baa8cc7de0",
@@ -932,14 +1018,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-31T00:00:00.000Z",
-      "collected_at": "2027-01-01T17:21:56.318773+00:00",
+      "collected_at": "2027-01-01T23:33:57.633295+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "74abd46975b8c6048b9df64192880cbf9adbe4ddcf8eafc3156876fd7e9a16b2",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "e3723c6ce79f7d4c5a6c",
@@ -1017,14 +1103,14 @@
       "category": "Workplace & documents",
       "kind": "GitHub release",
       "published_at": "2027-01-01T08:17:20Z",
-      "collected_at": "2027-01-01T17:21:40.963837+00:00",
+      "collected_at": "2027-01-01T23:33:38.864411+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "n8n-io/n8n",
       "source_hash": "1929a62bb92c91146a18cad96cbbbbbbb8e8bbebdcd9e2904132320188263f73",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
       "id": "fc561366fae26654caac",
@@ -1034,14 +1120,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-31T00:00:00.000Z",
-      "collected_at": "2027-01-01T17:21:56.319068+00:00",
+      "collected_at": "2027-01-01T23:33:57.633544+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "74646a22651dcbb2e317659d0d6bde0eaeabf805aee7250d472ecd11577b5855",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T17:21:36.550873+00:00"
+      "last_observed": "2027-01-01T23:33:33.524393+00:00"
     }
   ]
 }
