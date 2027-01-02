@@ -3,6 +3,24 @@
   "month": "2027-01",
   "items": [
     {
+      "id": "01e8b59bba60936cd84f",
+      "title": "IID diversification and convexity of risk measures",
+      "url": "https://arxiv.org/abs/2612.50212",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.699929+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
       "id": "038cd148088468b431e8",
       "title": "Multiskilling Training and Staffing Responses to Automation: Evidence from the Korean Workplace Panel Survey, 2015-2023",
       "url": "https://arxiv.org/abs/2612.49505",
@@ -56,6 +74,41 @@
       "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
+      "id": "11dcafa92ad6b39e530d",
+      "title": "Successful, but Lucky: Policy-Free Physical Health Checks and Repair for Robot Demonstrations",
+      "url": "https://arxiv.org/abs/2612.36489",
+      "description": "Imitation-learning datasets record whether a demonstration succeeded, not whether that success holds if the object becomes slightly heavier or contact more slippery. Because such physical deviations are routine in manipulation, fragile training data weaken downstream policies under physical shifts. We show that fragile successes are widespread and harmful, and present an end-to-end, policy-free physical health-check and repair framework for robot demonstrations. First, our health check stress-tests recorded end-effector targets in closed loop under randomized mass and friction, measuring nominal repeatability p_0 and physical robustness S to separate robust demonstrations from flagged ones. Second, checking 500 human and 800 generated demonstrations across two insertion tasks and four arms exposes fragile successes in every source; source",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-22T00:00:00.000Z",
+      "collected_at": "2027-01-02T06:02:35.519927+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "74d7cc8bb60ffe3bfef6cb6cdb973683a6f6c3f2f6dca09a93e7532bc263e581",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
+      "id": "15d9e5a9e26e0708d130",
+      "title": "The Value of Energy Cooperation in Renewable Energy Systems in Western Africa",
+      "url": "https://arxiv.org/abs/2612.50693",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.699167+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
       "id": "18d8e409c32308777d7c",
       "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
       "url": "https://arxiv.org/abs/2612.49973",
@@ -63,14 +116,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-31T00:00:00.000Z",
-      "collected_at": "2027-01-01T23:33:57.633140+00:00",
+      "collected_at": "2027-01-02T06:02:35.520164+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "d23e82c14de3bc748059986a108e596bfc08dc745fdca41960db6a1ba5df00c8",
       "first_observed": "2027-01-01T23:33:33.524393+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "195e9f63f768151bed95",
@@ -80,14 +133,14 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-31T20:41:23Z",
-      "collected_at": "2027-01-01T23:33:46.955727+00:00",
+      "collected_at": "2027-01-02T06:02:28.265091+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "vercel/ai",
       "source_hash": "2f1e9a3f5dddab6b50b37644998daa76980c49b91a354cf9b8672c85ba8599df",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "1f00df3dd3cc8fd1afc1",
@@ -97,14 +150,32 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-23T00:00:00.000Z",
-      "collected_at": "2027-01-01T23:33:57.633190+00:00",
+      "collected_at": "2027-01-02T06:02:35.520210+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "37e7db68d2cb08fdb568f51e99d6111790480a34058400731bb2dce89dd4c286",
       "first_observed": "2027-01-01T23:33:33.524393+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
+      "id": "262439798ee1c1cf6c88",
+      "title": "Stability of Linear Models Under Temporal Aggregation",
+      "url": "https://arxiv.org/abs/2612.50470",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.699360+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "4176286849e29a8ba313",
@@ -114,14 +185,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-30T00:00:00.000Z",
-      "collected_at": "2027-01-01T23:33:57.633346+00:00",
+      "collected_at": "2027-01-02T06:02:35.520372+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "c8d02a683320919e8d4e695f9856c3687f1341b71c467ad29d29f6d0c30d0248",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "44c7f2c662394730496c",
@@ -253,7 +324,7 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-18T20:07:26Z",
-      "collected_at": "2027-01-01T23:34:28.040734+00:00",
+      "collected_at": "2027-01-02T06:02:57.014359+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
@@ -273,10 +344,15 @@
       ],
       "created_at": "2026-12-18T20:07:26Z",
       "pushed_at": "2026-12-31T11:54:29Z",
-      "checked_at": "2027-01-01T23:33:33.524393+00:00",
+      "checked_at": "2027-01-02T06:02:19.665552+00:00",
       "license": "MIT",
       "archived": false,
-      "growth_24h": null,
+      "growth_24h": {
+        "stars": 0,
+        "hours": 23.24,
+        "from": "2027-01-01T06:47:43.641081+00:00",
+        "to": "2027-01-02T06:02:19.665552+00:00"
+      },
       "growth_7d": null,
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -313,7 +389,42 @@
       },
       "source_hash": "55cda4b3c71162a436286a7bbd64f2ca7925194a0a828973a77f89a1e9b0a051",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
+      "id": "6033a734aa0e82a17a1c",
+      "title": "Social Cost of Carbon in a Deterministic Climate-Economy Equilibrium Model",
+      "url": "https://arxiv.org/abs/2612.51177",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.698373+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
+      "id": "61c65137b5a8d8a60a3d",
+      "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+      "url": "https://arxiv.org/abs/2612.49288",
+      "description": "Procedural materials are editable programs that generate surface appearance at arbitrary resolution, but authoring them requires substantial expertise. Generating them automatically is a challenging problem that involves both discrete program design and continuous parameter fitting. We introduce MatDuet, which generates executable procedural shader programs from an image of a material and/or a text prompt. In our full pipeline, a finetuned video generator acts as a \"virtual gonioreflectometer\", converting the image or text prompt into an 81-frame sequence under prescribed illuminations and viewpoints. From this sequence, we select six frontal relightings and six oblique views that instantiate a plausible target material. MatDuet then alternates discrete and continuous optimization. A coding agent writes an executable Blender program and d",
+      "category": "ML research",
+      "kind": "Preprint",
+      "published_at": "2026-12-30T00:00:00.000Z",
+      "collected_at": "2027-01-02T06:02:35.520010+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "paper",
+      "publisher": "Hugging Face Daily Papers",
+      "source_hash": "ace43b381ef7bb6ca19b63e2a3f7af5aedbbb65a417df4ba3963a915f6cda580",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "66eb660e0152ebc93f9a",
@@ -352,6 +463,24 @@
       "last_observed": "2027-01-01T23:33:33.524393+00:00"
     },
     {
+      "id": "6e8e0a984a13594478f9",
+      "title": "Nature Protecting Benchmarks",
+      "url": "https://arxiv.org/abs/2612.51027",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.698574+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
       "id": "6fc5b5a2c7312b88e9e2",
       "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
       "url": "https://arxiv.org/abs/2612.49296",
@@ -376,13 +505,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-30T19:40:55Z",
-      "collected_at": "2027-01-01T23:34:28.037490+00:00",
+      "collected_at": "2027-01-02T06:02:57.010878+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "unicodef1wn/aiskilltree",
-      "stars": 173,
-      "forks": 40,
+      "stars": 188,
+      "forks": 41,
       "language": "Python",
       "topics": [
         "ai-agents",
@@ -396,7 +525,7 @@
       ],
       "created_at": "2026-12-30T19:40:55Z",
       "pushed_at": "2027-01-01T19:11:05Z",
-      "checked_at": "2027-01-01T23:33:33.524393+00:00",
+      "checked_at": "2027-01-02T06:02:19.665552+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": null,
@@ -424,7 +553,7 @@
       },
       "source_hash": "2afcfee86ef277396ebbb104ef7542d2cf6ab447fcb3eb245fa83dca31c29347",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "754a24665f037130654b",
@@ -452,14 +581,90 @@
       "category": "Coding & devtools",
       "kind": "GitHub release",
       "published_at": "2026-12-31T20:41:26Z",
-      "collected_at": "2027-01-01T23:33:46.955681+00:00",
+      "collected_at": "2027-01-02T06:02:28.265043+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "vercel/ai",
       "source_hash": "c50b53c79debb98f21dbc25d5440b966ea3e7545ca43dbdbe19a6fd7f0e9af4b",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
+      "id": "7c8383425b79f7bbfe8e",
+      "title": "openindo/openindo.com",
+      "url": "https://github.com/openindo/openindo.com",
+      "description": "Free developer domains (.indo.dev), Anycast DNS, Custom NS, RDAP/WHOIS, MCP for AI agents & 259+ free tiers. Powered by indo.domains.",
+      "category": "Agents & workflows",
+      "kind": "Repository",
+      "published_at": "2026-12-12T14:36:19Z",
+      "collected_at": "2027-01-02T06:02:57.008988+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "repository",
+      "repo": "openindo/openindo.com",
+      "stars": 977,
+      "forks": 12,
+      "language": "JavaScript",
+      "topics": [
+        "ai-agents",
+        "awesome-list",
+        "catalog",
+        "developer-domain",
+        "developer-tools",
+        "domain-registration",
+        "domains",
+        "free-domain",
+        "free-domains",
+        "free-subdomain",
+        "free-tier",
+        "indonesia"
+      ],
+      "created_at": "2026-12-12T14:36:19Z",
+      "pushed_at": "2027-01-02T01:49:39Z",
+      "checked_at": "2027-01-02T06:02:19.665552+00:00",
+      "license": "MIT",
+      "archived": false,
+      "growth_24h": null,
+      "growth_7d": null,
+      "review_status": "metadata-only",
+      "default_branch": "main",
+      "inspection": {
+        "repository": "openindo/openindo.com",
+        "commit_sha": "e229145d21fd5a316eefd337056e1c88054fc287",
+        "pushed_at": "2027-01-02T01:49:39Z",
+        "checked_at": "2027-01-02T06:02:57.986291+00:00",
+        "status": "source-clues",
+        "files": [
+          {
+            "path": "package.json",
+            "url": "https://github.com/openindo/openindo.com/blob/e229145d21fd5a316eefd337056e1c88054fc287/package.json"
+          },
+          {
+            "path": "README.md",
+            "url": "https://github.com/openindo/openindo.com/blob/e229145d21fd5a316eefd337056e1c88054fc287/README.md"
+          }
+        ],
+        "dependencies": [],
+        "scripts": {
+          "dev": "next dev -p 4988",
+          "cli": "node bin/openindo.mjs",
+          "test": "node --test tests/*.test.mjs",
+          "check": "node scripts/check-catalog.mjs && node scripts/check-wall.mjs && node scripts/check-open-source.mjs",
+          "readme": "node scripts/generate-readme.mjs",
+          "banner": "node scripts/generate-banner.mjs",
+          "build": "node scripts/check-catalog.mjs && node scripts/check-wall.mjs && node scripts/check-open-source.mjs && node scripts/fetch-avatars.mjs && node scripts/fetch-open",
+          "start": "npx serve out -l 4988"
+        },
+        "entry_points": [
+          "bin: {'openindo': './bin/openindo.mjs'}"
+        ],
+        "readme_excerpt": "Founding Registrar & Infrastructure Partner .indo.dev Portal · Starter Pack · WHOIS & RDAP · llms.txt · Nusantara Wall · Free-Tier Index · Open Source ID · Bahasa Indonesia **OpenIndo** is an open-source, **AI-agent and sandbox-native developer infrastructure and community registry** for Indonesia, operated openly with **[indo.domains](https://indo.domains/?utm_source=openindo-github)** as Founding Registrar Partner. > **Claim unlimited free `.indo.dev` domains:** Star this repository, sign in with GitHub at **[openindo.com/dev](https://openindo.com/dev/)**, and claim unlimited available 5+ ch",
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+      },
+      "source_hash": "31e66241fc64055f9956b9243431622ed7f02e75492221fb0146f35ffc7178c3",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "827c7d2b468dcaf704eb",
@@ -486,12 +691,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-18T03:23:29Z",
-      "collected_at": "2027-01-01T23:34:28.039732+00:00",
+      "collected_at": "2027-01-02T06:02:57.013090+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "Tencent/Admuse",
-      "stars": 174,
+      "stars": 186,
       "forks": 32,
       "language": "HTML",
       "topics": [
@@ -509,14 +714,14 @@
       ],
       "created_at": "2026-12-18T03:23:29Z",
       "pushed_at": "2026-12-30T08:57:53Z",
-      "checked_at": "2027-01-01T23:33:33.524393+00:00",
+      "checked_at": "2027-01-02T06:02:19.665552+00:00",
       "license": "NOASSERTION",
       "archived": false,
       "growth_24h": {
-        "stars": 53,
-        "hours": 26.18,
-        "from": "2026-12-31T21:22:58.311385+00:00",
-        "to": "2027-01-01T23:33:33.524393+00:00"
+        "stars": 46,
+        "hours": 23.24,
+        "from": "2027-01-01T06:47:43.641081+00:00",
+        "to": "2027-01-02T06:02:19.665552+00:00"
       },
       "growth_7d": null,
       "review_status": "metadata-only",
@@ -541,7 +746,7 @@
       },
       "source_hash": "e4efdd33c8c19cc9b7bbe93d7aca7eeab6725b0cf0f3732ec778cc5c72b47bd2",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "84d4f29b461bac11bb00",
@@ -551,14 +756,32 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-31T19:46:00+00:00",
-      "collected_at": "2027-01-01T23:33:57.106945+00:00",
+      "collected_at": "2027-01-02T06:02:34.932337+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "AWS What is New",
       "source_hash": "d3caa40c79577f642e1251fb3bd4aa514feb7c1ca9625a089c5f7f11892c32d9",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
+      "id": "854954f4e0f4ca2ac833",
+      "title": "Continuous-time informed trading with a back-runner: transaction costs restore Nash",
+      "url": "https://arxiv.org/abs/2612.50130",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.700095+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "873699fb0f1692da10f3",
@@ -568,12 +791,12 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-28T07:09:24Z",
-      "collected_at": "2027-01-01T23:34:28.035237+00:00",
+      "collected_at": "2027-01-02T06:02:57.008421+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "farrashaykar/not-just-x",
-      "stars": 1203,
+      "stars": 1212,
       "forks": 199,
       "language": "JavaScript",
       "topics": [
@@ -592,14 +815,14 @@
       ],
       "created_at": "2026-12-28T07:09:24Z",
       "pushed_at": "2027-01-01T10:35:13Z",
-      "checked_at": "2027-01-01T23:33:33.524393+00:00",
+      "checked_at": "2027-01-02T06:02:19.665552+00:00",
       "license": "MIT",
       "archived": false,
       "growth_24h": {
-        "stars": 37,
-        "hours": 26.18,
-        "from": "2026-12-31T21:22:58.311385+00:00",
-        "to": "2027-01-01T23:33:33.524393+00:00"
+        "stars": 31,
+        "hours": 23.24,
+        "from": "2027-01-01T06:47:43.641081+00:00",
+        "to": "2027-01-02T06:02:19.665552+00:00"
       },
       "growth_7d": null,
       "review_status": "metadata-only",
@@ -640,25 +863,25 @@
       },
       "source_hash": "b2ce3d0b000a3c5fca581730ccc74b5ea10acd5f2270f270136bd0262b8a68d2",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "8d7b156c42c010494d08",
       "title": "Asymmetric Zumbach Feedback in Quadratic Hawkes Processes: Stationarity and Crash Barriers",
       "url": "https://arxiv.org/abs/2612.49985",
-      "description": "arXiv:2612.49985v1 Announce Type: new Abstract: We study quadratic Hawkes processes in which rising and falling trends feed activity with different coefficients. With this sign split, an eigenvalue replaces the sum of Hawkes mass and quadratic coefficient. For single-exponential kernels, unpredictable unit signs and zero shift, a finite-mean stationary version exists if a principal eigenvalue is negative and only if it is non-positive; necessity uses a shifted, cut-off sub-solution. For unequal coefficients below one, the critical Hawkes mass is unique, lies strictly between those of the symmetric models and depends on the decay-rate ratio, so endogeneity depends on time scales too. For one side of a directional version without linear excitation, the escape-time exponent is the jump-process action; when feedback dominates the baseline at ",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
       "category": "Quant research",
       "kind": "Preprint",
-      "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T23:33:57.724619+00:00",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.700459+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
       "resource_type": "paper",
       "publisher": "arXiv q-fin",
-      "source_hash": "5f98ea2c9b4302969d79ac3f4feb6470a994023fd3be5ea6b7056c8857d04d4b",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "90c1f5651ae090e7723d",
@@ -681,19 +904,19 @@
       "id": "9f0757cd29edfead6328",
       "title": "Algorithmic Pricing When Customers Face Switching Costs",
       "url": "https://arxiv.org/abs/2612.50124",
-      "description": "arXiv:2612.50124v1 Announce Type: new Abstract: We study algorithmic pricing when customers face switching costs and show that the two standard tests for algorithmic collusion fail. Static Nash prices exceed competitive (Markov perfect) prices, so the static benchmark hides overcharges, and the reaction to undercutting that is usually read as punishment also occurs under competition. A simple correction based on the persistence of customers gives a lower bound for the competitive price. In the U.S. retail deposit market, the static margin is about six times the corrected one, which is close to the margin in a full dynamic model. In simulations, Q-learning algorithms and deep Q-networks overcharge when they learn together, but not against a competitive rival. The overcharge is smaller when switching costs are higher. As a result, if AI age",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
       "category": "Quant research",
       "kind": "Preprint",
-      "published_at": "2027-01-01T00:00:00-05:00",
-      "collected_at": "2027-01-01T23:33:57.724664+00:00",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.700274+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
       "resource_type": "paper",
       "publisher": "arXiv q-fin",
-      "source_hash": "b85403ce3f8d662410290bf7c93b849828c4f216bbe9ed137967ea72185e399a",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "9fc5b967c0ab4db37dd1",
@@ -703,14 +926,75 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-30T00:00:00.000Z",
-      "collected_at": "2027-01-01T23:33:57.633486+00:00",
+      "collected_at": "2027-01-02T06:02:35.520518+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "7d40b0253a54a6a89c211413ee97ba7d79a0220e57b4804131435d38dd6af1c8",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
+      "id": "a17ef409386d23226e1e",
+      "title": "corpdock-ai/corpdock",
+      "url": "https://github.com/corpdock-ai/corpdock",
+      "description": "CorpDock (企坞) — 面向中小企业的轻量开源企业级 AI Agent 工作台｜2C4G 单机 Docker 3分钟部署 · 飞书/钉钉/企微三端融合 · 多模型/Ollama · 79% KV缓存 · 10接口可插拔 · 通用HITL审批 | Self-Hosted Enterprise AI Agent",
+      "category": "Agents & workflows",
+      "kind": "Repository",
+      "published_at": "2026-12-09T11:25:47Z",
+      "collected_at": "2027-01-02T06:02:57.006678+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "repository",
+      "repo": "corpdock-ai/corpdock",
+      "stars": 1033,
+      "forks": 148,
+      "language": "TypeScript",
+      "topics": [
+        "agent-workbench",
+        "ai-agent",
+        "deepseek",
+        "dingtalk",
+        "docker-compose",
+        "enterprise-ai",
+        "feishu",
+        "golang",
+        "human-in-the-loop",
+        "knowledge-base",
+        "lark",
+        "mcp"
+      ],
+      "created_at": "2026-12-09T11:25:47Z",
+      "pushed_at": "2026-12-28T10:27:31Z",
+      "checked_at": "2027-01-02T06:02:19.665552+00:00",
+      "license": "NOASSERTION",
+      "archived": false,
+      "growth_24h": null,
+      "growth_7d": null,
+      "review_status": "metadata-only",
+      "default_branch": "main",
+      "inspection": {
+        "repository": "corpdock-ai/corpdock",
+        "commit_sha": "e874d532278706d0c2c5e2119e136dbfdd6434a0",
+        "pushed_at": "2026-12-28T10:27:31Z",
+        "checked_at": "2027-01-02T06:02:57.380675+00:00",
+        "status": "source-clues",
+        "files": [
+          {
+            "path": "README.md",
+            "url": "https://github.com/corpdock-ai/corpdock/blob/e874d532278706d0c2c5e2119e136dbfdd6434a0/README.md"
+          }
+        ],
+        "dependencies": [],
+        "scripts": {},
+        "entry_points": [],
+        "readme_excerpt": "> **[在线体验企坞管理后台 →](https://corpdock.43-153-62-27.sslip.io:80/)** · [使用手册](https://corpdock.43-153-62-27.sslip.io:80/docs/) · [功能与设置速查册 PDF](https://corpdock.43-153-62-27.sslip.io:80/docs/quick.pdf) > **登录方式** 填写手机号或微信号，称呼选填。点击「立即体验」，系统自动创建体验账号，直接进入经营驾驶舱。 > **账号密码** 无需用户名、密码或验证码，也不用点「管理员登录」。 > 每人可体验 7 天，含 20 次示例对话。请使用演示数据，勿填写真实 API Key 或上传敏感文件。 CorpDock（企坞）— 专为中小企业打造的轻量开源企业级 AI Agent 工作台 简体中文 · English [新人可认领](https://github.com/corpdock-ai/corpdock/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20no%3Aassignee%20-label%3A%22in%20progress%22) · [欢迎协助](https://github.com/co",
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+      },
+      "source_hash": "01942ce3fba7cfdb2a494e79a189e5a4cdc25153e235a406eda5be461ce7f73d",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "a79fad19312caa386aac",
@@ -720,14 +1004,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-30T00:00:00.000Z",
-      "collected_at": "2027-01-01T23:33:57.633083+00:00",
+      "collected_at": "2027-01-02T06:02:35.520113+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "902bd15c90fdaadaf41c22764ba8f74b3724c79219d1e4b7d8143427213f7520",
       "first_observed": "2027-01-01T23:33:33.524393+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "af79c2706e95a00917af",
@@ -737,13 +1021,13 @@
       "category": "Agents & workflows",
       "kind": "Repository",
       "published_at": "2026-12-13T20:41:24Z",
-      "collected_at": "2027-01-01T23:34:28.040766+00:00",
+      "collected_at": "2027-01-02T06:02:57.014396+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "repository",
       "repo": "agentrail-co/agentrail",
       "stars": 516,
-      "forks": 56,
+      "forks": 57,
       "language": "TypeScript",
       "topics": [
         "a2a",
@@ -760,11 +1044,16 @@
         "model-context-protocol"
       ],
       "created_at": "2026-12-13T20:41:24Z",
-      "pushed_at": "2027-01-01T11:16:37Z",
-      "checked_at": "2027-01-01T23:33:33.524393+00:00",
+      "pushed_at": "2027-01-02T05:43:00Z",
+      "checked_at": "2027-01-02T06:02:19.665552+00:00",
       "license": "Apache-2.0",
       "archived": false,
-      "growth_24h": null,
+      "growth_24h": {
+        "stars": 0,
+        "hours": 23.24,
+        "from": "2027-01-01T06:47:43.641081+00:00",
+        "to": "2027-01-02T06:02:19.665552+00:00"
+      },
       "growth_7d": null,
       "review_status": "metadata-only",
       "default_branch": "main",
@@ -802,7 +1091,7 @@
       },
       "source_hash": "3e15424210b19055ed1297e22912a45f3ffdaa71473f5d5b7d0aead3e37a13b0",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "b064ce6399610d5f8285",
@@ -812,14 +1101,32 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-30T00:00:00.000Z",
-      "collected_at": "2027-01-01T23:33:57.633392+00:00",
+      "collected_at": "2027-01-02T06:02:35.520421+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "ab65a214fe78bd112d9151278c3f03d86d48b58ea49e4b39be40970ab72c642f",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
+      "id": "b4227a9d6a6840640c8a",
+      "title": "Certifying Backup Quality in Solver Auctions: Optimal Nested Calibration Paths",
+      "url": "https://arxiv.org/abs/2612.50316",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.699546+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "b5f818fb59f79ea9ef45",
@@ -846,14 +1153,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-30T00:00:00.000Z",
-      "collected_at": "2027-01-01T23:33:57.633244+00:00",
+      "collected_at": "2027-01-02T06:02:35.520260+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "2cd590ed36c41dbe9e8a2ffdf8d23fc314b242cd46d49d939bd3cc97b669a285",
       "first_observed": "2027-01-01T23:33:33.524393+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "bd9980bea6647d2dc4f8",
@@ -863,14 +1170,14 @@
       "category": "ML & evaluation",
       "kind": "Official feed",
       "published_at": "2026-12-31T00:00:00+00:00",
-      "collected_at": "2027-01-01T23:33:56.786341+00:00",
+      "collected_at": "2027-01-02T06:02:34.772449+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "Hugging Face blog",
       "source_hash": "f0e7ad3715f7476e554e174a812c7686511c47bdc37c2286b25b68084c842643",
       "first_observed": "2026-12-31T21:22:58.311385+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "be1dadad5fd61d9fecbf",
@@ -897,14 +1204,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-25T00:00:00.000Z",
-      "collected_at": "2027-01-01T23:33:57.632998+00:00",
+      "collected_at": "2027-01-02T06:02:35.520063+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "ef41907f98b8df4b4c383122dc5633d51248f6afbdfb039e07c843b3bfa94c8e",
       "first_observed": "2027-01-01T23:33:33.524393+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "c68bc10a0a3a8ca30ed1",
@@ -914,14 +1221,14 @@
       "category": "Infrastructure & cloud",
       "kind": "Official feed",
       "published_at": "2026-12-30T20:33:00+00:00",
-      "collected_at": "2027-01-01T23:33:57.107024+00:00",
+      "collected_at": "2027-01-02T06:02:34.932414+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "announcement",
       "publisher": "AWS What is New",
       "source_hash": "5df4f2ef7692c40c0ff5465438b1a98b51f4d6e613b00a279ee994e5bf2b021f",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "c89c0ebe446bd12938d7",
@@ -931,14 +1238,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-31T00:00:00.000Z",
-      "collected_at": "2027-01-01T23:33:57.633438+00:00",
+      "collected_at": "2027-01-02T06:02:35.520467+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "8c9c5b080a59a32f57fb17a807fa04dafad4a91707611048c604097811838724",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "cfd10f48cbf4a2fee762",
@@ -976,6 +1283,63 @@
       "last_observed": "2027-01-01T17:21:36.550873+00:00"
     },
     {
+      "id": "d793305e58f1d9869b7c",
+      "title": "codepawl/marrow",
+      "url": "https://github.com/codepawl/marrow",
+      "description": "ML training and inference framework in Blood",
+      "category": "ML & evaluation",
+      "kind": "Repository",
+      "published_at": "2026-12-25T09:42:55Z",
+      "collected_at": "2027-01-02T06:02:57.011280+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "resource_type": "repository",
+      "repo": "codepawl/marrow",
+      "stars": 141,
+      "forks": 13,
+      "language": "Python",
+      "topics": [
+        "autograd",
+        "blood-lang",
+        "cuda",
+        "deep-learning",
+        "machine-learning",
+        "metal",
+        "pytorch",
+        "tensors"
+      ],
+      "created_at": "2026-12-25T09:42:55Z",
+      "pushed_at": "2027-01-01T21:23:46Z",
+      "checked_at": "2027-01-02T06:02:19.665552+00:00",
+      "license": "MIT",
+      "archived": false,
+      "growth_24h": null,
+      "growth_7d": null,
+      "review_status": "metadata-only",
+      "default_branch": "main",
+      "inspection": {
+        "repository": "codepawl/marrow",
+        "commit_sha": "614f9910d1602b89b695c9edb1ca2a3d123c977f",
+        "pushed_at": "2027-01-01T21:23:46Z",
+        "checked_at": "2027-01-02T06:02:58.645542+00:00",
+        "status": "source-clues",
+        "files": [
+          {
+            "path": "README.md",
+            "url": "https://github.com/codepawl/marrow/blob/614f9910d1602b89b695c9edb1ca2a3d123c977f/README.md"
+          }
+        ],
+        "dependencies": [],
+        "scripts": {},
+        "entry_points": [],
+        "readme_excerpt": "Train and run models on CPU, CUDA and Apple Metal with a native runtime written in Blood. [Install](#install) | [Quickstart](#quickstart) | [Agent Skill](skill/SKILL.md) | [PyTorch Migration](docs/pytorch-migration.md) | [Benchmarks](#benchmarks) ## Install Download the **[v0.3.10 bundle](https://github.com/codepawl/marrow/releases/tag/v0.3.10)** for your machine. Extract it and add the included `build` directory to your PATH. No compiler required. [Upgrade an existing installation](docs/getting-started.md#upgrade-an-existing-installation). | Platform | Full download | Setup and checksum | | -",
+        "note": "Observed files and manifest fields only. Architecture and runtime behavior have not been verified."
+      },
+      "source_hash": "6a852b8ba1a32f7ab0f23c9c132fd33cd9b30ef11d9cd5768ed96fc2fddab451",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
       "id": "d7dec7580f4495fde976",
       "title": "pyKMC: A modular framework for adaptive kinetic Monte Carlo",
       "url": "https://arxiv.org/abs/2612.36047",
@@ -991,6 +1355,24 @@
       "source_hash": "54f1e69441f93b9cf8ef800c940dcc27cd0a52595f168e81422e69f4b481d219",
       "first_observed": "2027-01-01T06:47:43.641081+00:00",
       "last_observed": "2027-01-01T06:47:43.641081+00:00"
+    },
+    {
+      "id": "de14e4ef7c9230e1c824",
+      "title": "Priority Fees and Hedge Design in Cross-Venue Arbitrage between Centralized and Decentralized Exchanges",
+      "url": "https://arxiv.org/abs/2612.50312",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.699731+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "e1709e95144e20569124",
@@ -1018,14 +1400,14 @@
       "category": "ML research",
       "kind": "Preprint",
       "published_at": "2026-12-31T00:00:00.000Z",
-      "collected_at": "2027-01-01T23:33:57.633295+00:00",
+      "collected_at": "2027-01-02T06:02:35.520309+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "paper",
       "publisher": "Hugging Face Daily Papers",
       "source_hash": "74abd46975b8c6048b9df64192880cbf9adbe4ddcf8eafc3156876fd7e9a16b2",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "e3723c6ce79f7d4c5a6c",
@@ -1096,6 +1478,24 @@
       "last_observed": "2027-01-01T06:47:43.641081+00:00"
     },
     {
+      "id": "f5deaf556f8d6e6fcb9e",
+      "title": "Optimal Execution Games with Power-Law Transient Impact",
+      "url": "https://arxiv.org/abs/2612.50826",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.698991+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
+    },
+    {
       "id": "fb2786730cfe50327ce7",
       "title": "n8n-io/n8n · n8n@2.50.24",
       "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.24",
@@ -1103,14 +1503,14 @@
       "category": "Workplace & documents",
       "kind": "GitHub release",
       "published_at": "2027-01-01T08:17:20Z",
-      "collected_at": "2027-01-01T23:33:38.864411+00:00",
+      "collected_at": "2027-01-02T06:02:23.073135+00:00",
       "summary_origin": "source excerpt",
       "icon": "✦",
       "resource_type": "release",
       "repo": "n8n-io/n8n",
       "source_hash": "1929a62bb92c91146a18cad96cbbbbbbb8e8bbebdcd9e2904132320188263f73",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
-      "last_observed": "2027-01-01T23:33:33.524393+00:00"
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     },
     {
       "id": "fc561366fae26654caac",
@@ -1128,6 +1528,24 @@
       "source_hash": "74646a22651dcbb2e317659d0d6bde0eaeabf805aee7250d472ecd11577b5855",
       "first_observed": "2027-01-01T17:21:36.550873+00:00",
       "last_observed": "2027-01-01T23:33:33.524393+00:00"
+    },
+    {
+      "id": "fee8e8a16cc75a75a4b8",
+      "title": "A Model of Research Competition and AI",
+      "url": "https://arxiv.org/abs/2612.50900",
+      "description": "Quantitative finance preprint. Open the original abstract for the method, dataset and results.",
+      "category": "Quant research",
+      "kind": "Preprint",
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T06:02:35.698809+00:00",
+      "summary_origin": "source excerpt",
+      "icon": "✦",
+      "date_note": "arXiv announcement date when present. Check the original for submission and revision history.",
+      "resource_type": "paper",
+      "publisher": "arXiv q-fin",
+      "source_hash": "7027a7d4dfddc3321eb64281992047f5d1bb12e8bb7441f681d2a00ec8caefff",
+      "first_observed": "2027-01-02T06:02:19.665552+00:00",
+      "last_observed": "2027-01-02T06:02:19.665552+00:00"
     }
   ]
 }
